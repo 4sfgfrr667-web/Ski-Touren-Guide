@@ -44,3 +44,19 @@ export function getStartorte() {
 export function getStartortById(id) {
   return startorte.find((s) => s.id === id) || null;
 }
+
+/* ---------- Spurverläufe (data/tracks.json) ----------
+ * Erst geladen, wenn eine Karte eine Spur zeigen will, damit der Start der
+ * App schnell bleibt. Beispieltouren haben keine Spur. */
+let tracksPromise = null;
+
+/** @returns {Promise<Array<[number, number]>|null>} Liste von [lat, lon] oder null */
+export async function getTrack(id) {
+  if (!tracksPromise) {
+    tracksPromise = fetch('data/tracks.json')
+      .then((r) => (r.ok ? r.json() : {}))
+      .catch(() => ({}));
+  }
+  const tracks = await tracksPromise;
+  return tracks[id] || null;
+}

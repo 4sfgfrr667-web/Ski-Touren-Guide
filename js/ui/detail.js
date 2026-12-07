@@ -10,7 +10,7 @@ import {
   icon, esc, mountainArt, favButton, bindFavButtons, levelBars, compassRose, simBadge,
   formatDuration, formatMinutes, COUNTRY, LEVEL_TEXT, DESCENT_TEXT, CROWD_TEXT, NO_DATA, isSourced, dataBadge,
 } from './components.js';
-import { getTourById, getStartorte } from '../data/tourRepository.js';
+import { getTourById, getStartorte, getTrack } from '../data/tourRepository.js';
 import { getSearch, hasSearch } from '../store/preferences.js';
 import { resolveStart } from '../logic/search.js';
 import { estimateTravelMinutes } from '../logic/travel.js';
@@ -112,7 +112,7 @@ export function renderDetail(container, params) {
         <section class="section">
           <h3>Lage ${isSourced(tour) ? dataBadge(tour, 'Quelle') : simBadge('Koordinaten ungefähr')}</h3>
           <div id="map" class="map card" role="region" aria-label="Karte"></div>
-          <p class="source-line">Karte: © OpenStreetMap-Mitwirkende, OpenTopoMap (CC-BY-SA)</p>
+          <p class="source-line"><span id="map-note"></span> Karte: © OpenStreetMap-Mitwirkende, OpenTopoMap (CC-BY-SA)</p>
         </section>
 
         <div class="section" style="display:grid;gap:10px">
@@ -148,4 +148,14 @@ function drawMap(tour) {
       .addTo(map).bindPopup(`Ausgangspunkt: ${esc(tour.ausgangspunkt.name)}`);
     map.fitBounds([[lat, lon], [s.lat, s.lon]], { padding: [40, 40], maxZoom: 13 });
   }
+  // Spurverlauf aus der Quelle (nur bei belegten Touren)
+  getTrack(tour.id).then((track) => {
+    if (!track || !document.body.contains(el)) return;
+    const line = window.L.polyline(track, { color: '#E2711D', weight: 4, opacity: 0.9 }).addTo(map)
+      .bindTooltip('Spurverlauf laut Quelle');
+    line.bringToBack();
+    map.fitBounds(line.getBounds(), { padding: [30, 30] });
+    const note = document.getElementById('map-note');
+    if (note) note.textContent = 'Orange: Spurverlauf laut Quelle (vereinfacht auf ca. 10 m). Die Spur im Gelände richtet sich nach den aktuellen Verhältnissen.';
+  });
 }

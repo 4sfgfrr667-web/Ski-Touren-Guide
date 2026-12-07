@@ -353,6 +353,12 @@ Das Skript braucht Zugriff auf api3.geo.admin.ch. Die Entwicklungsumgebung der K
 
 ---
 
+## Phase 12 – Spurverlauf auf der Karte
+
+**Auftrag:** „ja bitte auch den spurverlauf reintun“. `tools/build_tracks.py` erzeugt `data/tracks.json` (119 Spuren, 93 KB). Prüfung: Jede Spur beginnt höchstens 1 m vom Ausgangspunkt entfernt, der Gipfelpunkt liegt höchstens 107 m neben der vereinfachten Spur (Median 0 m). Anzeige auf der Detailkarte und unter „Bedingungen“; neuer Test (75 von 75 bestanden).
+
+---
+
 ## Offene Punkte
 
 | Punkt | Status |

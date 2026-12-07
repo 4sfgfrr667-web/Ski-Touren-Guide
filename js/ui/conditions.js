@@ -12,7 +12,7 @@
  */
 
 import { icon, esc, compassRose, formatDateTime, COUNTRY, dataBadge } from './components.js';
-import { getAllTours, getTourById } from '../data/tourRepository.js';
+import { getAllTours, getTourById, getTrack } from '../data/tourRepository.js';
 import { getFavorites } from '../store/preferences.js';
 import { navigate } from '../router.js';
 import { groupByCountry, searchTours } from '../logic/tourLookup.js';
@@ -94,7 +94,14 @@ function drawOverviewMap(selected) {
       .bindTooltip(esc(t.name))
       .on('click', () => navigate(`/bedingungen/${t.id}`));
   });
-  if (selected) map.setView([selected.koordinaten.lat, selected.koordinaten.lon], 9);
+  if (selected) {
+    map.setView([selected.koordinaten.lat, selected.koordinaten.lon], 9);
+    getTrack(selected.id).then((track) => {
+      if (track && document.body.contains(el)) {
+        window.L.polyline(track, { color: '#E2711D', weight: 3, opacity: 0.9 }).addTo(map).bindTooltip('Spurverlauf laut Quelle');
+      }
+    });
+  }
   else map.fitBounds(points, { padding: [24, 24] });
 }
 

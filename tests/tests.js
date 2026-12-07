@@ -94,6 +94,15 @@ group('Tourendatenbank (data/tours.json)', () => {
       eq(t.sacSkala, null, t.id);
     });
   });
+  test('jede belegte Tour hat einen Spurverlauf, der am Ausgangspunkt beginnt (data/tracks.json)', async () => {
+    const tracks = await (await fetch('../data/tracks.json')).json();
+    tours.filter((t) => t.datenstatus.quelle).forEach((t) => {
+      const tr = tracks[t.id];
+      ok(Array.isArray(tr) && tr.length >= 2, `${t.id}: keine Spur`);
+      const s = t.ausgangspunkt.koordinaten;
+      ok(Math.abs(tr[0][0] - s.lat) < 0.002 && Math.abs(tr[0][1] - s.lon) < 0.003, `${t.id}: Spur beginnt nicht am Ausgangspunkt`);
+    });
+  });
   test('Wertebereiche sind gültig', () => {
     const DIRS = ['N', 'NO', 'O', 'SO', 'S', 'SW', 'W', 'NW'];
     tours.forEach((t) => {
