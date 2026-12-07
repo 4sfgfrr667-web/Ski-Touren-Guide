@@ -91,7 +91,8 @@ group('Tourendatenbank (data/tours.json)', () => {
     tours.forEach((t) => {
       ok([1, 2, 3, 4].includes(t.technischeSchwierigkeit), `${t.id} Technik`);
       ok([1, 2, 3, 4].includes(t.konditionelleSchwierigkeit), `${t.id} Kondition`);
-      ok(t.maxHangneigung >= 15 && t.maxHangneigung <= 50, `${t.id} Hangneigung`);
+      // bis 55°: belegte Touren können einen steilen Gipfelaufbau enthalten (siehe Zapporthorn, Kapitel 4.7)
+      ok(t.maxHangneigung >= 15 && t.maxHangneigung <= 55, `${t.id} Hangneigung`);
       ok(t.exposition.length > 0 && t.exposition.every((e) => DIRS.includes(e)), `${t.id} Exposition`);
       ok(['offen', 'wald', 'gletscher', 'steil', null].includes(t.abfahrtscharakter), `${t.id} Abfahrt`);
       ok(['niedrig', 'mittel', 'hoch', null].includes(t.frequentierung), `${t.id} Frequentierung`);

@@ -303,6 +303,17 @@ Die Teilstücke einer Route stehen im Datensatz nicht in Wegreihenfolge. Das ers
 
 Erster Lauf auf dem Rechner des Projektautors: Höhen stimmen mit den offiziellen Gipfelhöhen überein (z. B. Allalinhorn 4028 m statt 4027 m, Sustenhorn 3501 m statt 3503 m). Die maximale Steilheit war aber unbrauchbar (bis 72° bei einer leichten Tour). Ursache: Das 2-m-Höhenmodell erfasst Felsblöcke und Stufen neben der Spur, und der felsige Gipfelaufbau wurde mitgezählt. Lösung: Neigung aus vier statt zwei Nachbarpunkten (glättet über 40 m) und Gipfelbereich (60 m) ausgelassen.
 
+### Ergebnis des zweiten Laufs
+
+| SAC-Stufe | Touren | Steilheit (Median) | Spanne |
+|---|---:|---:|---|
+| L (leicht) | 15 | 30° | 25–34° |
+| WS (wenig schwierig) | 19 | 34° | 25–52° |
+| ZS (ziemlich schwierig) | 9 | 40° | 35–47° |
+| S (schwierig) | 6 | 41° | 39–50° |
+
+Die Steilheit steigt mit der SAC-Stufe, das spricht für die Berechnung. Gipfelhöhen stimmen mit den offiziellen Werten auf wenige Meter überein. Ausreißer: Zapporthorn (WS) mit 52°. Die Nachprüfung der Stichproben zeigt, dass dieser Wert im felsigen Gipfelaufbau 140 bis 180 m vor dem Gipfel liegt (Fußaufstieg); der Skiaufstieg darunter erreicht höchstens 32°. Der Wert bleibt stehen (vorsichtige Seite) und ist bei der Tour erklärt. Gletscher: 10 Touren nach der Ersatzregel (Gipfel ab 3000 m), weil kein Gletscher-Layer abrufbar war.
+
 ### Offen
 
 Das Skript braucht Zugriff auf api3.geo.admin.ch. Die Entwicklungsumgebung der KI hat diesen Zugriff nicht. Es wird deshalb einmal auf dem Rechner des Projektautors ausgeführt (`python3 tools/import_swisstopo.py`). Die Auswertung wurde vorher mit einem künstlichen Höhenmodell geprüft.

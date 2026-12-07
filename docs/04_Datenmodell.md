@@ -172,6 +172,7 @@ Andrang und Abfahrtscharakter fehlen in der Quelle. Statt sie zu erfinden, sind 
 
 ### Grenzen
 
+- Bei Routen mit Fußaufstieg zum Gipfel kann die steilste Stelle im Gipfelaufbau liegen (Beispiel Zapporthorn, 52°). Der Datensatz enthält für die Schweiz kein Skidepot, deshalb lässt sich der Fußteil nicht abtrennen.
 - Die Steilheit stammt aus Stichproben entlang der Spur. Steilere Stellen direkt neben der Spur oder zwischen zwei Stichproben können fehlen.
 - Die Dauer ist eine Schätzung, keine Messung.
 - Die Route ist belegt, aber nicht vor Ort überprüft. Aktuelle Verhältnisse, Lawinenlage und Fachliteratur bleiben Pflicht.

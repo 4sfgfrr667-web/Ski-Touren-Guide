@@ -572,181 +572,6 @@
     }
   },
   {
-    "id": "flueela-schwarzhorn",
-    "name": "Flüela Schwarzhorn",
-    "land": "CH",
-    "region": "Albula-Alpen",
-    "gebiet": "Graubünden",
-    "ausgangspunkt": {
-      "name": "Flüelapass",
-      "hoehe": 2383,
-      "koordinaten": {
-        "lat": 46.75,
-        "lon": 9.9475
-      }
-    },
-    "gipfelhoehe": 3146,
-    "hoehenmeter": 763,
-    "dauerStunden": 4.0,
-    "tage": 1,
-    "konditionelleSchwierigkeit": 2,
-    "technischeSchwierigkeit": 2,
-    "maxHangneigung": 35,
-    "exposition": [
-      "NO",
-      "N"
-    ],
-    "abfahrtscharakter": "offen",
-    "frequentierung": "hoch",
-    "gletscher": false,
-    "koordinaten": {
-      "lat": 46.7397,
-      "lon": 9.9406
-    },
-    "lawinenregion": {
-      "id": "CH-5123",
-      "warndienst": "CH"
-    },
-    "beschreibung": "Beispielbeschreibung: Skitour auf den Flüela Schwarzhorn (3146 m) in der Region Albula-Alpen. Charakter: überwiegend offene Hänge, technisch mittel, konditionell mittel. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
-    "datenstatus": {
-      "verifiziert": false,
-      "art": "Beispieldaten",
-      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
-      "erstellt": "2026-12-07"
-    }
-  },
-  {
-    "id": "piz-lunghin",
-    "name": "Piz Lunghin",
-    "land": "CH",
-    "region": "Oberengadin",
-    "gebiet": "Graubünden",
-    "ausgangspunkt": {
-      "name": "Maloja",
-      "hoehe": 1810,
-      "koordinaten": {
-        "lat": 46.4036,
-        "lon": 9.695
-      }
-    },
-    "gipfelhoehe": 2780,
-    "hoehenmeter": 970,
-    "dauerStunden": 4.5,
-    "tage": 1,
-    "konditionelleSchwierigkeit": 2,
-    "technischeSchwierigkeit": 2,
-    "maxHangneigung": 35,
-    "exposition": [
-      "N",
-      "NO"
-    ],
-    "abfahrtscharakter": "offen",
-    "frequentierung": "mittel",
-    "gletscher": false,
-    "koordinaten": {
-      "lat": 46.415,
-      "lon": 9.665
-    },
-    "lawinenregion": {
-      "id": "CH-7111",
-      "warndienst": "CH"
-    },
-    "beschreibung": "Beispielbeschreibung: Skitour auf den Piz Lunghin (2780 m) in der Region Oberengadin. Charakter: überwiegend offene Hänge, technisch mittel, konditionell mittel. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
-    "datenstatus": {
-      "verifiziert": false,
-      "art": "Beispieldaten",
-      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
-      "erstellt": "2026-12-07"
-    }
-  },
-  {
-    "id": "allalinhorn",
-    "name": "Allalinhorn",
-    "land": "CH",
-    "region": "Walliser Alpen",
-    "gebiet": "Wallis",
-    "ausgangspunkt": {
-      "name": "Mittelallalin (Bergbahn)",
-      "hoehe": 3456,
-      "koordinaten": {
-        "lat": 46.064,
-        "lon": 7.903
-      }
-    },
-    "gipfelhoehe": 4027,
-    "hoehenmeter": 571,
-    "dauerStunden": 4.0,
-    "tage": 1,
-    "konditionelleSchwierigkeit": 2,
-    "technischeSchwierigkeit": 3,
-    "maxHangneigung": 40,
-    "exposition": [
-      "N",
-      "NW"
-    ],
-    "abfahrtscharakter": "gletscher",
-    "frequentierung": "hoch",
-    "gletscher": true,
-    "koordinaten": {
-      "lat": 46.0461,
-      "lon": 7.8947
-    },
-    "lawinenregion": {
-      "id": "CH-4223",
-      "warndienst": "CH"
-    },
-    "beschreibung": "Beispielbeschreibung: Skitour auf den Allalinhorn (4027 m) in der Region Walliser Alpen. Charakter: Gletschergelände mit Spaltengefahr, technisch schwierig, konditionell mittel. Gletscherausrüstung und Spaltenbergung erforderlich. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
-    "datenstatus": {
-      "verifiziert": false,
-      "art": "Beispieldaten",
-      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
-      "erstellt": "2026-12-07"
-    }
-  },
-  {
-    "id": "sustenhorn",
-    "name": "Sustenhorn",
-    "land": "CH",
-    "region": "Urner Alpen",
-    "gebiet": "Bern / Uri",
-    "ausgangspunkt": {
-      "name": "Steingletscher am Sustenpass",
-      "hoehe": 1865,
-      "koordinaten": {
-        "lat": 46.7194,
-        "lon": 8.4278
-      }
-    },
-    "gipfelhoehe": 3503,
-    "hoehenmeter": 1640,
-    "dauerStunden": 10.0,
-    "tage": 2,
-    "konditionelleSchwierigkeit": 4,
-    "technischeSchwierigkeit": 3,
-    "maxHangneigung": 38,
-    "exposition": [
-      "N"
-    ],
-    "abfahrtscharakter": "gletscher",
-    "frequentierung": "niedrig",
-    "gletscher": true,
-    "koordinaten": {
-      "lat": 46.6983,
-      "lon": 8.4561
-    },
-    "lawinenregion": {
-      "id": "CH-2221",
-      "warndienst": "CH"
-    },
-    "beschreibung": "Beispielbeschreibung: Skitour auf den Sustenhorn (3503 m) in der Region Urner Alpen. Charakter: Gletschergelände mit Spaltengefahr, technisch schwierig, konditionell sehr schwierig. Mehrtägige Unternehmung mit Hüttenübernachtung. Gletscherausrüstung und Spaltenbergung erforderlich. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
-    "datenstatus": {
-      "verifiziert": false,
-      "art": "Beispieldaten",
-      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
-      "erstellt": "2026-12-07"
-    }
-  },
-  {
     "id": "gran-paradiso",
     "name": "Gran Paradiso",
     "land": "IT",
@@ -876,6 +701,3140 @@
       "art": "Beispieldaten",
       "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
       "erstellt": "2026-12-07"
+    }
+  },
+  {
+    "id": "flueela-schwarzhorn",
+    "name": "Schwarzhorn",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-5123",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Flüelapass",
+      "hoehe": 2383,
+      "koordinaten": {
+        "lat": 46.75037,
+        "lon": 9.94732
+      }
+    },
+    "gipfelhoehe": 3146,
+    "hoehenmeter": 763,
+    "dauerStunden": 3.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 1,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS+",
+    "maxHangneigung": 36,
+    "exposition": [
+      "N",
+      "SO"
+    ],
+    "abfahrtscharakter": "gletscher",
+    "frequentierung": null,
+    "gletscher": true,
+    "streckeKm": 3.5,
+    "koordinaten": {
+      "lat": 46.73575,
+      "lon": 9.94171
+    },
+    "lawinenregion": {
+      "id": "CH-5123",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Schwarzhorn, von Flüelapass. Route von Flüelapass auf Schwarzhorn, SAC-Skitourenskala WS+. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 184,
+        "sacId": null,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "piz-lunghin",
+    "name": "Piz Lunghin",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-7211",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Capolago",
+      "hoehe": 1800,
+      "koordinaten": {
+        "lat": 46.40789,
+        "lon": 9.7013
+      }
+    },
+    "gipfelhoehe": 2780,
+    "hoehenmeter": 980,
+    "dauerStunden": 4.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS+",
+    "maxHangneigung": 36,
+    "exposition": [
+      "N",
+      "SO",
+      "NW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 3.7,
+    "koordinaten": {
+      "lat": 46.41048,
+      "lon": 9.67026
+    },
+    "lawinenregion": {
+      "id": "CH-7211",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Maloja. Route von Capolago auf Piz Lunghin, SAC-Skitourenskala WS+. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 189,
+        "sacId": 4960,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "allalinhorn",
+    "name": "Allalinhorn",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-4223",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Mittelallalin",
+      "hoehe": 3453,
+      "koordinaten": {
+        "lat": 46.05755,
+        "lon": 7.90469
+      }
+    },
+    "gipfelhoehe": 4028,
+    "hoehenmeter": 574,
+    "dauerStunden": 2.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 1,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS+",
+    "maxHangneigung": 38,
+    "exposition": [
+      "N",
+      "W"
+    ],
+    "abfahrtscharakter": "gletscher",
+    "frequentierung": null,
+    "gletscher": true,
+    "streckeKm": 2.5,
+    "koordinaten": {
+      "lat": 46.04608,
+      "lon": 7.8946
+    },
+    "lawinenregion": {
+      "id": "CH-4223",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von der Bergstation Mittelallalin (Saas-Fee). Route von Mittelallalin auf Allalinhorn, SAC-Skitourenskala WS+. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 111,
+        "sacId": 2048,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "sustenhorn",
+    "name": "Sustenhorn",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-2221",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Steingletscher",
+      "hoehe": 1864,
+      "koordinaten": {
+        "lat": 46.73089,
+        "lon": 8.42749
+      }
+    },
+    "gipfelhoehe": 3501,
+    "hoehenmeter": 1637,
+    "dauerStunden": 7.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 4,
+    "technischeSchwierigkeit": 3,
+    "sacSkala": "ZS",
+    "maxHangneigung": 42,
+    "exposition": [
+      "NO",
+      "O",
+      "NW"
+    ],
+    "abfahrtscharakter": "gletscher",
+    "frequentierung": null,
+    "gletscher": true,
+    "streckeKm": 8.0,
+    "koordinaten": {
+      "lat": 46.69892,
+      "lon": 8.45512
+    },
+    "lawinenregion": {
+      "id": "CH-2221",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Steingletscher. Route von Steingletscher auf Sustenhorn, SAC-Skitourenskala ZS. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 66,
+        "sacId": 5125,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-lauener-rothore",
+    "name": "Lauener Rothore",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-1223",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Lauenen",
+      "hoehe": 1240,
+      "koordinaten": {
+        "lat": 46.42375,
+        "lon": 7.32319
+      }
+    },
+    "gipfelhoehe": 2276,
+    "hoehenmeter": 1036,
+    "dauerStunden": 5.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L+",
+    "maxHangneigung": 28,
+    "exposition": [
+      "NO",
+      "W"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 6.9,
+    "koordinaten": {
+      "lat": 46.39973,
+      "lon": 7.37321
+    },
+    "lawinenregion": {
+      "id": "CH-1223",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Lauenen über die NW-Seite. Route von Lauenen auf Lauener Rothore, SAC-Skitourenskala L+. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 87,
+        "sacId": 5471,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-wistaetthore",
+    "name": "Wistätthore",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-1222",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "St. Stephan",
+      "hoehe": 994,
+      "koordinaten": {
+        "lat": 46.50542,
+        "lon": 7.40074
+      }
+    },
+    "gipfelhoehe": 2362,
+    "hoehenmeter": 1368,
+    "dauerStunden": 6.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L+",
+    "maxHangneigung": 29,
+    "exposition": [
+      "N",
+      "NO"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 7.9,
+    "koordinaten": {
+      "lat": 46.45418,
+      "lon": 7.38621
+    },
+    "lawinenregion": {
+      "id": "CH-1222",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von St. Stephan über die N-Seite. Route von St. Stephan auf Wistätthore, SAC-Skitourenskala L+. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 103,
+        "sacId": 3775,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-bunderspitz",
+    "name": "Bunderspitz",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-1227",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Adelboden Margeli",
+      "hoehe": 1202,
+      "koordinaten": {
+        "lat": 46.49672,
+        "lon": 7.57163
+      }
+    },
+    "gipfelhoehe": 2546,
+    "hoehenmeter": 1345,
+    "dauerStunden": 5.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS",
+    "maxHangneigung": 29,
+    "exposition": [
+      "SW",
+      "W",
+      "NW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 5.2,
+    "koordinaten": {
+      "lat": 46.49246,
+      "lon": 7.62038
+    },
+    "lawinenregion": {
+      "id": "CH-1227",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von der Margelibrücke über Vordere Bunder und die S-Seite. Route von Adelboden Margeli auf Bunderspitz, SAC-Skitourenskala WS. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 63,
+        "sacId": 3591,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-ammertespitz",
+    "name": "Ammertespitz",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-1227",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Engstligenalp",
+      "hoehe": 1964,
+      "koordinaten": {
+        "lat": 46.44936,
+        "lon": 7.56512
+      }
+    },
+    "gipfelhoehe": 2613,
+    "hoehenmeter": 649,
+    "dauerStunden": 3.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 1,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS",
+    "maxHangneigung": 32,
+    "exposition": [
+      "NO"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 4.5,
+    "koordinaten": {
+      "lat": 46.4334,
+      "lon": 7.52467
+    },
+    "lawinenregion": {
+      "id": "CH-1227",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von der Engstligenalp über die E-Seite. Route von Engstligenalp auf Ammertespitz, SAC-Skitourenskala WS. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 96,
+        "sacId": 5397,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-wildstrubel-mittelgipfel",
+    "name": "Wildstrubel Mittelgipfel",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-1225",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Engstligenalp",
+      "hoehe": 1964,
+      "koordinaten": {
+        "lat": 46.44936,
+        "lon": 7.56512
+      }
+    },
+    "gipfelhoehe": 3243,
+    "hoehenmeter": 1279,
+    "dauerStunden": 5.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 3,
+    "sacSkala": "ZS-",
+    "maxHangneigung": 47,
+    "exposition": [
+      "N",
+      "NO"
+    ],
+    "abfahrtscharakter": "gletscher",
+    "frequentierung": null,
+    "gletscher": true,
+    "streckeKm": 7.2,
+    "koordinaten": {
+      "lat": 46.4094,
+      "lon": 7.53353
+    },
+    "lawinenregion": {
+      "id": "CH-1225",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von der Engstligenalp über die N-Seite. Route von Engstligenalp auf Wildstrubel Mittelgipfel, SAC-Skitourenskala ZS-. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 71,
+        "sacId": 7245,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-brecaca",
+    "name": "Brecaca",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-1112",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "L'Etivaz",
+      "hoehe": 1140,
+      "koordinaten": {
+        "lat": 46.42315,
+        "lon": 7.14673
+      }
+    },
+    "gipfelhoehe": 2316,
+    "hoehenmeter": 1176,
+    "dauerStunden": 5.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 4,
+    "sacSkala": "S-",
+    "maxHangneigung": 40,
+    "exposition": [
+      "S"
+    ],
+    "abfahrtscharakter": "steil",
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 5.3,
+    "koordinaten": {
+      "lat": 46.43949,
+      "lon": 7.18935
+    },
+    "lawinenregion": {
+      "id": "CH-1112",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von L’Etivaz über die S-Seite. Route von L'Etivaz auf Brecaca, SAC-Skitourenskala S-. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 303,
+        "sacId": 41376,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-meniggrat",
+    "name": "Meniggrat",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-1228",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Zwischenflüh Haueten",
+      "hoehe": 1065,
+      "koordinaten": {
+        "lat": 46.60243,
+        "lon": 7.50571
+      }
+    },
+    "gipfelhoehe": 1949,
+    "hoehenmeter": 883,
+    "dauerStunden": 4.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L+",
+    "maxHangneigung": 32,
+    "exposition": [
+      "N",
+      "NW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 4.2,
+    "koordinaten": {
+      "lat": 46.59141,
+      "lon": 7.48223
+    },
+    "lawinenregion": {
+      "id": "CH-1228",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Zwischenflüh in den Meniggrund und über die N-Seite. Route von Zwischenflüh Haueten auf Meniggrat, SAC-Skitourenskala L+. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 79,
+        "sacId": 3258,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-mariannehubel",
+    "name": "Mariannehubel",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-1228",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Grimmialp",
+      "hoehe": 1230,
+      "koordinaten": {
+        "lat": 46.56927,
+        "lon": 7.48466
+      }
+    },
+    "gipfelhoehe": 2155,
+    "hoehenmeter": 924,
+    "dauerStunden": 4.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L+",
+    "maxHangneigung": 29,
+    "exposition": [
+      "N",
+      "NW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 6.4,
+    "koordinaten": {
+      "lat": 46.54317,
+      "lon": 7.454
+    },
+    "lawinenregion": {
+      "id": "CH-1228",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von der Grimmialp über den N-Rücken. Route von Grimmialp auf Mariannehubel, SAC-Skitourenskala L+. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 89,
+        "sacId": 5200,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-druemaennler",
+    "name": "Drümännler",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-1228",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Vordere Fildrich",
+      "hoehe": 1338,
+      "koordinaten": {
+        "lat": 46.54623,
+        "lon": 7.50176
+      }
+    },
+    "gipfelhoehe": 2436,
+    "hoehenmeter": 1098,
+    "dauerStunden": 4.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS+",
+    "maxHangneigung": 38,
+    "exposition": [
+      "SW",
+      "W"
+    ],
+    "abfahrtscharakter": "steil",
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 4.8,
+    "koordinaten": {
+      "lat": 46.5311,
+      "lon": 7.53861
+    },
+    "lawinenregion": {
+      "id": "CH-1228",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Vom Vordere Fildrich/Grimmialp über die SW-Flanke. Route von Vordere Fildrich auf Drümännler, SAC-Skitourenskala WS+. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 61,
+        "sacId": 4033,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-rauflihore",
+    "name": "Rauflihore",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-1228",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Grimmialp",
+      "hoehe": 1230,
+      "koordinaten": {
+        "lat": 46.56927,
+        "lon": 7.48466
+      }
+    },
+    "gipfelhoehe": 2322,
+    "hoehenmeter": 1092,
+    "dauerStunden": 5.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS-",
+    "maxHangneigung": 27,
+    "exposition": [
+      "W",
+      "NW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 6.0,
+    "koordinaten": {
+      "lat": 46.53283,
+      "lon": 7.4826
+    },
+    "lawinenregion": {
+      "id": "CH-1228",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von der Grimmialp über das Grimmi Furggi. Route von Grimmialp auf Rauflihore, SAC-Skitourenskala WS-. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 67,
+        "sacId": 973,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-drunegalm",
+    "name": "Drunegalm",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-1226",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Oey-Diemtigen",
+      "hoehe": 670,
+      "koordinaten": {
+        "lat": 46.66017,
+        "lon": 7.5796
+      }
+    },
+    "gipfelhoehe": 2408,
+    "hoehenmeter": 1738,
+    "dauerStunden": 7.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 4,
+    "technischeSchwierigkeit": 3,
+    "sacSkala": "ZS-",
+    "maxHangneigung": 35,
+    "exposition": [
+      "SW",
+      "W"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 7.0,
+    "koordinaten": {
+      "lat": 46.62581,
+      "lon": 7.61911
+    },
+    "lawinenregion": {
+      "id": "CH-1226",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Oey über die NW-Seite und den NW-Grat. Route von Oey-Diemtigen auf Drunegalm, SAC-Skitourenskala ZS-. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 57,
+        "sacId": 3457,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-maischuepfenspitz",
+    "name": "Maischüpfenspitz",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-1121",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Pont du Roc",
+      "hoehe": 880,
+      "koordinaten": {
+        "lat": 46.60724,
+        "lon": 7.19612
+      }
+    },
+    "gipfelhoehe": 2084,
+    "hoehenmeter": 1204,
+    "dauerStunden": 5.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 4,
+    "sacSkala": "S-",
+    "maxHangneigung": 50,
+    "exposition": [
+      "NW"
+    ],
+    "abfahrtscharakter": "steil",
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 4.8,
+    "koordinaten": {
+      "lat": 46.61764,
+      "lon": 7.24084
+    },
+    "lawinenregion": {
+      "id": "CH-1121",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Pont du Roc über die N-Seite.. Route von Pont du Roc auf Maischüpfenspitz, SAC-Skitourenskala S-. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 857,
+        "sacId": 41332,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-spitzhorli",
+    "name": "Spitzhorli",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-4221",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Simplonpass",
+      "hoehe": 1991,
+      "koordinaten": {
+        "lat": 46.24589,
+        "lon": 8.02424
+      }
+    },
+    "gipfelhoehe": 2736,
+    "hoehenmeter": 745,
+    "dauerStunden": 3.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 1,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L",
+    "maxHangneigung": 34,
+    "exposition": [
+      "O",
+      "SO",
+      "SW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 5.0,
+    "koordinaten": {
+      "lat": 46.26456,
+      "lon": 7.98061
+    },
+    "lawinenregion": {
+      "id": "CH-4221",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Vom Simplonpass. Route von Simplonpass auf Spitzhorli, SAC-Skitourenskala L. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 329,
+        "sacId": 2114,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-aernergale-p-2625",
+    "name": "Ärnergale P. 2625",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-4242",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Mühlebach",
+      "hoehe": 1232,
+      "koordinaten": {
+        "lat": 46.40985,
+        "lon": 8.15795
+      }
+    },
+    "gipfelhoehe": 2626,
+    "hoehenmeter": 1394,
+    "dauerStunden": 6.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L",
+    "maxHangneigung": 31,
+    "exposition": [
+      "SW",
+      "NW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 7.2,
+    "koordinaten": {
+      "lat": 46.41687,
+      "lon": 8.22813
+    },
+    "lawinenregion": {
+      "id": "CH-4242",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Mühlebach. Route von Mühlebach auf Ärnergale P. 2625, SAC-Skitourenskala L. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 912,
+        "sacId": 2191,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-brudelhorn",
+    "name": "Brudelhorn",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-4244",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Geschinen",
+      "hoehe": 1338,
+      "koordinaten": {
+        "lat": 46.49171,
+        "lon": 8.28203
+      }
+    },
+    "gipfelhoehe": 2792,
+    "hoehenmeter": 1453,
+    "dauerStunden": 6.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS+",
+    "maxHangneigung": 31,
+    "exposition": [
+      "N",
+      "NW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 6.7,
+    "koordinaten": {
+      "lat": 46.46765,
+      "lon": 8.31121
+    },
+    "lawinenregion": {
+      "id": "CH-4244",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Geschinen. Route von Geschinen auf Brudelhorn, SAC-Skitourenskala WS+. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 24,
+        "sacId": 2390,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-poncione-cavagnolo",
+    "name": "Poncione Cavagnolo",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-6111",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "All'Acqua",
+      "hoehe": 1613,
+      "koordinaten": {
+        "lat": 46.48674,
+        "lon": 8.47507
+      }
+    },
+    "gipfelhoehe": 2821,
+    "hoehenmeter": 1208,
+    "dauerStunden": 5.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS+",
+    "maxHangneigung": 34,
+    "exposition": [
+      "N",
+      "SW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 5.1,
+    "koordinaten": {
+      "lat": 46.46691,
+      "lon": 8.49757
+    },
+    "lawinenregion": {
+      "id": "CH-6111",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von All'Acqua. Route von All'Acqua auf Poncione Cavagnolo, SAC-Skitourenskala WS+. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 29,
+        "sacId": 2416,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-alphubel",
+    "name": "Alphubel",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-4222",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Britanniahütte SAC",
+      "hoehe": 3028,
+      "koordinaten": {
+        "lat": 46.05997,
+        "lon": 7.93489
+      }
+    },
+    "gipfelhoehe": 4202,
+    "hoehenmeter": 1174,
+    "dauerStunden": 5.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 3,
+    "sacSkala": "ZS",
+    "maxHangneigung": 40,
+    "exposition": [
+      "O"
+    ],
+    "abfahrtscharakter": "gletscher",
+    "frequentierung": null,
+    "gletscher": true,
+    "streckeKm": 8.3,
+    "koordinaten": {
+      "lat": 46.06287,
+      "lon": 7.86384
+    },
+    "lawinenregion": {
+      "id": "CH-4222",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von der Britanniahütte SAC oder Längflue (Saas-Fee). Route von Britanniahütte SAC auf Alphubel, SAC-Skitourenskala ZS. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 110,
+        "sacId": 2645,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-jaenzi",
+    "name": "Jänzi",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-2111",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Stalden",
+      "hoehe": 815,
+      "koordinaten": {
+        "lat": 46.88348,
+        "lon": 8.19845
+      }
+    },
+    "gipfelhoehe": 1737,
+    "hoehenmeter": 922,
+    "dauerStunden": 4.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L",
+    "maxHangneigung": 31,
+    "exposition": [
+      "SO",
+      "S"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 5.0,
+    "koordinaten": {
+      "lat": 46.91216,
+      "lon": 8.1714
+    },
+    "lawinenregion": {
+      "id": "CH-2111",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Stalden (Sarnen). Route von Stalden auf Jänzi, SAC-Skitourenskala L. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 273,
+        "sacId": 6720,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-grindelgrat",
+    "name": "Grindelgrat",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-1241",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Schwarzwaldalp",
+      "hoehe": 1453,
+      "koordinaten": {
+        "lat": 46.67576,
+        "lon": 8.13379
+      }
+    },
+    "gipfelhoehe": 2390,
+    "hoehenmeter": 937,
+    "dauerStunden": 4.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L",
+    "maxHangneigung": 32,
+    "exposition": [
+      "SO",
+      "S"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 4.1,
+    "koordinaten": {
+      "lat": 46.69913,
+      "lon": 8.1274
+    },
+    "lawinenregion": {
+      "id": "CH-1241",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von der Schwarzwaldalp. Route von Schwarzwaldalp auf Grindelgrat, SAC-Skitourenskala L. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 311,
+        "sacId": 5972,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-taellistock-sommet-n",
+    "name": "Tällistock sommet N",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-4243",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Oberwald",
+      "hoehe": 1364,
+      "koordinaten": {
+        "lat": 46.53062,
+        "lon": 8.3434
+      }
+    },
+    "gipfelhoehe": 2801,
+    "hoehenmeter": 1436,
+    "dauerStunden": 6.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS+",
+    "maxHangneigung": 31,
+    "exposition": [
+      "SW",
+      "W"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 5.8,
+    "koordinaten": {
+      "lat": 46.55382,
+      "lon": 8.39973
+    },
+    "lawinenregion": {
+      "id": "CH-4243",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Oberwald über den Hungerberg. Route von Oberwald auf Tällistock sommet N, SAC-Skitourenskala WS+. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 5,
+        "sacId": 4943,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-sidelhorn",
+    "name": "Sidelhorn",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-1247",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Oberwald",
+      "hoehe": 1364,
+      "koordinaten": {
+        "lat": 46.53062,
+        "lon": 8.3434
+      }
+    },
+    "gipfelhoehe": 2764,
+    "hoehenmeter": 1400,
+    "dauerStunden": 6.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS-",
+    "maxHangneigung": 38,
+    "exposition": [
+      "SO"
+    ],
+    "abfahrtscharakter": "steil",
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 5.3,
+    "koordinaten": {
+      "lat": 46.55252,
+      "lon": 8.31272
+    },
+    "lawinenregion": {
+      "id": "CH-1247",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Oberwald. Route von Oberwald auf Sidelhorn, SAC-Skitourenskala WS-. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 8,
+        "sacId": 5845,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-blaubergstock",
+    "name": "Blaubergstock",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-2223",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Realp",
+      "hoehe": 1538,
+      "koordinaten": {
+        "lat": 46.59859,
+        "lon": 8.50323
+      }
+    },
+    "gipfelhoehe": 2865,
+    "hoehenmeter": 1327,
+    "dauerStunden": 5.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 3,
+    "sacSkala": "ZS+",
+    "maxHangneigung": 37,
+    "exposition": [
+      "O",
+      "SO"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 3.7,
+    "koordinaten": {
+      "lat": 46.61864,
+      "lon": 8.48274
+    },
+    "lawinenregion": {
+      "id": "CH-2223",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Realp. Route von Realp auf Blaubergstock, SAC-Skitourenskala ZS+. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 4,
+        "sacId": 42306,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-wissberg",
+    "name": "Wissberg",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-2122",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Fürenalp",
+      "hoehe": 1840,
+      "koordinaten": {
+        "lat": 46.8012,
+        "lon": 8.46845
+      }
+    },
+    "gipfelhoehe": 2627,
+    "hoehenmeter": 787,
+    "dauerStunden": 3.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 1,
+    "technischeSchwierigkeit": 4,
+    "sacSkala": "S-",
+    "maxHangneigung": 39,
+    "exposition": [
+      "S",
+      "SW"
+    ],
+    "abfahrtscharakter": "steil",
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 2.0,
+    "koordinaten": {
+      "lat": 46.81371,
+      "lon": 8.47812
+    },
+    "lawinenregion": {
+      "id": "CH-2122",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von der Fürenalp (Engelberg). Route von Fürenalp auf Wissberg, SAC-Skitourenskala S-. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 418,
+        "sacId": 6501,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-cima-della-costa",
+    "name": "Cima della Costa",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-6115",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Dalpe",
+      "hoehe": 1206,
+      "koordinaten": {
+        "lat": 46.47736,
+        "lon": 8.77279
+      }
+    },
+    "gipfelhoehe": 1932,
+    "hoehenmeter": 726,
+    "dauerStunden": 3.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 1,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L",
+    "maxHangneigung": 34,
+    "exposition": [
+      "W"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 5.1,
+    "koordinaten": {
+      "lat": 46.46504,
+      "lon": 8.75675
+    },
+    "lawinenregion": {
+      "id": "CH-6115",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Dalpe. Route von Dalpe auf Cima della Costa, SAC-Skitourenskala L. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 7199,
+        "sacId": 5324,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-zapporthorn",
+    "name": "Zapporthorn",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-5223",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "San Bernardino",
+      "hoehe": 1631,
+      "koordinaten": {
+        "lat": 46.4637,
+        "lon": 9.18776
+      }
+    },
+    "gipfelhoehe": 3155,
+    "hoehenmeter": 1523,
+    "dauerStunden": 6.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS",
+    "maxHangneigung": 52,
+    "exposition": [
+      "NO",
+      "SO"
+    ],
+    "abfahrtscharakter": "gletscher",
+    "frequentierung": null,
+    "gletscher": true,
+    "streckeKm": 8.2,
+    "koordinaten": {
+      "lat": 46.47963,
+      "lon": 9.11278
+    },
+    "lawinenregion": {
+      "id": "CH-5223",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von San Bernardino. Route von San Bernardino auf Zapporthorn, SAC-Skitourenskala WS. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Die maximale Steilheit (52°) liegt im felsigen Gipfelaufbau, etwa 140 bis 180 m vor dem Gipfel, der meist zu Fuß begangen wird. Der Skiaufstieg darunter ist laut Höhenmodell höchstens etwa 32° steil.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 134,
+        "sacId": 1985,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-monte-bar",
+    "name": "Monte Bar",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-6131",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Corticiasca",
+      "hoehe": 1021,
+      "koordinaten": {
+        "lat": 46.08738,
+        "lon": 9.0196
+      }
+    },
+    "gipfelhoehe": 1816,
+    "hoehenmeter": 796,
+    "dauerStunden": 3.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 1,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS-",
+    "maxHangneigung": 25,
+    "exposition": [
+      "SO",
+      "S"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 3.4,
+    "koordinaten": {
+      "lat": 46.10777,
+      "lon": 9.01189
+    },
+    "lawinenregion": {
+      "id": "CH-6131",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Corticiasca - Albumo über die Alpe Musgatina. Route von Corticiasca auf Monte Bar, SAC-Skitourenskala WS-. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 541,
+        "sacId": 1451,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-pizzo-molare",
+    "name": "Pizzo Molare",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-6113",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Molare",
+      "hoehe": 1494,
+      "koordinaten": {
+        "lat": 46.48662,
+        "lon": 8.82933
+      }
+    },
+    "gipfelhoehe": 2585,
+    "hoehenmeter": 1091,
+    "dauerStunden": 4.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 3,
+    "sacSkala": "ZS",
+    "maxHangneigung": 40,
+    "exposition": [
+      "N",
+      "NW"
+    ],
+    "abfahrtscharakter": "steil",
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 4.8,
+    "koordinaten": {
+      "lat": 46.48863,
+      "lon": 8.86505
+    },
+    "lawinenregion": {
+      "id": "CH-6113",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Da Molare via Punta di Stou. Route von Molare auf Pizzo Molare, SAC-Skitourenskala ZS. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 335,
+        "sacId": 5984,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-pizzo-cana",
+    "name": "Pizzo Canà",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-6114",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Fusio",
+      "hoehe": 1281,
+      "koordinaten": {
+        "lat": 46.44422,
+        "lon": 8.66296
+      }
+    },
+    "gipfelhoehe": 2947,
+    "hoehenmeter": 1666,
+    "dauerStunden": 7.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 4,
+    "technischeSchwierigkeit": 4,
+    "sacSkala": "S-",
+    "maxHangneigung": 39,
+    "exposition": [
+      "S"
+    ],
+    "abfahrtscharakter": "steil",
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 6.7,
+    "koordinaten": {
+      "lat": 46.44053,
+      "lon": 8.7095
+    },
+    "lawinenregion": {
+      "id": "CH-6114",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Fusio. Route von Fusio auf Pizzo Canà, SAC-Skitourenskala S-. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 3,
+        "sacId": 5190,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-piz-titschal",
+    "name": "Piz Titschal",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-5214",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Obersaxen St. Martin",
+      "hoehe": 1317,
+      "koordinaten": {
+        "lat": 46.7425,
+        "lon": 9.06502
+      }
+    },
+    "gipfelhoehe": 2549,
+    "hoehenmeter": 1232,
+    "dauerStunden": 5.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L",
+    "maxHangneigung": 27,
+    "exposition": [
+      "NO",
+      "O"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 5.5,
+    "koordinaten": {
+      "lat": 46.70812,
+      "lon": 9.03018
+    },
+    "lawinenregion": {
+      "id": "CH-5214",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von St. Martin. Route von Obersaxen St. Martin auf Piz Titschal, SAC-Skitourenskala L. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 136,
+        "sacId": 2566,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-hueenerchopf",
+    "name": "Hüenerchopf",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-3224",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Parmort",
+      "hoehe": 1020,
+      "koordinaten": {
+        "lat": 47.05149,
+        "lon": 9.37204
+      }
+    },
+    "gipfelhoehe": 2171,
+    "hoehenmeter": 1151,
+    "dauerStunden": 5.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L",
+    "maxHangneigung": 25,
+    "exposition": [
+      "NO",
+      "O",
+      "SO"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 6.3,
+    "koordinaten": {
+      "lat": 47.02435,
+      "lon": 9.32747
+    },
+    "lawinenregion": {
+      "id": "CH-3224",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Parmort (Chapfensee) oder Plons. Route von Parmort auf Hüenerchopf, SAC-Skitourenskala L. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 265,
+        "sacId": 2623,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-pazolastock",
+    "name": "Pazolastock",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-2224",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Oberalppass",
+      "hoehe": 2041,
+      "koordinaten": {
+        "lat": 46.6598,
+        "lon": 8.67134
+      }
+    },
+    "gipfelhoehe": 2740,
+    "hoehenmeter": 699,
+    "dauerStunden": 3.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 1,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS",
+    "maxHangneigung": 39,
+    "exposition": [
+      "NO",
+      "SO"
+    ],
+    "abfahrtscharakter": "steil",
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 2.6,
+    "koordinaten": {
+      "lat": 46.64762,
+      "lon": 8.6584
+    },
+    "lawinenregion": {
+      "id": "CH-2224",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Vom Oberalppass. Route von Oberalppass auf Pazolastock, SAC-Skitourenskala WS. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 12,
+        "sacId": 1785,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-piz-maler",
+    "name": "Piz Máler",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-5212",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Surrein",
+      "hoehe": 1354,
+      "koordinaten": {
+        "lat": 46.67596,
+        "lon": 8.78268
+      }
+    },
+    "gipfelhoehe": 2790,
+    "hoehenmeter": 1436,
+    "dauerStunden": 6.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS+",
+    "maxHangneigung": 33,
+    "exposition": [
+      "N",
+      "NW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 7.8,
+    "koordinaten": {
+      "lat": 46.6337,
+      "lon": 8.73219
+    },
+    "lawinenregion": {
+      "id": "CH-5212",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Surrein. Route von Surrein auf Piz Máler, SAC-Skitourenskala WS+. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 14,
+        "sacId": 5537,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-piz-giuv",
+    "name": "Piz Giuv",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-2223",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Rueras",
+      "hoehe": 1455,
+      "koordinaten": {
+        "lat": 46.66986,
+        "lon": 8.74288
+      }
+    },
+    "gipfelhoehe": 3096,
+    "hoehenmeter": 1640,
+    "dauerStunden": 7.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 4,
+    "technischeSchwierigkeit": 3,
+    "sacSkala": "ZS-",
+    "maxHangneigung": 38,
+    "exposition": [
+      "O",
+      "SO",
+      "S"
+    ],
+    "abfahrtscharakter": "gletscher",
+    "frequentierung": null,
+    "gletscher": true,
+    "streckeKm": 6.3,
+    "koordinaten": {
+      "lat": 46.70184,
+      "lon": 8.69259
+    },
+    "lawinenregion": {
+      "id": "CH-2223",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Rueras. Route von Rueras auf Piz Giuv, SAC-Skitourenskala ZS-. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 17,
+        "sacId": 3088,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-wasserbergfirst",
+    "name": "Wasserbergfirst",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-2134",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Schwarzenbach",
+      "hoehe": 955,
+      "koordinaten": {
+        "lat": 46.93821,
+        "lon": 8.83515
+      }
+    },
+    "gipfelhoehe": 2341,
+    "hoehenmeter": 1386,
+    "dauerStunden": 6.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 4,
+    "sacSkala": "S-",
+    "maxHangneigung": 41,
+    "exposition": [
+      "NO",
+      "S"
+    ],
+    "abfahrtscharakter": "steil",
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 5.4,
+    "koordinaten": {
+      "lat": 46.93954,
+      "lon": 8.78902
+    },
+    "lawinenregion": {
+      "id": "CH-2134",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Schwarzenbach (Bisistal). Route von Schwarzenbach auf Wasserbergfirst, SAC-Skitourenskala S-. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 275,
+        "sacId": 4777,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-grosshorn",
+    "name": "Grosshorn",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-5233",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Avers Pürt",
+      "hoehe": 1922,
+      "koordinaten": {
+        "lat": 46.46517,
+        "lon": 9.52558
+      }
+    },
+    "gipfelhoehe": 2781,
+    "hoehenmeter": 859,
+    "dauerStunden": 3.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L",
+    "maxHangneigung": 28,
+    "exposition": [
+      "NO",
+      "O"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 3.2,
+    "koordinaten": {
+      "lat": 46.44922,
+      "lon": 9.49774
+    },
+    "lawinenregion": {
+      "id": "CH-5233",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Pürt. Route von Avers Pürt auf Grosshorn, SAC-Skitourenskala L. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 185,
+        "sacId": 2450,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-motta-da-sett",
+    "name": "Motta da Sett",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-7211",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Bivio",
+      "hoehe": 1909,
+      "koordinaten": {
+        "lat": 46.45391,
+        "lon": 9.65688
+      }
+    },
+    "gipfelhoehe": 2638,
+    "hoehenmeter": 729,
+    "dauerStunden": 3.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 1,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L",
+    "maxHangneigung": 27,
+    "exposition": [
+      "NO",
+      "O"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 5.1,
+    "koordinaten": {
+      "lat": 46.41333,
+      "lon": 9.64829
+    },
+    "lawinenregion": {
+      "id": "CH-7211",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Bivio. Route von Bivio auf Motta da Sett, SAC-Skitourenskala L. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 1507,
+        "sacId": 5248,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-tscheischhorn",
+    "name": "Tscheischhorn",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-5233",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Juppa",
+      "hoehe": 2003,
+      "koordinaten": {
+        "lat": 46.45199,
+        "lon": 9.54842
+      }
+    },
+    "gipfelhoehe": 3019,
+    "hoehenmeter": 1016,
+    "dauerStunden": 4.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS",
+    "maxHangneigung": 34,
+    "exposition": [
+      "NO",
+      "O"
+    ],
+    "abfahrtscharakter": "gletscher",
+    "frequentierung": null,
+    "gletscher": true,
+    "streckeKm": 5.6,
+    "koordinaten": {
+      "lat": 46.42776,
+      "lon": 9.51735
+    },
+    "lawinenregion": {
+      "id": "CH-5233",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Juppa. Route von Juppa auf Tscheischhorn, SAC-Skitourenskala WS. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 160,
+        "sacId": 5822,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-piz-piot",
+    "name": "Piz Piot",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-7211",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Juf",
+      "hoehe": 2120,
+      "koordinaten": {
+        "lat": 46.44501,
+        "lon": 9.58035
+      }
+    },
+    "gipfelhoehe": 3053,
+    "hoehenmeter": 933,
+    "dauerStunden": 4.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS+",
+    "maxHangneigung": 44,
+    "exposition": [
+      "N",
+      "NO"
+    ],
+    "abfahrtscharakter": "gletscher",
+    "frequentierung": null,
+    "gletscher": true,
+    "streckeKm": 6.7,
+    "koordinaten": {
+      "lat": 46.40285,
+      "lon": 9.58686
+    },
+    "lawinenregion": {
+      "id": "CH-7211",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Juf. Route von Juf auf Piz Piot, SAC-Skitourenskala WS+. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 162,
+        "sacId": 5835,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-piz-palue",
+    "name": "Piz Palü",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-7112",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Diavolezza",
+      "hoehe": 2976,
+      "koordinaten": {
+        "lat": 46.41223,
+        "lon": 9.9655
+      }
+    },
+    "gipfelhoehe": 3898,
+    "hoehenmeter": 923,
+    "dauerStunden": 4.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 3,
+    "sacSkala": "ZS",
+    "maxHangneigung": 42,
+    "exposition": [
+      "N",
+      "NO"
+    ],
+    "abfahrtscharakter": "gletscher",
+    "frequentierung": null,
+    "gletscher": true,
+    "streckeKm": 5.4,
+    "koordinaten": {
+      "lat": 46.37884,
+      "lon": 9.96015
+    },
+    "lawinenregion": {
+      "id": "CH-7112",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von der Diavolezza über den Ostgipfel. Route von Diavolezza auf Piz Palü, SAC-Skitourenskala ZS. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 164,
+        "sacId": 5182,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-cunggel",
+    "name": "Cunggel",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-5122",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Peist RhB",
+      "hoehe": 1244,
+      "koordinaten": {
+        "lat": 46.82972,
+        "lon": 9.67174
+      }
+    },
+    "gipfelhoehe": 2413,
+    "hoehenmeter": 1169,
+    "dauerStunden": 5.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L",
+    "maxHangneigung": 30,
+    "exposition": [
+      "S",
+      "SW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 5.6,
+    "koordinaten": {
+      "lat": 46.8658,
+      "lon": 9.67195
+    },
+    "lawinenregion": {
+      "id": "CH-5122",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Peist. Route von Peist RhB auf Cunggel, SAC-Skitourenskala L. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 137,
+        "sacId": 4796,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-eggberg",
+    "name": "Eggberg",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-5111",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "St. Antönien Rüti",
+      "hoehe": 1461,
+      "koordinaten": {
+        "lat": 46.97284,
+        "lon": 9.82815
+      }
+    },
+    "gipfelhoehe": 2200,
+    "hoehenmeter": 740,
+    "dauerStunden": 3.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 1,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L",
+    "maxHangneigung": 31,
+    "exposition": [
+      "NO"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 4.0,
+    "koordinaten": {
+      "lat": 46.95772,
+      "lon": 9.82908
+    },
+    "lawinenregion": {
+      "id": "CH-5111",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von St. Antönien Litzirüti. Route von St. Antönien Rüti auf Eggberg, SAC-Skitourenskala L. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 193,
+        "sacId": 3015,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-vilan",
+    "name": "Vilan",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-5111",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Seewis Dorf",
+      "hoehe": 943,
+      "koordinaten": {
+        "lat": 46.9902,
+        "lon": 9.63934
+      }
+    },
+    "gipfelhoehe": 2375,
+    "hoehenmeter": 1432,
+    "dauerStunden": 6.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS+",
+    "maxHangneigung": 30,
+    "exposition": [
+      "O",
+      "SO"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 5.8,
+    "koordinaten": {
+      "lat": 47.01258,
+      "lon": 9.60313
+    },
+    "lawinenregion": {
+      "id": "CH-5111",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Seewis. Route von Seewis Dorf auf Vilan, SAC-Skitourenskala WS+. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 115,
+        "sacId": 2576,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-mattjisch-horn",
+    "name": "Mattjisch Horn",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-5122",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Langwies",
+      "hoehe": 1377,
+      "koordinaten": {
+        "lat": 46.82042,
+        "lon": 9.71256
+      }
+    },
+    "gipfelhoehe": 2461,
+    "hoehenmeter": 1084,
+    "dauerStunden": 4.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS",
+    "maxHangneigung": 31,
+    "exposition": [
+      "S",
+      "SW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 5.3,
+    "koordinaten": {
+      "lat": 46.85113,
+      "lon": 9.72359
+    },
+    "lawinenregion": {
+      "id": "CH-5122",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Langwies. Route von Langwies auf Mattjisch Horn, SAC-Skitourenskala WS. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 120,
+        "sacId": 2572,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-ful-berg",
+    "name": "Ful Berg",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-5112",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Calfreisen",
+      "hoehe": 1246,
+      "koordinaten": {
+        "lat": 46.84132,
+        "lon": 9.59509
+      }
+    },
+    "gipfelhoehe": 2394,
+    "hoehenmeter": 1148,
+    "dauerStunden": 5.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 3,
+    "sacSkala": "ZS",
+    "maxHangneigung": 35,
+    "exposition": [
+      "SO",
+      "S"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 4.8,
+    "koordinaten": {
+      "lat": 46.87148,
+      "lon": 9.61159
+    },
+    "lawinenregion": {
+      "id": "CH-5112",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Von Calfreisen. Route von Calfreisen auf Ful Berg, SAC-Skitourenskala ZS. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 118,
+        "sacId": 4722,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "ch-gatschieferspitz",
+    "name": "Gatschieferspitz",
+    "land": "CH",
+    "region": "SLF-Warnregion CH-5112",
+    "gebiet": "Schweizer Alpen",
+    "ausgangspunkt": {
+      "name": "Klosters Platz",
+      "hoehe": 1206,
+      "koordinaten": {
+        "lat": 46.86113,
+        "lon": 9.90038
+      }
+    },
+    "gipfelhoehe": 2675,
+    "hoehenmeter": 1469,
+    "dauerStunden": 6.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 4,
+    "sacSkala": "S-",
+    "maxHangneigung": 48,
+    "exposition": [
+      "N",
+      "NW"
+    ],
+    "abfahrtscharakter": "steil",
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 6.2,
+    "koordinaten": {
+      "lat": 46.83227,
+      "lon": 9.92694
+    },
+    "lawinenregion": {
+      "id": "CH-5112",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Nordabfahrt nach Klosters Platz. Route von Klosters Platz auf Gatschieferspitz, SAC-Skitourenskala S-. Routenverlauf aus den Skirouten von swisstopo und SAC; Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skirouten von swisstopo/SAC. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell von swisstopo berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skirouten der Schweiz (swisstopo in Zusammenarbeit mit dem SAC), über skitourenguru/Routes",
+        "lizenz": "Open Geo Data (OGD) swisstopo – Quellenangabe Pflicht, kommerzielle Nutzung mit Erlaubnis",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Switzerland",
+        "routeId": 697,
+        "sacId": 42140,
+        "hoehenmodell": "swisstopo, Dienste profile.json und height (api3.geo.admin.ch)"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
+        "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel (Gletscher-Layer nicht abrufbar): Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
     }
   }
 ]
