@@ -275,6 +275,36 @@ Proxy deployen und Schlüssel hinterlegen (siehe `worker/README.md`), danach `AI
 
 ---
 
+## Phase 7 – Belegte Tourendaten für die Schweiz
+
+**Ziel:** Die Beispielwerte durch Daten aus einer offenen, zitierbaren Quelle ersetzen.
+
+### Recherche
+
+| Quelle | Ergebnis |
+|---|---|
+| Skirouten swisstopo/SAC (über `skitourenguru/Routes`) | **verwendet**: 3.357 Schweizer Routen, OGD-Lizenz mit Quellenangabe |
+| Skirouten ÖAV/DAV/AVS (Österreich, Bayern, Südtirol) | nicht verwendet: CC BY-ND 4.0 erlaubt keine abgeleiteten Datensätze, dafür ist eine Einzelvereinbarung mit dem ÖAV nötig |
+| Italien (Skitourenguru) | nicht verwendet: private Lizenz |
+| OpenStreetMap (`piste:type=skitour`) | nicht verwendet: lückenhaft, ohne Schwierigkeit und Höhen |
+| Open Data Hub Südtirol | keine Tourenliste, nur Skigebiete und Pisten |
+
+### Umsetzung
+
+1. Skript `tools/import_swisstopo.py`: lädt die Routen (fester Versionsstand), setzt die Teilstücke über gemeinsame Endpunkte zusammen, berechnet Höhen, Steilheit und Exposition aus dem Höhenmodell von swisstopo, prüft Gletscher und ordnet die Lawinenregion zu.
+2. App: Tourdetailseite zeigt Quelle, Lizenz, Routen- und SAC-Nummer. Werte tragen das Etikett „Quelle“, „berechnet“ oder „Faustformel“ statt „Beispielwert“. Fehlende Angaben werden neutral bewertet.
+3. Tests angepasst (beliebige Anzahl Touren, Quellenprüfung, SAC-Skala passt zur technischen Stufe, neutrale Bewertung fehlender Angaben): 69 von 69 bestanden.
+
+### Gefundener Fehler
+
+Die Teilstücke einer Route stehen im Datensatz nicht in Wegreihenfolge. Das erste Zusammensetzen ergab Sprünge von bis zu 5 km. Lösung: Verkettung über gemeinsame Endpunkte, beginnend am offenen Ende. Danach hatte jede der 49 Routen genau zwei offene Enden.
+
+### Offen
+
+Das Skript braucht Zugriff auf api3.geo.admin.ch. Die Entwicklungsumgebung der KI hat diesen Zugriff nicht. Es wird deshalb einmal auf dem Rechner des Projektautors ausgeführt (`python3 tools/import_swisstopo.py`). Die Auswertung wurde vorher mit einem künstlichen Höhenmodell geprüft.
+
+---
+
 ## Offene Punkte
 
 | Punkt | Status |
@@ -282,5 +312,5 @@ Proxy deployen und Schlüssel hinterlegen (siehe `worker/README.md`), danach `AI
 | Abgleich mit der PDF-Aufgabenstellung | **erledigt** in Phase 6 |
 | Proxy deployen | **erledigt** (Cloudflare Worker `ski-touren-ki`, Adresse in `js/config.js`) |
 | Echter API-Test im Browser über GitHub Pages | offen |
-| Echte, lizenzierte Tourendaten | Ausblick |
+| Echte, lizenzierte Tourendaten | Schweiz: Quelle gefunden, Import-Skript fertig (Phase 7). Andere Länder: weitere Datensätze suchen |
 | Routing für echte Anfahrtszeiten | Ausblick |

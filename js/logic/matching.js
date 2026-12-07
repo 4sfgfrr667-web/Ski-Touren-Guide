@@ -96,6 +96,7 @@ export function scoreHangneigung(tour, prefs) {
 /** Abfahrtscharakter: Wunsch erfüllt oder "egal" = 1, sonst 0,3. */
 export function scoreAbfahrt(tour, prefs) {
   if (prefs.abfahrt === 'egal') return { score: 1, text: 'kein besonderer Wunsch' };
+  if (!tour.abfahrtscharakter) return { score: 0.6, text: 'Abfahrtscharakter nicht bekannt, neutral bewertet' };
   if (prefs.abfahrt === tour.abfahrtscharakter) return { score: 1, text: 'entspricht dem Wunsch' };
   return { score: 0.3, text: 'anderer Abfahrtscharakter als gewünscht' };
 }
@@ -109,6 +110,7 @@ export function scoreFrequentierung(tour, prefs) {
   if (prefs.frequentierung === 'egal' || !table[prefs.frequentierung]) {
     return { score: 1, text: 'kein besonderer Wunsch' };
   }
+  if (!tour.frequentierung) return { score: 0.6, text: 'Andrang nicht bekannt, neutral bewertet' };
   const score = table[prefs.frequentierung][tour.frequentierung];
   const wish = prefs.frequentierung === 'ruhig' ? 'ruhige Tour gewünscht' : 'gespurte, belebte Tour gewünscht';
   return { score, text: `${wish}, Tour ist ${tour.frequentierung} frequentiert` };

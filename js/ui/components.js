@@ -184,6 +184,19 @@ export const LEVEL_TEXT = { 1: 'leicht', 2: 'mittel', 3: 'schwierig', 4: 'sehr s
 export const COUNTRY = { AT: 'Österreich', DE: 'Deutschland', CH: 'Schweiz', IT: 'Italien' };
 export const DESCENT_TEXT = { offen: 'Offene Hänge', wald: 'Wald & Lichtungen', gletscher: 'Gletscher', steil: 'Steil & Rinnen' };
 export const CROWD_TEXT = { niedrig: 'wenig begangen', mittel: 'mäßig begangen', hoch: 'stark begangen' };
+export const NO_DATA = 'keine Angabe in der Quelle';
+
+/** Stammt die Tour aus einer belegten Quelle (statt Beispieldaten)? */
+export function isSourced(tour) {
+  return Boolean(tour.datenstatus && tour.datenstatus.verifiziert && tour.datenstatus.quelle);
+}
+
+/** Kennzeichnung je nach Herkunft: Beispielwert oder aus Quelle berechnet. */
+export function dataBadge(tour, sourcedText = 'berechnet') {
+  return isSourced(tour)
+    ? `<span class="badge-src" title="Aus offener Quelle abgeleitet – siehe Datenquelle">${esc(sourcedText)}</span>`
+    : simBadge('Beispielwert');
+}
 
 /** Schwierigkeit als 4 Balken (z. B. ▮▮▯▯). */
 export function levelBars(value, max = 4) {

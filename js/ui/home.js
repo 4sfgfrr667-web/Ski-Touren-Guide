@@ -52,7 +52,7 @@ export function renderHome(container) {
       </div>
     </section>
 
-    <p class="footer-note">Alle Tourendaten sind nicht verifizierte Beispieldaten. Die App ersetzt keine eigene Tourenplanung,
+    <p class="footer-note">Schweizer Touren: Skirouten von swisstopo und SAC (Open Geo Data, Höhenwerte berechnet). Alle anderen Touren sind nicht verifizierte Beispieldaten. Die App ersetzt keine eigene Tourenplanung,
       keine Lawinenausbildung und nicht den offiziellen Lawinenlagebericht.</p>
   </div>`;
 

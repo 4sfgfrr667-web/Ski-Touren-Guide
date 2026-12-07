@@ -126,3 +126,52 @@ Neben den 20 Beispieltouren gibt es eine Datenbank mit **echten Routen**. Sie wi
 **Was fehlt noch:** Höhenwerte, Höhenmeter und Dauer. Die Rohdaten haben keine Höhen. `tools/enrich_routes.py` ergänzt sie aus einem Höhenmodell (läuft auf einem Rechner mit Internet). `trackVollstaendig: false` (757 Routen) heißt, dass die Segmente der Route Verzweigungen haben und der gezeichnete Linienzug nur ein Teil ist. Die Länge zählt trotzdem alle Segmente.
 
 **Österreich, Südtirol, Bayern:** Diese Daten stehen unter CC BY-ND 4.0. Sie dürfen nur unverändert weitergegeben werden. Abgeleitete Daten gehören deshalb **nicht** in ein öffentliches Repository. Der Ordner `private/` ist in `.gitignore`, dort kann das Skript die Ausgabe für den Privatgebrauch ablegen. Für die Veröffentlichung braucht es eine Lizenz vom Alpenverein (Kontakt im README von skitourenguru/Routes).
+
+## 4.7 Belegte Schweizer Touren in der App (`data/tours.json`)
+
+Kapitel 4.6 beschreibt die große Routenliste ohne Höhen. Dieses Kapitel beschreibt die 49 Schweizer Touren, die vollständig ausgewertet in der App erscheinen.
+
+Die Schweizer Touren stammen nicht mehr aus Beispieldaten, sondern aus einer offenen, zitierbaren Quelle. Die Touren der anderen Länder bleiben vorerst Beispieldaten und sind weiter so gekennzeichnet.
+
+### Quelle
+
+| Merkmal | Wert |
+|---|---|
+| Datensatz | Skirouten der Schweiz, herausgegeben von swisstopo in Zusammenarbeit mit dem Schweizer Alpen-Club (SAC) |
+| Bezug | Repository `skitourenguru/Routes` auf GitHub, Ordner `Switzerland`, fester Stand `fbc0ba8` (12.11.2026) |
+| Lizenz | Open Geo Data (OGD) von swisstopo: freie Nutzung mit Quellenangabe, kommerzielle Nutzung nur mit Erlaubnis |
+| Inhalt | 3.357 Routen mit Start, Ziel, Name, SAC-Skitourenskala (von Fachleuten vergeben) und Routenverlauf |
+| Nicht enthalten | Höhen, Steilheit, Exposition, Dauer, Andrang, Abfahrtscharakter |
+| Höhenmodell | swisstopo, Dienste `profile.json` und `height` von api3.geo.admin.ch |
+
+### Auswahl
+
+49 Routen, die von einem Ort mit Straße, Bahn oder Seilbahn starten (`type = 0`), eine SAC-Nummer haben und höchstens die Schwierigkeit S- erreichen. Sie sind gleichmäßig auf acht Teilgebiete der Schweizer Alpen und vier Schwierigkeitsstufen verteilt. Dazu kommen die vier bisherigen Schweizer Beispieltouren (Flüela Schwarzhorn, Piz Lunghin, Allalinhorn, Sustenhorn), die jetzt durch ihre belegte Version ersetzt sind. Die Liste steht in `tools/import_swisstopo.py` (`SELECTION`).
+
+### Herkunft jedes Feldes
+
+| Feld | Herkunft |
+|---|---|
+| `name`, `ausgangspunkt.name`, `sacSkala` | direkt aus der Quelle |
+| `technischeSchwierigkeit` | aus der SAC-Skala: L → 1, WS → 2, ZS → 3, ab S → 4 |
+| `hoehenmeter`, `gipfelhoehe`, `ausgangspunkt.hoehe` | Höhenprofil entlang der Route (200 Punkte) |
+| `maxHangneigung`, `exposition` | Geländeneigung und Hangrichtung an Stichprobenpunkten (steilste Stellen der Spur und oberer Teil), berechnet aus zwei Nachbarpunkten im Abstand von 20 m |
+| `dauerStunden` | Faustformel: Aufstieg 350 Hm/h und 4 km/h (größere Zeit plus halbe kleinere), Abfahrt ein Viertel davon |
+| `konditionelleSchwierigkeit` | aus den Höhenmetern: unter 850 → 1, unter 1200 → 2, unter 1600 → 3, sonst 4 |
+| `gletscher` | Gletscher-Layer von geo.admin an Punkten entlang der Route. Ist er nicht abrufbar, gilt vorsichtig: Gipfel ab 3000 m = Gletschertour. Welche Methode verwendet wurde, steht in `datenstatus.felder.gletscher`. |
+| `abfahrtscharakter` | nur „gletscher“ oder „steil“ (ab 38°), sonst `null` |
+| `frequentierung` | `null` (nicht in der Quelle) |
+| `koordinaten` | aus Schweizer Landeskoordinaten (LV95) umgerechnet, Näherungsformel von swisstopo |
+| `lawinenregion`, `region` | Mikroregion des SLF, wie in Kapitel 4.2 |
+
+`datenstatus` enthält zusätzlich `quelle` (Name, Lizenz, Link, Routen- und SAC-Nummer) und `felder` (Herkunft je Feld). Die App zeigt diese Angaben auf der Tourdetailseite an.
+
+### Fehlende Angaben in der Bewertung
+
+Andrang und Abfahrtscharakter fehlen in der Quelle. Statt sie zu erfinden, sind sie `null`. Die Bewertung behandelt fehlende Werte neutral mit 0,6 Teilpunkten, wenn der Nutzer einen Wunsch angegeben hat (bei „egal“ volle Punkte). So wird eine Tour weder bevorzugt noch benachteiligt, nur weil eine Angabe fehlt.
+
+### Grenzen
+
+- Die Steilheit stammt aus Stichproben entlang der Spur. Steilere Stellen direkt neben der Spur oder zwischen zwei Stichproben können fehlen.
+- Die Dauer ist eine Schätzung, keine Messung.
+- Die Route ist belegt, aber nicht vor Ort überprüft. Aktuelle Verhältnisse, Lawinenlage und Fachliteratur bleiben Pflicht.

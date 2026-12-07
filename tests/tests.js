@@ -65,16 +65,26 @@ const prefs = (over = {}) => ({ ...DEFAULT_PREFERENCES, ...over });
  * 1. Tourendatenbank
  * ================================================================ */
 group('Tourendatenbank (data/tours.json)', () => {
-  test('enthält genau 20 Touren', () => eq(tours.length, 20));
-  test('alle IDs sind eindeutig', () => eq(new Set(tours.map((t) => t.id)).size, 20));
+  test('enthält mindestens 20 Touren', () => ok(tours.length >= 20, `${tours.length} Touren`));
+  test('alle IDs sind eindeutig', () => eq(new Set(tours.map((t) => t.id)).size, tours.length));
   test('alle 4 Länder sind vertreten', () => eq([...new Set(tours.map((t) => t.land))].sort(), ['AT', 'CH', 'DE', 'IT']));
   test('jede Tour hat alle Pflichtfelder', () => {
     const fields = ['id', 'name', 'land', 'region', 'ausgangspunkt', 'hoehenmeter', 'dauerStunden', 'konditionelleSchwierigkeit',
       'technischeSchwierigkeit', 'maxHangneigung', 'exposition', 'abfahrtscharakter', 'frequentierung', 'gipfelhoehe', 'koordinaten', 'datenstatus'];
-    tours.forEach((t) => fields.forEach((f) => ok(t[f] !== undefined && t[f] !== null, `${t.id}: Feld ${f} fehlt`)));
+    const optionalBeiQuelle = ['abfahrtscharakter', 'frequentierung']; // fehlen in offenen Quellen → null erlaubt
+    tours.forEach((t) => fields.forEach((f) => ok(t[f] !== undefined && (t[f] !== null || (optionalBeiQuelle.includes(f) && t.datenstatus.quelle)), `${t.id}: Feld ${f} fehlt`)));
   });
-  test('jede Tour ist als NICHT verifiziert gekennzeichnet', () => {
-    tours.forEach((t) => { eq(t.datenstatus.verifiziert, false, t.id); eq(t.datenstatus.art, 'Beispieldaten', t.id); });
+  test('jede Tour ist entweder Beispiel (nicht verifiziert) oder hat eine vollständige Quellenangabe', () => {
+    tours.forEach((t) => {
+      const d = t.datenstatus;
+      if (d.art === 'Beispieldaten') { eq(d.verifiziert, false, t.id); return; }
+      eq(d.art, 'Offene Daten', t.id);
+      ok(d.verifiziert === true && d.quelle && d.quelle.name && d.quelle.lizenz && d.quelle.url && d.quelle.routeId, `${t.id}: Quelle unvollständig`);
+    });
+  });
+  test('belegte Touren tragen die SAC-Skala und eine passende technische Stufe', () => {
+    const stufe = (s) => (s.startsWith('L') ? 1 : s.startsWith('WS') ? 2 : s.startsWith('ZS') ? 3 : 4);
+    tours.filter((t) => t.datenstatus.quelle).forEach((t) => eq(t.technischeSchwierigkeit, stufe(t.sacSkala), t.id));
   });
   test('Wertebereiche sind gültig', () => {
     const DIRS = ['N', 'NO', 'O', 'SO', 'S', 'SW', 'W', 'NW'];
@@ -83,8 +93,8 @@ group('Tourendatenbank (data/tours.json)', () => {
       ok([1, 2, 3, 4].includes(t.konditionelleSchwierigkeit), `${t.id} Kondition`);
       ok(t.maxHangneigung >= 15 && t.maxHangneigung <= 50, `${t.id} Hangneigung`);
       ok(t.exposition.length > 0 && t.exposition.every((e) => DIRS.includes(e)), `${t.id} Exposition`);
-      ok(['offen', 'wald', 'gletscher', 'steil'].includes(t.abfahrtscharakter), `${t.id} Abfahrt`);
-      ok(['niedrig', 'mittel', 'hoch'].includes(t.frequentierung), `${t.id} Frequentierung`);
+      ok(['offen', 'wald', 'gletscher', 'steil', null].includes(t.abfahrtscharakter), `${t.id} Abfahrt`);
+      ok(['niedrig', 'mittel', 'hoch', null].includes(t.frequentierung), `${t.id} Frequentierung`);
     });
   });
   test('Koordinaten liegen im Alpenraum (43–48,5° N, 5–17° O)', () => {
@@ -215,6 +225,11 @@ group('Matching-Algorithmus (matching.js)', () => {
     near(scoreFrequentierung(fakeTour({ frequentierung: 'hoch' }), prefs({ frequentierung: 'ruhig' })).score, 0.2);
     near(scoreFrequentierung(fakeTour({ frequentierung: 'hoch' }), prefs({ frequentierung: 'belebt' })).score, 1);
   });
+  test('fehlende Angaben (Andrang, Abfahrt) werden neutral mit 0,6 bewertet', () => {
+    near(scoreFrequentierung(fakeTour({ frequentierung: null }), prefs({ frequentierung: 'ruhig' })).score, 0.6);
+    near(scoreAbfahrt(fakeTour({ abfahrtscharakter: null }), prefs({ abfahrt: 'wald' })).score, 0.6);
+    near(scoreAbfahrt(fakeTour({ abfahrtscharakter: null }), prefs({ abfahrt: 'egal' })).score, 1);
+  });
   test('Sortierung "match" absteigend, "hoehenmeter" aufsteigend', () => {
     const c = tours.slice(0, 8).map((t) => ({ tour: t, travelMin: 60 }));
     const m = rankTours(c, prefs(), 'match');
@@ -224,7 +239,7 @@ group('Matching-Algorithmus (matching.js)', () => {
   });
   test('Gesamtsuche: keine ausgeschlossene Tour taucht in den Ergebnissen auf', () => {
     const r = runSearch(tours, prefs({ startort: 'innsbruck' }), startorte);
-    eq(r.results.length + r.excluded.length, 20);
+    eq(r.results.length + r.excluded.length, tours.length);
     const ids = new Set(r.results.map((x) => x.tour.id));
     r.excluded.forEach((e) => ok(!ids.has(e.tour.id)));
   });

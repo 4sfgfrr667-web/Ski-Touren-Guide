@@ -8,7 +8,7 @@
 
 import {
   icon, esc, mountainArt, favButton, bindFavButtons, levelBars, compassRose, simBadge,
-  formatDuration, formatMinutes, COUNTRY, LEVEL_TEXT, DESCENT_TEXT, CROWD_TEXT,
+  formatDuration, formatMinutes, COUNTRY, LEVEL_TEXT, DESCENT_TEXT, CROWD_TEXT, NO_DATA, isSourced, dataBadge,
 } from './components.js';
 import { getTourById, getStartorte } from '../data/tourRepository.js';
 import { getSearch, hasSearch } from '../store/preferences.js';
@@ -52,7 +52,15 @@ export function renderDetail(container, params) {
     </section>`;
   }
 
-  const sim = simBadge('Beispielwert');
+  const sim = dataBadge(tour);
+  const src = dataBadge(tour, 'Quelle');
+  const q = tour.datenstatus.quelle;
+  const dataNotice = isSourced(tour)
+    ? `<div class="notice" style="margin:12px 0 20px">${icon('info')}
+      <div><strong>Belegte Daten: ${esc(q.name)}</strong> (Route ${esc(String(q.routeId))}${q.sacId ? `, SAC-Nr. ${esc(String(q.sacId))}` : ''}).
+      ${esc(tour.datenstatus.hinweis)} Lizenz: ${esc(q.lizenz)}. <a href="${esc(q.url)}" target="_blank" rel="noopener">Datensatz ansehen</a></div></div>`
+    : `<div class="notice" style="margin:12px 0 20px">${icon('info')}
+      <div><strong>Nicht verifizierte Beispieldaten.</strong> ${esc(tour.datenstatus.hinweis)}</div></div>`;
   container.innerHTML = `
   <div class="page">
     <a class="back-link" href="${hasSearch() ? '#/ergebnisse' : '#/'}">${icon('back')} ${hasSearch() ? 'Zu den Ergebnissen' : 'Zur Startseite'}</a>
@@ -66,22 +74,21 @@ export function renderDetail(container, params) {
       </div>
     </div>
 
-    <div class="notice" style="margin:12px 0 20px">${icon('info')}
-      <div><strong>Nicht verifizierte Beispieldaten.</strong> ${esc(tour.datenstatus.hinweis)}</div></div>
+    ${dataNotice}
 
     <div class="detail-layout">
       <div>
         <div class="facts stagger">
           ${fact('up', 'Höhenmeter', `${tour.hoehenmeter} Hm`, sim)}
-          ${fact('clock', 'Dauer', tour.tage > 1 ? `${tour.tage} Tage (ca. ${formatDuration(tour.dauerStunden)})` : `ca. ${formatDuration(tour.dauerStunden)}`, sim)}
+          ${fact('clock', 'Dauer', tour.tage > 1 ? `${tour.tage} Tage (ca. ${formatDuration(tour.dauerStunden)})` : `ca. ${formatDuration(tour.dauerStunden)}`, isSourced(tour) ? dataBadge(tour, 'Faustformel') : sim)}
           ${fact('flag', 'Gipfelhöhe', `${tour.gipfelhoehe} m`, sim)}
-          ${fact('pin', 'Ausgangspunkt', `${esc(tour.ausgangspunkt.name)}<br><span class="muted" style="font-weight:400">${tour.ausgangspunkt.hoehe} m</span>`, sim)}
+          ${fact('pin', 'Ausgangspunkt', `${esc(tour.ausgangspunkt.name)}<br><span class="muted" style="font-weight:400">${tour.ausgangspunkt.hoehe} m</span>`, isSourced(tour) ? src : sim)}
           ${fact('car', 'Anfahrt', travelMin != null ? `ca. ${formatMinutes(travelMin)}<br><span class="muted" style="font-weight:400">ab ${esc(start.name)}</span>` : 'kein Startort', simBadge('simuliert'))}
           ${fact('slope', 'Max. Hangneigung', `${tour.maxHangneigung}°`, sim)}
-          ${fact('ski', 'Technik', `${levelBars(tour.technischeSchwierigkeit)} ${LEVEL_TEXT[tour.technischeSchwierigkeit]}`, sim)}
+          ${fact('ski', 'Technik', `${levelBars(tour.technischeSchwierigkeit)} ${LEVEL_TEXT[tour.technischeSchwierigkeit]}${tour.sacSkala ? `<br><span class="muted" style="font-weight:400">SAC-Skala ${esc(tour.sacSkala)}</span>` : ''}`, isSourced(tour) ? src : sim)}
           ${fact('group', 'Kondition', `${levelBars(tour.konditionelleSchwierigkeit)} ${LEVEL_TEXT[tour.konditionelleSchwierigkeit]}`, sim)}
-          ${fact(tour.gletscher ? 'glacier' : 'mountain', 'Abfahrt', `${DESCENT_TEXT[tour.abfahrtscharakter]}${tour.gletscher ? '<br><span style="color:var(--orange-dark)">Gletscher!</span>' : ''}`, sim)}
-          ${fact('eye', 'Andrang', CROWD_TEXT[tour.frequentierung], sim)}
+          ${fact(tour.gletscher ? 'glacier' : 'mountain', 'Abfahrt', `${DESCENT_TEXT[tour.abfahrtscharakter] || NO_DATA}${tour.gletscher ? '<br><span style="color:var(--orange-dark)">Gletscher!</span>' : ''}`, tour.abfahrtscharakter ? sim : '')}
+          ${fact('eye', 'Andrang', CROWD_TEXT[tour.frequentierung] || NO_DATA, tour.frequentierung ? sim : '')}
         </div>
 
         <section class="section">
@@ -103,7 +110,7 @@ export function renderDetail(container, params) {
         </section>
 
         <section class="section">
-          <h3>Lage ${simBadge('Koordinaten ungefähr')}</h3>
+          <h3>Lage ${isSourced(tour) ? dataBadge(tour, 'Quelle') : simBadge('Koordinaten ungefähr')}</h3>
           <div id="map" class="map card" role="region" aria-label="Karte"></div>
           <p class="source-line">Karte: © OpenStreetMap-Mitwirkende, OpenTopoMap (CC-BY-SA)</p>
         </section>

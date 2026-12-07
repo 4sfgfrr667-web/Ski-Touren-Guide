@@ -67,7 +67,7 @@ function draw(container) {
       </div>
     </div>
     <div class="notice" style="margin-bottom:18px">${icon('info')}
-      <div><strong>Beispieldaten.</strong> Tourenwerte sind nicht verifiziert, Anfahrtszeiten sind aus der Luftlinie geschätzt (simuliert).
+      <div><strong>Datenherkunft.</strong> Schweizer Touren stammen aus den Skirouten von swisstopo und SAC (Höhenwerte berechnet), alle anderen sind nicht verifizierte Beispieldaten. Anfahrtszeiten sind aus der Luftlinie geschätzt (simuliert).
       Prüfe vor jeder Tour den aktuellen <a href="#/bedingungen">Lawinenlagebericht</a>.</div>
     </div>
     ${cards}

@@ -11,7 +11,7 @@
  *   - Fehlende Werte heißen "nicht verfügbar" und werden unten aufgelistet.
  */
 
-import { icon, esc, compassRose, formatDateTime, COUNTRY } from './components.js';
+import { icon, esc, compassRose, formatDateTime, COUNTRY, dataBadge } from './components.js';
 import { getAllTours, getTourById } from '../data/tourRepository.js';
 import { getFavorites } from '../store/preferences.js';
 import { navigate } from '../router.js';
@@ -207,7 +207,7 @@ function aspectsHtml(r, tour) {
     <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
       ${compassRose(tour.exposition, warn, 140)}
       <div style="flex:1;min-width:220px">
-        <p style="margin-bottom:6px">Haupthänge der Tour: <strong>${tour.exposition.join(', ')}</strong> <span class="badge-sim">Beispielwert</span></p>
+        <p style="margin-bottom:6px">Haupthänge der Tour: <strong>${tour.exposition.join(', ')}</strong> ${dataBadge(tour)}</p>
         ${!r.verfuegbar ? '<p class="muted">Ohne Lagebericht ist kein Abgleich möglich.</p>'
     : overlap.length
       ? `<p style="color:var(--orange-dark)"><strong>Achtung:</strong> Die Expositionen ${overlap.join(', ')} der Tour liegen laut Lagebericht in einem Bereich mit Lawinenproblem (orange markiert).</p>`
