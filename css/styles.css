@@ -1,5 +1,5 @@
 /* =====================================================================
-   Ski-Touren-Guide – Design-System
+   Skitouren-Finder – Design-System
    ---------------------------------------------------------------------
    Aufbau dieser Datei:
    1. Design-Variablen (Farben, Abstände, Schriften)
@@ -489,3 +489,54 @@ select.input:focus, input.input:focus { outline: none; border-color: var(--green
 .ai-box .badge { font-size: .7rem; padding: 2px 8px; border-radius: 999px; background: var(--orange); color: #fff; font-weight: 600; }
 .ai-result { padding: 10px 12px; border-radius: 12px; background: rgba(31, 77, 58, .08); }
 .ai-result.ai-error { background: var(--orange-soft); }
+
+/* =====================================================================
+   Dunkelgraue Seitenfläche
+   ---------------------------------------------------------------------
+   Die Seite selbst ist dunkelgrau. Text direkt auf dem Grau ist hell.
+   Karten, Hinweise und Formularfelder bleiben hell mit dunkler Schrift.
+   ===================================================================== */
+:root {
+  --page: #2B2E31;          /* Hintergrund der Seite */
+  --page-2: #35393D;        /* etwas heller, für Leisten */
+  --on-page: #ECE8E0;       /* Text auf dem Grau */
+  --on-page-muted: #B4B9B4; /* Nebentext auf dem Grau */
+  --on-page-accent: #9FC4AB;/* Akzent (Grün) auf dem Grau */
+}
+body { background: var(--page); color: var(--on-page); }
+h1, h2, h3 { color: var(--on-page); }
+a { color: var(--on-page-accent); }
+small, .muted, .empty, .footer-note, .source-line, .source-line a { color: var(--on-page-muted); }
+.eyebrow { color: var(--on-page-accent); }
+.back-link { color: var(--on-page-accent); }
+.btn-ghost { color: var(--on-page); border-color: rgba(236, 232, 224, .35); }
+.btn-ghost:hover { background: rgba(236, 232, 224, .1); }
+
+/* Leisten oben und unten */
+.topbar { background: rgba(43, 46, 49, .9); border-bottom-color: rgba(255, 255, 255, .08); }
+.brand { color: var(--on-page); }
+.nav a { color: var(--on-page-muted); }
+.nav a.active { color: var(--on-page); }
+.nav-top a:hover { background: rgba(236, 232, 224, .1); color: var(--on-page); }
+.nav-top a.active { background: var(--green-700); color: var(--cream); }
+.nav-bottom { background: rgba(53, 57, 61, .96); border-top-color: rgba(255, 255, 255, .08); }
+.finder-nav { background: rgba(43, 46, 49, .9) !important; }
+.progress span { background: #4A4F54; }
+
+/* Helle Flächen: dunkle Schrift wie bisher */
+.card, .tour-card, .ai-box, .option label, .input, .seg, .notice, .forecast div {
+  color: var(--text);
+}
+.card h1, .card h2, .card h3, .tour-card h2, .tour-card h3, .ai-box h2, .notice strong { color: var(--green-900); }
+.card a, .notice a, .ai-box a { color: var(--green-700); }
+.card .muted, .card small, .card .source-line, .card .source-line a, .tour-card .muted, .ai-box .muted, .ai-box .hint,
+.option label .muted { color: var(--muted); }
+.card .eyebrow { color: var(--green-500); }
+.card .btn-ghost, .ai-box .btn-ghost { color: var(--green-800); border-color: var(--green-200); }
+.card .btn-ghost:hover { background: var(--green-100); }
+.seg.active { color: var(--cream); }
+.field .label, .field legend.label { color: var(--on-page) !important; }
+.field .hint { color: var(--on-page-muted); }
+.card .field .label, .card .field legend.label, .ai-box .field .label { color: var(--green-900) !important; }
+.card .field .hint { color: var(--muted); }
+.range-row output { color: var(--on-page); }

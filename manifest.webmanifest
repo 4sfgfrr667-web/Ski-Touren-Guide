@@ -1,13 +1,13 @@
 {
-  "name": "Ski-Touren-Guide",
-  "short_name": "Skitouren",
+  "name": "Skitouren-Finder",
+  "short_name": "Skitouren-Finder",
   "description": "Intelligente Suche und Empfehlung von Skitouren im Alpenraum.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F8F8F4",
-  "theme_color": "#1E3A2B",
+  "background_color": "#2B2E31",
+  "theme_color": "#2B2E31",
   "icons": [
     {
       "src": "assets/icons/icon-192.png",
