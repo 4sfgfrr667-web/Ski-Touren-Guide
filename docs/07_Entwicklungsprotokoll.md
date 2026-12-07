@@ -347,6 +347,12 @@ Das Skript braucht Zugriff auf api3.geo.admin.ch. Die Entwicklungsumgebung der K
 
 ---
 
+## Phase 11 – Bayern mit geschätzter Schwierigkeit
+
+**Auftrag:** Variante 1 („ja dann eins“): bayerische Routen aufnehmen und die technische Stufe aus der Steilheit schätzen, offen gekennzeichnet. Umsetzung in `tools/import_oeav.py DE`, Kennzeichnung `technikGeschaetzt`, neuer Test für die Schätzregel (74 von 74 bestanden).
+
+---
+
 ## Offene Punkte
 
 | Punkt | Status |

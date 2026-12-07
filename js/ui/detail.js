@@ -85,7 +85,7 @@ export function renderDetail(container, params) {
           ${fact('pin', 'Ausgangspunkt', `${esc(tour.ausgangspunkt.name)}<br><span class="muted" style="font-weight:400">${tour.ausgangspunkt.hoehe} m</span>`, isSourced(tour) ? src : sim)}
           ${fact('car', 'Anfahrt', travelMin != null ? `ca. ${formatMinutes(travelMin)}<br><span class="muted" style="font-weight:400">ab ${esc(start.name)}</span>` : 'kein Startort', simBadge('simuliert'))}
           ${fact('slope', 'Max. Hangneigung', `${tour.maxHangneigung}°`, sim)}
-          ${fact('ski', 'Technik', `${levelBars(tour.technischeSchwierigkeit)} ${LEVEL_TEXT[tour.technischeSchwierigkeit]}${tour.sacSkala ? `<br><span class="muted" style="font-weight:400">SAC-Skala ${esc(tour.sacSkala)}</span>` : ''}`, isSourced(tour) ? src : sim)}
+          ${fact('ski', 'Technik', `${levelBars(tour.technischeSchwierigkeit)} ${LEVEL_TEXT[tour.technischeSchwierigkeit]}${tour.sacSkala ? `<br><span class="muted" style="font-weight:400">SAC-Skala ${esc(tour.sacSkala)}</span>` : ''}${tour.technikGeschaetzt ? '<br><span class="muted" style="font-weight:400">aus der Steilheit geschätzt</span>' : ''}`, tour.technikGeschaetzt ? dataBadge(tour, 'geschätzt') : isSourced(tour) ? src : sim)}
           ${fact('group', 'Kondition', `${levelBars(tour.konditionelleSchwierigkeit)} ${LEVEL_TEXT[tour.konditionelleSchwierigkeit]}`, sim)}
           ${fact(tour.gletscher ? 'glacier' : 'mountain', 'Abfahrt', `${DESCENT_TEXT[tour.abfahrtscharakter] || NO_DATA}${tour.gletscher ? '<br><span style="color:var(--orange-dark)">Gletscher!</span>' : ''}`, tour.abfahrtscharakter ? sim : '')}
           ${fact('eye', 'Andrang', CROWD_TEXT[tour.frequentierung] || NO_DATA, tour.frequentierung ? sim : '')}

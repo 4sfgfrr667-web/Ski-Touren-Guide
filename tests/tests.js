@@ -85,7 +85,14 @@ group('Tourendatenbank (data/tours.json)', () => {
   });
   test('belegte Touren tragen die SAC-Skala und eine passende technische Stufe', () => {
     const stufe = (s) => (s.startsWith('L') ? 1 : s.startsWith('WS') ? 2 : s.startsWith('ZS') ? 3 : 4);
-    tours.filter((t) => t.datenstatus.quelle).forEach((t) => eq(t.technischeSchwierigkeit, stufe(t.sacSkala), t.id));
+    tours.filter((t) => t.datenstatus.quelle && !t.technikGeschaetzt).forEach((t) => eq(t.technischeSchwierigkeit, stufe(t.sacSkala), t.id));
+  });
+  test('geschätzte technische Stufe folgt der Regel aus der Steilheit (≤30° 1, ≤35° 2, ≤40° 3, sonst 4)', () => {
+    const regel = (g) => (g <= 30 ? 1 : g <= 35 ? 2 : g <= 40 ? 3 : 4);
+    tours.filter((t) => t.technikGeschaetzt).forEach((t) => {
+      eq(t.technischeSchwierigkeit, regel(t.maxHangneigung), t.id);
+      eq(t.sacSkala, null, t.id);
+    });
   });
   test('Wertebereiche sind gültig', () => {
     const DIRS = ['N', 'NO', 'O', 'SO', 'S', 'SW', 'W', 'NW'];

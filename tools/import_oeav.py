@@ -43,15 +43,27 @@ import assign_regions as ar  # noqa: E402
 COMMIT = ch.COMMIT
 RAW = "https://raw.githubusercontent.com/skitourenguru/Routes/" + COMMIT + "/Austria/"
 DEM = "https://api.opentopodata.org/v1/eudem25m"
+# Kandidaten für Bayern (ohne Schwierigkeitsangabe), abwechselnd von West nach Ost
+DE_CANDIDATES = [904, 181, 6, 24, 29, 546, 561, 726, 4000, 183, 22, 27, 31, 547, 563, 728, 4001, 185, 172, 34, 32, 548, 630, 729, 4002, 186, 173, 5217, 565, 549, 631, 730, 4003, 187, 174, 5218, 568, 559, 633, 731, 4004, 188, 175, 5226, 571, 560, 634, 776, 4005, 246, 176, 5228, 572, 595, 635, 780, 4006, 248, 177, 5229, 711, 606, 636, 781, 4012, 250, 178, 6719, 715, 3857, 637, 783, 4013, 254, 179, 6725, 3894, 3858, 639, 784, 4014, 942, 180, 8537, 5202, 3859, 640, 785, 4015, 943, 182, 9120, 5203, 4527, 642, 786, 4016, 944, 958, 9121, 5204, 4539, 643, 787, 4017, 957, 5244, 9122, 5205, 5208, 645, 4591, 4018, 8143, 5245, 9131, 5206, 6606, 646, 5505, 4019, 8144, 5246, 9132, 5209, 6607, 647, 7529, 4020, 8559, 5247, 9133, 5210, 6885, 648, 7530, 4021, 8560, 5248, 9134, 5211, 6886, 725, 7531, 4022, 8561, 5249, 9135, 5213, 7052, 772, 7532, 4023, 8562, 5250, 9136, 5214, 8433, 773, 7533, 4024, 8563, 5251, 9137, 5215, 8434, 774, 7534, 4025, 8564, 5252, 9138, 5216, 8435, 775, 7540, 4026, 8565, 5253, 9139, 6727, 8436, 3880, 7541, 4027, 8566, 5254, 9352, 8447, 8437, 3881, 7542, 4028, 8567, 5257, 9353, 8448, 8438, 4533, 7543, 4029, 8568, 5258, 9354, 8518, 8439, 6755, 7544, 4030, 8569, 5259, 9355, 8519, 8440, 6756, 7547, 8706, 8570, 8539, 9356, 8526, 8441, 6764, 7551, 8707, 8571, 8540, 9357, 9145, 8442, 6765, 7555, 8708, 8572, 8541, 9147, 8443, 6767, 7568, 8709, 8573, 8542, 9148, 8444, 6768, 7574, 9014, 8574, 8543, 9154, 8445, 6769, 7576, 9015, 8575, 8544, 9155, 8446, 6770, 7577, 9016, 8576, 9104, 9156, 8514, 6776, 7578, 9023, 8577, 9105, 9157, 8515, 6777, 7579, 9024, 8578, 9106, 9158, 8527, 6778, 7580, 9025, 8579, 9107, 9159, 8528, 6779, 7581, 9028, 8580, 9108, 9160, 8529, 6780, 7582, 9029, 8581, 9109, 9164, 8530, 6781, 7583, 9030, 8582, 9110, 9165, 8531, 6784, 7584, 9031, 8583, 9111, 9166, 9170, 6788, 7585, 9032, 8584, 9112, 9167, 9173, 6791, 7586, 9033, 8585, 9113, 9168, 9174, 6792, 7587, 9034, 8586, 9114, 9169, 9175, 6793, 7588, 9035, 8587, 9115, 9171, 9176, 6794, 7589, 9036, 8594, 9116, 9172, 9177, 6795, 7590, 9038, 8595, 9117, 9214, 9178, 6796, 7591, 9039, 8596, 9118, 9334, 9181, 6797, 7592, 9040, 8597, 9119, 9336, 9182, 6798, 7593, 9041, 8598, 9123, 9337, 9183, 6800, 7594, 9042, 8599, 9124, 9338, 9184, 6801, 7598, 9043, 8600, 9125, 9339, 9185, 6802, 7599, 9044, 8601, 9126, 9340, 9186, 7082, 7600, 9045, 8602, 9127, 9341, 9187, 7083, 7601, 9046, 8603, 9128, 9342, 9188, 7092, 7602, 9047, 8628, 9129, 9343, 9189, 7096, 7603, 9049, 8629, 9140, 9344, 9190, 7097, 7604, 9052, 8631, 9141, 9345, 9191, 7102, 7605, 9056, 8632, 9142, 9347, 9192, 7137, 7606, 9057, 8641, 9143, 9348, 9193, 7142, 7607, 9058, 8642, 9144, 9349, 9194, 7143, 7608, 9059, 8655, 9358, 9350, 9195, 7145, 7609, 9060, 9091, 9360, 9389, 9196, 7339, 7610, 9067, 9092, 9361, 9390, 9197, 7340, 7611, 9089, 9093, 9363, 9490, 9198, 7526, 7612, 9090, 9094, 9364, 9491, 9199, 7527, 7613, 9451, 9095, 9365, 9492, 9200, 7528, 7614, 9476, 9096, 9386, 9494, 9201, 7545, 7615, 9478, 9097, 9519, 9495, 9204, 7546, 7617, 9479, 9098, 9520, 9498, 9205, 7548, 7618, 9480, 9099, 9521, 9550, 9207, 8492, 7619, 9481, 9100, 9522, 9551, 9208, 8493, 7620, 9483, 9149, 9523, 9553, 9308, 8494, 7622, 9484, 9150, 9524, 9554, 9323, 8495, 7623, 9488, 9151, 9525, 9555, 9326, 8513, 7624, 9489, 9153, 9527, 9556, 9327, 9081, 7625, 9536, 9368, 9528, 9557, 9328, 9082, 7627, 9583, 9369, 9529, 9558, 9329, 9083, 7628, 9584, 9370, 9538, 9559, 9332, 9084, 7629, 9585, 9371, 9539, 9496, 9085, 7630, 9586, 9372, 9541, 9514, 9086, 7631, 9587, 9373, 9542, 9515, 9088, 7632, 9588, 9374, 9544, 9516, 9202, 7796, 9589, 9375, 9545, 9546, 9203, 7813, 9590, 9376, 9548, 9209, 8467, 9591, 9377, 9549, 9210, 8473, 9592, 9378, 9552, 9211, 8475, 9593, 9380, 9212, 8476, 9594, 9381, 9213, 8491, 9595, 9382, 9285, 8710, 9383, 9286, 8711, 9384, 9287, 8712, 9385, 9288, 8713, 9391, 9289, 8714, 9392, 9290, 8716, 9394, 9291, 8717, 9395, 9293, 9001, 9400, 9294, 9002, 9401, 9295, 9003, 9486, 9300, 9004, 9487, 9301, 9005, 9530, 9302, 9006, 9532, 9310, 9007, 9560, 9311, 9008, 9561, 9313, 9009, 9562, 9314, 9011, 9563, 9315, 9012, 9564, 9320, 9013, 9565, 9512, 9017, 9513, 9018, 9019, 9020, 9021, 9022, 9061, 9062, 9065, 9066, 9068, 9069, 9070, 9073, 9074, 9075, 9076, 9077, 9078, 9079, 9080, 9215, 9216, 9218, 9219, 9220, 9221, 9224, 9227, 9231, 9250, 9251, 9252, 9253, 9254, 9255, 9257, 9258, 9259, 9260, 9261, 9262, 9266, 9269, 9273, 9274, 9275, 9316, 9318, 9500, 9501, 9502, 9503]
+
+
+def technik_aus_steilheit(grad):
+    """Schätzung, wenn die Quelle keine Schwierigkeit enthält: bis 30° → 1, bis 35° → 2, bis 40° → 3, darüber 4."""
+    return 1 if grad <= 30 else 2 if grad <= 35 else 3 if grad <= 40 else 4
+
+
 # Einstellungen je Land. Der Datensatz deckt Österreich, Bayern und Südtirol ab;
 # das Land einer Route ergibt sich aus der Lawinenwarnregion ihres Startpunkts.
 LANDS = {
     "AT": {"providers": ["AT-02", "AT-03", "AT-04", "AT-05", "AT-06", "AT-07", "AT-08"],
            "target": {1: 10, 2: 16, 3: 9, 4: 5}, "replace": {3788: "glungezer"},
            "gebiet": "Österreichische Alpen", "prefix": "at"},
+    # Bayern: der Datensatz enthält für Bayern keine Schwierigkeit und keinen Starttyp.
+    # Die technische Stufe wird daher aus der berechneten Steilheit geschätzt (estimate),
+    # Kandidaten sind Routen, deren Start nicht nach Hütte/Haus/Biwak benannt ist.
     "DE": {"providers": ["DE-BY"],
            "target": {1: 6, 2: 8, 3: 4, 4: 2}, "replace": {},
-           "gebiet": "Bayerische Alpen", "prefix": "de"},
+           "gebiet": "Bayerische Alpen", "prefix": "de", "estimate": True, "candidates": DE_CANDIDATES},
     "IT": {"providers": ["IT-32-BZ"],
            "target": {1: 8, 2: 12, 3: 7, 4: 3}, "replace": {5054: "rittner-horn", 5160: "schoentaufspitze"},
            "gebiet": "Südtirol", "prefix": "it"},
@@ -171,7 +183,12 @@ def build(p, segments, region):
         samples.append((slope, ch.DIRS[int((bearing + 22.5) // 45) % 8]))
     max_slope = round(max(s for s, _ in samples)) if samples else None
 
-    mdiff = int(p["mdiff"])
+    mdiff = int(p["mdiff"]) if p.get("mdiff") else None
+    estimated = mdiff is None
+    if estimated and max_slope is not None:
+        tech = technik_aus_steilheit(max_slope)
+    else:
+        tech = ch.technik(mdiff) if mdiff else None
     gletscher = summit["h"] >= ch.GLACIER_FALLBACK_M
     s_lat, s_lon = mgi_lambert_to_wgs84(start["e"], start["n"])
     g_lat, g_lon = mgi_lambert_to_wgs84(summit["e"], summit["n"])
@@ -187,8 +204,9 @@ def build(p, segments, region):
         "dauerStunden": ch.dauer(hm, km),
         "tage": 1,
         "konditionelleSchwierigkeit": ch.kondition(hm),
-        "technischeSchwierigkeit": ch.technik(mdiff),
-        "sacSkala": ch.SAC.get(mdiff, str(mdiff)),
+        "technischeSchwierigkeit": tech,
+        "sacSkala": ch.SAC.get(mdiff, str(mdiff)) if mdiff else None,
+        "technikGeschaetzt": estimated,
         "maxHangneigung": max_slope,
         "exposition": ch.main_aspects(samples) if samples else [],
         "abfahrtscharakter": "gletscher" if gletscher else "steil" if (max_slope or 0) >= 38 else None,
@@ -197,13 +215,15 @@ def build(p, segments, region):
         "streckeKm": round(km, 1),
         "koordinaten": {"lat": g_lat, "lon": g_lon},
         "lawinenregion": {"id": region["id"], "warndienst": region["warndienst"]},
-        "beschreibung": f"Route von {p['start']} auf {p['stop']}, Schwierigkeit {ch.SAC.get(mdiff, mdiff)} (SAC-Skala). "
-                        "Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. "
+        "beschreibung": f"Route von {p['start']} auf {p['stop']}, "
+                        + (f"Schwierigkeit {ch.SAC.get(mdiff, mdiff)} (SAC-Skala). " if mdiff else "Schwierigkeit in der Quelle nicht angegeben, aus der Steilheit geschätzt. ")
+                        + "Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. "
                         "Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
         "datenstatus": {
             "verifiziert": True,
             "art": "Offene Daten",
-            "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
+            "hinweis": ("Route aus den Skitourenrouten von ÖAV, DAV und AVS. Die Quelle enthält für diese Route keine Schwierigkeit: Die technische Stufe ist aus der berechneten Steilheit geschätzt." if estimated
+                        else "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS.") + " Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
             "erstellt": ch.TODAY,
             "quelle": {
                 "name": "Skitourenrouten Österreich, Bayern, Südtirol (ÖAV, DAV, AVS), über skitourenguru/Routes",
@@ -215,7 +235,8 @@ def build(p, segments, region):
                 "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org",
             },
             "felder": {
-                "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+                "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": ("Name und Ausgangspunkt aus der Quelle; technische Stufe GESCHÄTZT aus der maximalen Steilheit (bis 30° → 1, bis 35° → 2, bis 40° → 3, darüber 4), da die Quelle keine Schwierigkeit enthält"
+                    if estimated else "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet"),
                 "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
                 "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
                 "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
@@ -249,21 +270,29 @@ def main():
 
     target = cfg["target"]
     done, count, used = [], {b: 0 for b in target}, {t["id"] for t in keep}
-    order = list(cfg["replace"]) + [c for c in CANDIDATES if c not in cfg["replace"]]
+    cands = cfg.get("candidates", CANDIDATES)
+    order = list(cfg["replace"]) + [c for c in cands if c not in cfg["replace"]]
+    estimate = cfg.get("estimate", False)
+    built = 0  # Obergrenze: der freie Höhendienst erlaubt 1000 Abfragen pro Tag
     for rid in order:
         if all(count[b] >= target[b] for b in target):
             break
         p = comps.get(rid)
-        if not p or not p.get("mdiff"):
+        if not p or (not estimate and not p.get("mdiff")):
             continue
-        band = ch.technik(int(p["mdiff"]))
-        if count[band] >= target[band]:
-            continue
+        if not estimate:
+            band = ch.technik(int(p["mdiff"]))
+            if count[band] >= target[band]:
+                continue
         first = segments[int(str(p["segments"]).split(",")[0])][0]
         lat, lon = mgi_lambert_to_wgs84(first[0], first[1])
         hit = next(((pr, f) for pr, f in regions if ar.point_in_geometry(lon, lat, f["geometry"])), None)
         if not hit:
             continue  # Startpunkt liegt in einem anderen Land
+        if built >= 60:
+            print("Obergrenze von 60 berechneten Routen erreicht.")
+            break
+        built += 1
         print(f"[{len(done) + 1}] {p['stop']} ({p['start']})", flush=True)
         try:
             tour = build(p, segments, {"id": hit[1]["properties"]["id"], "warndienst": hit[0]})
@@ -272,6 +301,10 @@ def main():
             continue
         if tour["maxHangneigung"] is None or tour["hoehenmeter"] < 200:
             print("   übersprungen: Höhenwerte unvollständig")
+            continue
+        band = tour["technischeSchwierigkeit"]
+        if count[band] >= target[band]:
+            print(f"   übersprungen: Stufe {band} schon voll")
             continue
         if tour["id"] in used:
             tour["id"] += "-" + ch.slug(p["start"])
@@ -285,7 +318,7 @@ def main():
     print(f"\nFertig ({LAND}): {len(done)} belegte Touren. Je Stufe: {count} (Ziel {target}).")
     for t in done:
         print(f"  {t['id']:30s} {t['hoehenmeter']:5d} Hm  {t['maxHangneigung']:2d}°  {','.join(t['exposition']):10s} "
-              f"{t['sacSkala']:4s} Gipfel {t['gipfelhoehe']} m  Region={t['lawinenregion']['id']}")
+              f"{(t['sacSkala'] or 'gesch.'):6s} Gipfel {t['gipfelhoehe']} m  Region={t['lawinenregion']['id']}")
 
 
 if __name__ == "__main__":
