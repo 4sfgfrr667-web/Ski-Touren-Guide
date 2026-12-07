@@ -1,2 +1,4 @@
 tools/.cache/
 .DS_Store
+private/
+__pycache__/

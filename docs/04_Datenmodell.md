@@ -111,3 +111,18 @@ Alle Felder und Standardwerte stehen in `js/store/preferences.js` (`DEFAULT_PREF
 ## 4.5 Live-Daten (nicht gespeichert)
 
 Siehe Kapitel 2 und Phase 4 im Entwicklungsprotokoll. Lawinen- und Wetterdaten werden bei jedem Aufruf frisch geladen und nie dauerhaft gespeichert. Damit kann nie ein veralteter Wert als aktuell erscheinen.
+
+## 4.6 Echte Routen (`data/routen_ch.json`)
+
+Neben den 20 Beispieltouren gibt es eine Datenbank mit **echten Routen**. Sie wird aus den Rohdaten von [skitourenguru/Routes](https://github.com/skitourenguru/Routes) erzeugt (`tools/import_routes.py`).
+
+| Datei | Inhalt |
+|---|---|
+| `data/routen_ch.json` | 2692 Schweizer Skirouten: Name, Start, Ziel, SAC-Schwierigkeit (F bis EX), Länge, Start- und Zielkoordinaten |
+| `data/routen_ch_tracks.json` | Routenverlauf pro Route als kodierte Linie (Polyline, Genauigkeit 5 Stellen) |
+
+**Quelle und Lizenz:** swisstopo/SAC-Skirouten, OGD-Lizenz. Quellenangabe ist Pflicht, kommerzielle Nutzung braucht Erlaubnis. Die Quelle steht in jedem Eintrag.
+
+**Was fehlt noch:** Höhenwerte, Höhenmeter und Dauer. Die Rohdaten haben keine Höhen. `tools/enrich_routes.py` ergänzt sie aus einem Höhenmodell (läuft auf einem Rechner mit Internet). `trackVollstaendig: false` (757 Routen) heißt, dass die Segmente der Route Verzweigungen haben und der gezeichnete Linienzug nur ein Teil ist. Die Länge zählt trotzdem alle Segmente.
+
+**Österreich, Südtirol, Bayern:** Diese Daten stehen unter CC BY-ND 4.0. Sie dürfen nur unverändert weitergegeben werden. Abgeleitete Daten gehören deshalb **nicht** in ein öffentliches Repository. Der Ordner `private/` ist in `.gitignore`, dort kann das Skript die Ausgabe für den Privatgebrauch ablegen. Für die Veröffentlichung braucht es eine Lizenz vom Alpenverein (Kontakt im README von skitourenguru/Routes).
