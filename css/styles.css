@@ -550,3 +550,14 @@ small, .muted, .empty, .footer-note, .source-line, .source-line a { color: var(-
    ===================================================================== */
 body, body * { font-weight: 400 !important; }
 h1, h2, h3, h1 *, h2 *, h3 *, .brand-name { font-weight: 700 !important; }
+
+/* Bedingungen: Suche, Auswahl, Übersichtskarte */
+.cond-picker { display: grid; gap: 10px; grid-template-columns: 1fr; margin: 12px 0 8px; }
+@media (min-width: 700px) { .cond-picker { grid-template-columns: 1.3fr 1fr; } }
+.cond-search { position: relative; }
+.cond-hits { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px 0; list-style: none;
+  background: var(--white); border-radius: var(--radius-sm); box-shadow: var(--shadow-lift); max-height: 320px; overflow-y: auto; color: var(--text); }
+.cond-hits a { display: flex; flex-direction: column; gap: 2px; padding: 8px 14px; text-decoration: none; color: var(--green-900); }
+.cond-hits a:hover, .cond-hits a:focus { background: var(--green-100); outline: none; }
+.cond-hits .muted { color: var(--muted); font-size: .85rem; }
+.cond-map { height: 420px; }

@@ -15,20 +15,87 @@ import { icon, esc, compassRose, formatDateTime, COUNTRY, dataBadge } from './co
 import { getAllTours, getTourById } from '../data/tourRepository.js';
 import { getFavorites } from '../store/preferences.js';
 import { navigate } from '../router.js';
+import { groupByCountry, searchTours } from '../logic/tourLookup.js';
 import { getAvalancheReport, cleanText } from '../services/avalanche.js';
 import { getGeoSphere, getOpenMeteo, degToCompass } from '../services/weather.js';
 
 const DANGER_COLORS = ['#E2E9EE', 'var(--danger-1)', 'var(--danger-2)', 'var(--danger-3)', 'var(--danger-4)', 'var(--danger-5)'];
 const NA = 'nicht verfügbar';
 
+/* ------------------------------------------------------------------
+ * Tourauswahl: Suchfeld, Auswahlliste (nach Ländern, alphabetisch), Karte
+ * ------------------------------------------------------------------ */
 function tourSelect(selectedId) {
-  const byCountry = {};
-  getAllTours().forEach((t) => { (byCountry[t.land] = byCountry[t.land] || []).push(t); });
-  const groups = Object.entries(byCountry).map(([land, tours]) => `<optgroup label="${COUNTRY[land]}">
-    ${tours.map((t) => `<option value="${t.id}" ${t.id === selectedId ? 'selected' : ''}>${esc(t.name)} (${esc(t.region)})</option>`).join('')}
+  const groups = groupByCountry(getAllTours()).map((g) => `<optgroup label="${esc(g.name)}">
+    ${g.tours.map((t) => `<option value="${t.id}" ${t.id === selectedId ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}
   </optgroup>`).join('');
-  return `<label class="visually-hidden" for="cond-tour">Tour wählen</label>
-    <select class="input" id="cond-tour">${selectedId ? '' : '<option value="">Tour wählen …</option>'}${groups}</select>`;
+  return `<div class="cond-picker">
+    <div class="cond-search">
+      <label class="visually-hidden" for="cond-search">Tour suchen</label>
+      <input type="search" class="input" id="cond-search" placeholder="Tour suchen: Name, Ort oder Region" autocomplete="off"
+        role="combobox" aria-expanded="false" aria-controls="cond-hits">
+      <ul class="cond-hits" id="cond-hits" role="listbox" hidden></ul>
+    </div>
+    <label class="visually-hidden" for="cond-tour">Tour aus der Liste wählen</label>
+    <select class="input" id="cond-tour">${selectedId ? '' : '<option value="">… oder aus der Liste wählen</option>'}${groups}</select>
+  </div>`;
+}
+
+function mapHtml() {
+  return `<section class="section">
+    <div id="cond-map" class="map cond-map" role="region" aria-label="Karte aller Touren"></div>
+    <p class="source-line">Alle Touren auf der Karte. Mit Mausrad oder zwei Fingern zoomen, Punkt antippen für die Bedingungen.
+      Karte: © OpenStreetMap-Mitwirkende, OpenTopoMap (CC-BY-SA)</p>
+  </section>`;
+}
+
+function bindPicker(container) {
+  container.querySelector('#cond-tour').addEventListener('change', (e) => { if (e.target.value) navigate(`/bedingungen/${e.target.value}`); });
+  const input = container.querySelector('#cond-search');
+  const list = container.querySelector('#cond-hits');
+  let hits = [];
+  const show = () => {
+    hits = searchTours(getAllTours(), input.value);
+    list.hidden = input.value.trim() === '';
+    input.setAttribute('aria-expanded', String(!list.hidden));
+    list.innerHTML = hits.length
+      ? hits.map((t) => `<li role="option"><a href="#/bedingungen/${t.id}"><strong>${esc(t.name)}</strong>
+          <span class="muted">${esc(COUNTRY[t.land])} · ab ${esc(t.ausgangspunkt.name)}</span></a></li>`).join('')
+      : '<li class="muted" style="padding:10px 14px">Keine Tour gefunden.</li>';
+  };
+  input.addEventListener('input', show);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && hits[0]) navigate(`/bedingungen/${hits[0].id}`);
+    if (e.key === 'Escape') { input.value = ''; show(); }
+  });
+}
+
+/** Karte mit allen Touren (Leaflet). Gewählte Tour orange, alle anderen blau. */
+function drawOverviewMap(selected) {
+  const el = document.getElementById('cond-map');
+  if (!el) return;
+  if (!window.L) {
+    el.innerHTML = '<div class="empty">Karte nicht verfügbar (keine Internetverbindung?).</div>';
+    return;
+  }
+  const map = window.L.map(el, { scrollWheelZoom: true });
+  window.L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+    maxZoom: 16, attribution: '© OpenStreetMap, © OpenTopoMap',
+  }).addTo(map);
+  const points = [];
+  getAllTours().forEach((t) => {
+    const { lat, lon } = t.koordinaten;
+    points.push([lat, lon]);
+    const isSel = selected && t.id === selected.id;
+    window.L.circleMarker([lat, lon], {
+      radius: isSel ? 10 : 6, color: '#fff', weight: isSel ? 3 : 1.5,
+      fillColor: isSel ? '#E2711D' : '#2E6E9E', fillOpacity: 0.95,
+    }).addTo(map)
+      .bindTooltip(esc(t.name))
+      .on('click', () => navigate(`/bedingungen/${t.id}`));
+  });
+  if (selected) map.setView([selected.koordinaten.lat, selected.koordinaten.lon], 9);
+  else map.fitBounds(points, { padding: [24, 24] });
 }
 
 export function renderConditions(container, params) {
@@ -43,6 +110,7 @@ export function renderConditions(container, params) {
       <h1>Aktuelle Bedingungen</h1>
       <p class="muted">Lawinenlage, Wetter und Schnee für den Gipfelbereich einer Tour. Ausschließlich aus offiziellen bzw. dokumentierten Quellen.</p>
       ${tourSelect(null)}
+      ${mapHtml()}
       ${favs.length ? `<section class="section"><h3>Aus deiner Merkliste</h3><div class="chips">
         ${favs.map((t) => `<a class="chip chip-dark" href="#/bedingungen/${t.id}" style="text-decoration:none">${icon('heart')} ${esc(t.name)}</a>`).join('')}</div></section>` : ''}
       <section class="section card card-pad">
@@ -54,7 +122,8 @@ export function renderConditions(container, params) {
         </ul>
       </section>
     </div>`;
-    container.querySelector('#cond-tour').addEventListener('change', (e) => navigate(`/bedingungen/${e.target.value}`));
+    bindPicker(container);
+    drawOverviewMap(null);
     return;
   }
 
@@ -64,18 +133,20 @@ export function renderConditions(container, params) {
     <div class="eyebrow">Aktuelle Bedingungen</div>
     <h1 style="margin-bottom:4px">${esc(tour.name)}</h1>
     <p class="muted" style="margin-bottom:12px">${esc(tour.region)} · Gipfel ${tour.gipfelhoehe} m · Ausgangspunkt ${tour.ausgangspunkt.hoehe} m</p>
-    <div style="max-width:420px;margin-bottom:18px">${tourSelect(tour.id)}</div>
+    <div style="margin-bottom:18px">${tourSelect(tour.id)}</div>
     <div class="cond-grid">
       <section class="card card-pad" id="avalanche"><h2>Lawinenlage</h2><div class="loader">Lagebericht wird geladen …</div></section>
       <section class="card card-pad" id="weather"><h2>Wetter & Schnee</h2><div class="loader">Wetterdaten werden geladen …</div></section>
     </div>
     <section class="card card-pad section" id="aspects"></section>
+    ${mapHtml()}
     <section class="section" id="missing"></section>
     <p class="footer-note">Abgerufen: ${formatDateTime(new Date().toISOString())}. Die Daten werden bei jedem Aufruf neu geladen und nicht gespeichert.
       Die Beurteilung vor Ort und die eigene Tourenplanung ersetzt diese Seite nicht.</p>
   </div>`;
 
-  container.querySelector('#cond-tour').addEventListener('change', (e) => navigate(`/bedingungen/${e.target.value}`));
+  bindPicker(container);
+  drawOverviewMap(tour);
   loadAll(container, tour);
 }
 
@@ -212,7 +283,7 @@ function aspectsHtml(r, tour) {
     : overlap.length
       ? `<p style="color:var(--orange-dark)"><strong>Achtung:</strong> Die Expositionen ${overlap.join(', ')} der Tour liegen laut Lagebericht in einem Bereich mit Lawinenproblem (orange markiert).</p>`
       : '<p>Die Haupt-Expositionen der Tour liegen laut Lagebericht nicht in den genannten Problembereichen. Das bedeutet <strong>nicht</strong>, dass die Tour sicher ist.</p>'}
-        <p class="source-line">Grün: Exposition der Tour · Orange: Überschneidung mit Lawinenproblem im Höhenbereich der Tour</p>
+        <p class="source-line">Blau: Exposition der Tour · Orange: Überschneidung mit Lawinenproblem im Höhenbereich der Tour</p>
       </div>
     </div>`;
 }

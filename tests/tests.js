@@ -23,6 +23,7 @@ import { generatePacklist, drinkLiters } from '../js/logic/packlist.js';
 import { elevationApplies, elevationText, toGermanAspects, getAvalancheReport } from '../js/services/avalanche.js';
 import { windFromComponents, degToCompass, getGeoSphere, getOpenMeteo } from '../js/services/weather.js';
 import { sanitizePreferences, sanitizeHint } from '../js/logic/aiSanitize.js';
+import { normalize, groupByCountry, searchTours } from '../js/logic/tourLookup.js';
 import { addRoute, matchRoute } from '../js/router.js';
 import { DEFAULT_PREFERENCES } from '../js/store/preferences.js';
 
@@ -395,6 +396,39 @@ group('KI-Antwort prüfen (aiSanitize.js)', () => {
     eq(sanitizeHint('  Hallo  '), 'Hallo');
     eq(sanitizeHint('x'.repeat(1000)).length, 400);
     eq(sanitizeHint({}), '');
+  });
+});
+
+/* ================================================================
+ * 9. Tourensuche auf der Seite "Bedingungen"
+ * ================================================================ */
+group('Tourensuche und Sortierung (tourLookup.js)', () => {
+  test('Länder und Touren sind alphabetisch sortiert', () => {
+    const g = groupByCountry(tours);
+    eq(g.map((x) => x.name), [...g.map((x) => x.name)].sort((a, b) => a.localeCompare(b, 'de')));
+    g.forEach((x) => {
+      const names = x.tours.map((t) => t.name);
+      eq(names, [...names].sort((a, b) => a.localeCompare(b, 'de', { sensitivity: 'base' })), x.name);
+    });
+    eq(g.reduce((n, x) => n + x.tours.length, 0), tours.length);
+  });
+  test('Umlaute und Groß-/Kleinschreibung spielen keine Rolle', () => {
+    eq(normalize('Großer Bärenkopf'), 'grosser baerenkopf');
+    const t = [{ name: 'Flüela Schwarzhorn', land: 'CH', ausgangspunkt: { name: 'Flüelapass' }, region: 'x' }];
+    eq(searchTours(t, 'flueela').length, 1);
+    eq(searchTours(t, 'FLÜELA schwarz').length, 1);
+    eq(searchTours(t, 'piz').length, 0);
+  });
+  test('Suche findet auch über Ausgangspunkt und Land; leere Suche ergibt nichts', () => {
+    const t = [{ name: 'Gilfert', land: 'AT', ausgangspunkt: { name: 'Innerst' }, region: 'Tuxer Alpen' }];
+    eq(searchTours(t, 'innerst').length, 1);
+    eq(searchTours(t, 'österreich').length, 1);
+    eq(searchTours(t, '   ').length, 0);
+  });
+  test('Treffer am Namensanfang stehen vorne, höchstens 8 Treffer', () => {
+    const t = ['Ahorn', 'Zahn', 'Hornspitze'].map((n) => ({ name: n, land: 'AT', ausgangspunkt: { name: 'x' }, region: 'y' }));
+    eq(searchTours(t, 'horn').map((x) => x.name), ['Hornspitze', 'Ahorn']);
+    ok(searchTours(tours, 'a').length <= 8);
   });
 });
 

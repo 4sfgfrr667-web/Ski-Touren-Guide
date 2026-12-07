@@ -334,6 +334,17 @@ Das Skript braucht Zugriff auf api3.geo.admin.ch. Die Entwicklungsumgebung der K
 
 ---
 
+## Phase 10 – Seite „Bedingungen“: Sortierung, Suche, Karte
+
+**Auftrag:** Touren unter „Bedingungen“ je Land alphabetisch sortieren, eine Suche ermöglichen und eine Karte mit allen Touren zeigen, in der man zoomen kann.
+
+**Umsetzung:**
+1. `js/logic/tourLookup.js`: Gruppierung nach Land (Länder und Touren alphabetisch, deutsche Sortierregeln) und Textsuche über Name, Ausgangspunkt, Region und Land. Umlaute und Groß-/Kleinschreibung spielen keine Rolle („Groessglockner“ findet „Großglockner“). Treffer am Namensanfang stehen vorne.
+2. `js/ui/conditions.js`: Suchfeld mit Trefferliste (Enter öffnet den ersten Treffer), daneben die sortierte Auswahlliste, darunter eine Leaflet-Karte mit allen Touren. Mausrad- bzw. Zwei-Finger-Zoom ist eingeschaltet, ein Klick auf einen Punkt öffnet die Bedingungen dieser Tour, die gewählte Tour ist orange markiert.
+3. 4 neue Tests (73 von 73 bestanden).
+
+---
+
 ## Offene Punkte
 
 | Punkt | Status |
