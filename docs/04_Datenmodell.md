@@ -192,6 +192,12 @@ Import mit `tools/import_oeav.py`, gleiche Regeln wie für die Schweiz (Kapitel 
 
 **Auswahl:** 40 Touren mit Schwierigkeitsangabe, Start an Straße oder Bahn, verteilt über alle Gebiete des Datensatzes: 10 × leicht, 16 × wenig schwierig, 9 × ziemlich schwierig, 5 × schwierig. Der Datensatz enthält auch Südtirol und Bayern; aufgenommen werden nur Routen, deren Startpunkt in einer österreichischen Lawinenwarnregion liegt. Die Beispieltour Glungezer ist durch die belegte Route von Tulfes ersetzt.
 
+**Ergebnis des Laufs:** 40 Touren. Die Steilheit steigt mit der Schwierigkeit (leicht 26–33°, schwierig 38–53°).
+
+**Bekannte Ungenauigkeiten:**
+- Das EU-DEM (25 m) glättet Gipfel. Stichprobe gegen die Karte: Glungezer −30 m, Hochkönig −78 m, Großglockner −77 m, Birnhorn −96 m, Salzburger Hochthron −15 m. Gipfelhöhe und Höhenmeter sind also meist etwas zu niedrig. Genauer wäre das Geländemodell Österreich (10 m, data.gv.at).
+- Drei Routen im Wilden Kaiser (Goinger Törl, Kleines Törl, Regalpscharte) führen durch enge Rinnen zwischen Felswänden. Dort ergibt die Berechnung 59°, weil die Wände mitgemessen werden. Der Wert bleibt stehen (sicherere Seite) und ist bei der Tour erklärt.
+
 **Lücke im Datensatz:** Bei rund 4.000 der 5.094 Routen fehlt die Schwierigkeit, darunter bekannte Touren wie Zischgeles, Lampsenspitze oder Pirchkogel. Diese bleiben vorerst Beispieldaten.
 
 **Rechte:** Der Datensatz steht laut Herausgeber unter CC BY-ND 4.0, das abgeleitete Datensätze nicht abdeckt. Die Nutzung in dieser App beruht auf der Angabe des Projektautors, Mitglied des ÖAV zu sein und über die Rechte an diesen Daten zu verfügen. Für eine Veröffentlichung über das Uni-Projekt hinaus sollte eine schriftliche Zustimmung des ÖAV vorliegen (Ansprechpartner laut Datensatz: Projektleitung Skitourenrouten, ÖAV). Namensnennung: © ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0.

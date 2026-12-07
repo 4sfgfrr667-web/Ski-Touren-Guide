@@ -1,49 +1,5 @@
 [
   {
-    "id": "glungezer",
-    "name": "Glungezer",
-    "land": "AT",
-    "region": "Tuxer Alpen",
-    "gebiet": "Tirol",
-    "ausgangspunkt": {
-      "name": "Tulfes, Parkplatz Halsmarter",
-      "hoehe": 1567,
-      "koordinaten": {
-        "lat": 47.244,
-        "lon": 11.539
-      }
-    },
-    "gipfelhoehe": 2677,
-    "hoehenmeter": 1110,
-    "dauerStunden": 5.0,
-    "tage": 1,
-    "konditionelleSchwierigkeit": 2,
-    "technischeSchwierigkeit": 1,
-    "maxHangneigung": 30,
-    "exposition": [
-      "N",
-      "NW"
-    ],
-    "abfahrtscharakter": "offen",
-    "frequentierung": "hoch",
-    "gletscher": false,
-    "koordinaten": {
-      "lat": 47.2203,
-      "lon": 11.5478
-    },
-    "lawinenregion": {
-      "id": "AT-07-15",
-      "warndienst": "AT-07"
-    },
-    "beschreibung": "Beispielbeschreibung: Skitour auf den Glungezer (2677 m) in der Region Tuxer Alpen. Charakter: überwiegend offene Hänge, technisch leicht, konditionell mittel. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
-    "datenstatus": {
-      "verifiziert": false,
-      "art": "Beispieldaten",
-      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
-      "erstellt": "2026-12-07"
-    }
-  },
-  {
     "id": "rosskogel",
     "name": "Rosskogel",
     "land": "AT",
@@ -3834,6 +3790,2593 @@
         "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
         "frequentierung": "keine Angabe in der Quelle",
         "koordinaten": "aus LV95 umgerechnet (Näherungsformel swisstopo)"
+      }
+    }
+  },
+  {
+    "id": "glungezer",
+    "name": "Glungezer",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-15",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Tulfes",
+      "hoehe": 941,
+      "koordinaten": {
+        "lat": 47.25688,
+        "lon": 11.53616
+      }
+    },
+    "gipfelhoehe": 2647,
+    "hoehenmeter": 1707,
+    "dauerStunden": 7.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 4,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS",
+    "maxHangneigung": 27,
+    "exposition": [
+      "N",
+      "W",
+      "NW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 8.5,
+    "koordinaten": {
+      "lat": 47.20757,
+      "lon": 11.52842
+    },
+    "lawinenregion": {
+      "id": "AT-07-15",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Tulfes auf Glungezer, Schwierigkeit WS (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 3788,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-kranzhorn",
+    "name": "Kranzhorn",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-06",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Erlerberg",
+      "hoehe": 767,
+      "koordinaten": {
+        "lat": 47.68582,
+        "lon": 12.20989
+      }
+    },
+    "gipfelhoehe": 1343,
+    "hoehenmeter": 577,
+    "dauerStunden": 2.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 1,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L+",
+    "maxHangneigung": 27,
+    "exposition": [
+      "O",
+      "SO"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 3.4,
+    "koordinaten": {
+      "lat": 47.70079,
+      "lon": 12.18455
+    },
+    "lawinenregion": {
+      "id": "AT-07-06",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Erlerberg auf Kranzhorn, Schwierigkeit L+ (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 4548,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-loosbichl",
+    "name": "Loosbichl",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-05-08",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Grund",
+      "hoehe": 1347,
+      "koordinaten": {
+        "lat": 47.23543,
+        "lon": 13.268
+      }
+    },
+    "gipfelhoehe": 2032,
+    "hoehenmeter": 685,
+    "dauerStunden": 3.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 1,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L",
+    "maxHangneigung": 31,
+    "exposition": [
+      "NW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 2.5,
+    "koordinaten": {
+      "lat": 47.22316,
+      "lon": 13.29138
+    },
+    "lawinenregion": {
+      "id": "AT-05-08",
+      "warndienst": "AT-05"
+    },
+    "beschreibung": "Route von Grund auf Loosbichl, Schwierigkeit L (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 842,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-steinberg",
+    "name": "Steinberg",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-17-02",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Gasthaus Steinberg",
+      "hoehe": 888,
+      "koordinaten": {
+        "lat": 47.36825,
+        "lon": 12.22129
+      }
+    },
+    "gipfelhoehe": 1865,
+    "hoehenmeter": 977,
+    "dauerStunden": 4.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L+",
+    "maxHangneigung": 31,
+    "exposition": [
+      "O"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 4.6,
+    "koordinaten": {
+      "lat": 47.35884,
+      "lon": 12.18522
+    },
+    "lawinenregion": {
+      "id": "AT-07-17-02",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Gasthaus Steinberg auf Steinberg, Schwierigkeit L+ (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 550,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-anthaupten",
+    "name": "Anthaupten",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-05-09",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Embach",
+      "hoehe": 1009,
+      "koordinaten": {
+        "lat": 47.28945,
+        "lon": 12.99646
+      }
+    },
+    "gipfelhoehe": 1901,
+    "hoehenmeter": 892,
+    "dauerStunden": 4.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L+",
+    "maxHangneigung": 27,
+    "exposition": [
+      "NW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 4.1,
+    "koordinaten": {
+      "lat": 47.26263,
+      "lon": 13.01863
+    },
+    "lawinenregion": {
+      "id": "AT-05-09",
+      "warndienst": "AT-05"
+    },
+    "beschreibung": "Route von Embach auf Anthaupten, Schwierigkeit L+ (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 3704,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-am-flach",
+    "name": "Am Flach",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-15",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Juns",
+      "hoehe": 1371,
+      "koordinaten": {
+        "lat": 47.13822,
+        "lon": 11.7091
+      }
+    },
+    "gipfelhoehe": 2220,
+    "hoehenmeter": 849,
+    "dauerStunden": 3.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 1,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L+",
+    "maxHangneigung": 33,
+    "exposition": [
+      "NW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 4.0,
+    "koordinaten": {
+      "lat": 47.13708,
+      "lon": 11.7407
+    },
+    "lawinenregion": {
+      "id": "AT-07-15",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Juns auf Am Flach, Schwierigkeit L+ (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 466,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-gapfohler-falben",
+    "name": "Gapfohler Falben",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-08-01",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Innerlaterns",
+      "hoehe": 1167,
+      "koordinaten": {
+        "lat": 47.26094,
+        "lon": 9.74496
+      }
+    },
+    "gipfelhoehe": 1761,
+    "hoehenmeter": 594,
+    "dauerStunden": 2.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 1,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L",
+    "maxHangneigung": 26,
+    "exposition": [
+      "NW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 3.2,
+    "koordinaten": {
+      "lat": 47.2726,
+      "lon": 9.76929
+    },
+    "lawinenregion": {
+      "id": "AT-08-01",
+      "warndienst": "AT-08"
+    },
+    "beschreibung": "Route von Innerlaterns auf Gapfohler Falben, Schwierigkeit L (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 901,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-axamer-koegele",
+    "name": "Axamer Kögele",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-14-04",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Axams",
+      "hoehe": 907,
+      "koordinaten": {
+        "lat": 47.22778,
+        "lon": 11.27364
+      }
+    },
+    "gipfelhoehe": 2067,
+    "hoehenmeter": 1160,
+    "dauerStunden": 4.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L+",
+    "maxHangneigung": 29,
+    "exposition": [
+      "N",
+      "NW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 3.7,
+    "koordinaten": {
+      "lat": 47.19963,
+      "lon": 11.27776
+    },
+    "lawinenregion": {
+      "id": "AT-07-14-04",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Axams auf Axamer Kögele, Schwierigkeit L+ (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 6528,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-hinteres-sonnwendjoch",
+    "name": "Hinteres Sonnwendjoch",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-05",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Wacht",
+      "hoehe": 776,
+      "koordinaten": {
+        "lat": 47.59241,
+        "lon": 12.01617
+      }
+    },
+    "gipfelhoehe": 1936,
+    "hoehenmeter": 1160,
+    "dauerStunden": 5.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS+",
+    "maxHangneigung": 37,
+    "exposition": [
+      "SO",
+      "S"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 7.1,
+    "koordinaten": {
+      "lat": 47.59862,
+      "lon": 11.94968
+    },
+    "lawinenregion": {
+      "id": "AT-07-05",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Wacht auf Hinteres Sonnwendjoch, Schwierigkeit WS+ (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 569,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-hochgasser",
+    "name": "Hochgasser",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-24",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Felbertauern-Südportal",
+      "hoehe": 1620,
+      "koordinaten": {
+        "lat": 47.11781,
+        "lon": 12.50413
+      }
+    },
+    "gipfelhoehe": 2881,
+    "hoehenmeter": 1260,
+    "dauerStunden": 5.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS+",
+    "maxHangneigung": 34,
+    "exposition": [
+      "O",
+      "SW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 5.7,
+    "koordinaten": {
+      "lat": 47.15092,
+      "lon": 12.52067
+    },
+    "lawinenregion": {
+      "id": "AT-07-24",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Felbertauern-Südportal auf Hochgasser, Schwierigkeit WS+ (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 649,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-gumpenspitze",
+    "name": "Gumpenspitze",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-04-01",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Eng",
+      "hoehe": 1197,
+      "koordinaten": {
+        "lat": 47.40305,
+        "lon": 11.56695
+      }
+    },
+    "gipfelhoehe": 2101,
+    "hoehenmeter": 905,
+    "dauerStunden": 4.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS+",
+    "maxHangneigung": 42,
+    "exposition": [
+      "SO",
+      "S"
+    ],
+    "abfahrtscharakter": "steil",
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 5.1,
+    "koordinaten": {
+      "lat": 47.40546,
+      "lon": 11.53768
+    },
+    "lawinenregion": {
+      "id": "AT-07-04-01",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Eng auf Gumpenspitze, Schwierigkeit WS+ (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 5220,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-falschriedel",
+    "name": "Falschriedel",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-23-01",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Gerlos",
+      "hoehe": 1254,
+      "koordinaten": {
+        "lat": 47.22894,
+        "lon": 12.04939
+      }
+    },
+    "gipfelhoehe": 2385,
+    "hoehenmeter": 1131,
+    "dauerStunden": 5.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS+",
+    "maxHangneigung": 24,
+    "exposition": [
+      "S",
+      "SW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 5.3,
+    "koordinaten": {
+      "lat": 47.26783,
+      "lon": 12.077
+    },
+    "lawinenregion": {
+      "id": "AT-07-23-01",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Gerlos auf Falschriedel, Schwierigkeit WS+ (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 533,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-hochkoenig",
+    "name": "Hochkönig",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-05-13",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Arthurhaus",
+      "hoehe": 1514,
+      "koordinaten": {
+        "lat": 47.41008,
+        "lon": 13.12976
+      }
+    },
+    "gipfelhoehe": 2863,
+    "hoehenmeter": 1349,
+    "dauerStunden": 6.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS+",
+    "maxHangneigung": 44,
+    "exposition": [
+      "O",
+      "SO"
+    ],
+    "abfahrtscharakter": "steil",
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 9.1,
+    "koordinaten": {
+      "lat": 47.42083,
+      "lon": 13.06262
+    },
+    "lawinenregion": {
+      "id": "AT-05-13",
+      "warndienst": "AT-05"
+    },
+    "beschreibung": "Route von Arthurhaus auf Hochkönig, Schwierigkeit WS+ (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 732,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-vennspitze",
+    "name": "Vennspitze",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-23-02",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Steckholzer",
+      "hoehe": 1579,
+      "koordinaten": {
+        "lat": 47.03781,
+        "lon": 11.51813
+      }
+    },
+    "gipfelhoehe": 2334,
+    "hoehenmeter": 755,
+    "dauerStunden": 3.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 1,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS",
+    "maxHangneigung": 28,
+    "exposition": [
+      "W",
+      "NW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 2.8,
+    "koordinaten": {
+      "lat": 47.02317,
+      "lon": 11.54056
+    },
+    "lawinenregion": {
+      "id": "AT-07-23-02",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Steckholzer auf Vennspitze, Schwierigkeit WS (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 13,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-schalfkogel",
+    "name": "Schalfkogel",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-20",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Vent",
+      "hoehe": 1895,
+      "koordinaten": {
+        "lat": 46.86039,
+        "lon": 10.91472
+      }
+    },
+    "gipfelhoehe": 3483,
+    "hoehenmeter": 1588,
+    "dauerStunden": 7.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS-",
+    "maxHangneigung": 38,
+    "exposition": [
+      "N",
+      "NW"
+    ],
+    "abfahrtscharakter": "gletscher",
+    "frequentierung": null,
+    "gletscher": true,
+    "streckeKm": 9.5,
+    "koordinaten": {
+      "lat": 46.80178,
+      "lon": 10.959
+    },
+    "lawinenregion": {
+      "id": "AT-07-20",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Vent auf Schalfkogel, Schwierigkeit WS- (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 5436,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-finstertaler-schartenkogel",
+    "name": "Finstertaler Schartenkogel",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-14-02",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Kühtai-Jagdschloss",
+      "hoehe": 1968,
+      "koordinaten": {
+        "lat": 47.2123,
+        "lon": 11.0149
+      }
+    },
+    "gipfelhoehe": 2794,
+    "hoehenmeter": 825,
+    "dauerStunden": 4.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 1,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS+",
+    "maxHangneigung": 40,
+    "exposition": [
+      "N",
+      "NW"
+    ],
+    "abfahrtscharakter": "steil",
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 5.8,
+    "koordinaten": {
+      "lat": 47.17903,
+      "lon": 11.02994
+    },
+    "lawinenregion": {
+      "id": "AT-07-14-02",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Kühtai-Jagdschloss auf Finstertaler Schartenkogel, Schwierigkeit WS+ (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 1001,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-goinger-toerl",
+    "name": "Goinger Törl",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-06",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Griesner Alm",
+      "hoehe": 990,
+      "koordinaten": {
+        "lat": 47.57983,
+        "lon": 12.33071
+      }
+    },
+    "gipfelhoehe": 2146,
+    "hoehenmeter": 1155,
+    "dauerStunden": 4.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 3,
+    "sacSkala": "ZS-",
+    "maxHangneigung": 59,
+    "exposition": [
+      "N",
+      "NO"
+    ],
+    "abfahrtscharakter": "steil",
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 3.1,
+    "koordinaten": {
+      "lat": 47.56103,
+      "lon": 12.32788
+    },
+    "lawinenregion": {
+      "id": "AT-07-06",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Griesner Alm auf Goinger Törl, Schwierigkeit ZS- (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte. Die berechnete Steilheit (59°) ist zu hoch: Die Route führt durch eine enge Rinne zwischen Felswänden, und das 25-m-Höhenmodell misst die Wände mit. Die Rinne selbst ist flacher, ihre genaue Steilheit lässt sich aus diesen Daten nicht bestimmen.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 623,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-riegelkopf",
+    "name": "Riegelkopf",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-24",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Felbertauern-Südportal",
+      "hoehe": 1620,
+      "koordinaten": {
+        "lat": 47.11781,
+        "lon": 12.50413
+      }
+    },
+    "gipfelhoehe": 2843,
+    "hoehenmeter": 1223,
+    "dauerStunden": 5.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 3,
+    "sacSkala": "ZS",
+    "maxHangneigung": 37,
+    "exposition": [
+      "SW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 4.5,
+    "koordinaten": {
+      "lat": 47.13309,
+      "lon": 12.53659
+    },
+    "lawinenregion": {
+      "id": "AT-07-24",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Felbertauern-Südportal auf Riegelkopf, Schwierigkeit ZS (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 651,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-eppzirler-scharte",
+    "name": "Eppzirler Scharte",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-04-01",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Hochzirl",
+      "hoehe": 935,
+      "koordinaten": {
+        "lat": 47.28105,
+        "lon": 11.2498
+      }
+    },
+    "gipfelhoehe": 2103,
+    "hoehenmeter": 1168,
+    "dauerStunden": 5.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 3,
+    "sacSkala": "ZS",
+    "maxHangneigung": 39,
+    "exposition": [
+      "SO",
+      "S"
+    ],
+    "abfahrtscharakter": "steil",
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 6.3,
+    "koordinaten": {
+      "lat": 47.31706,
+      "lon": 11.27887
+    },
+    "lawinenregion": {
+      "id": "AT-07-04-01",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Hochzirl auf Eppzirler Scharte, Schwierigkeit ZS (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 4417,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-grosser-galtenberg",
+    "name": "Großer Galtenberg",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-17-01",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Luegergraben",
+      "hoehe": 1130,
+      "koordinaten": {
+        "lat": 47.36529,
+        "lon": 11.98071
+      }
+    },
+    "gipfelhoehe": 2362,
+    "hoehenmeter": 1232,
+    "dauerStunden": 5.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 3,
+    "sacSkala": "ZS",
+    "maxHangneigung": 35,
+    "exposition": [
+      "NW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 4.3,
+    "koordinaten": {
+      "lat": 47.33685,
+      "lon": 11.97584
+    },
+    "lawinenregion": {
+      "id": "AT-07-17-01",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Luegergraben auf Großer Galtenberg, Schwierigkeit ZS (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 544,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-birnhorn",
+    "name": "Birnhorn",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-05-18",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Hackerbauer",
+      "hoehe": 685,
+      "koordinaten": {
+        "lat": 47.51053,
+        "lon": 12.75565
+      }
+    },
+    "gipfelhoehe": 2538,
+    "hoehenmeter": 1854,
+    "dauerStunden": 7.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 4,
+    "technischeSchwierigkeit": 3,
+    "sacSkala": "ZS-",
+    "maxHangneigung": 37,
+    "exposition": [
+      "N",
+      "NW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 6.8,
+    "koordinaten": {
+      "lat": 47.47462,
+      "lon": 12.73342
+    },
+    "lawinenregion": {
+      "id": "AT-05-18",
+      "warndienst": "AT-05"
+    },
+    "beschreibung": "Route von Hackerbauer auf Birnhorn, Schwierigkeit ZS- (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 727,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-linker-fernerkogel",
+    "name": "Linker Fernerkogel",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-20",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Mittelberg",
+      "hoehe": 1724,
+      "koordinaten": {
+        "lat": 46.95827,
+        "lon": 10.8734
+      }
+    },
+    "gipfelhoehe": 3237,
+    "hoehenmeter": 1513,
+    "dauerStunden": 6.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 3,
+    "sacSkala": "ZS-",
+    "maxHangneigung": 44,
+    "exposition": [
+      "W",
+      "NW"
+    ],
+    "abfahrtscharakter": "gletscher",
+    "frequentierung": null,
+    "gletscher": true,
+    "streckeKm": 8.1,
+    "koordinaten": {
+      "lat": 46.92129,
+      "lon": 10.91085
+    },
+    "lawinenregion": {
+      "id": "AT-07-20",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Mittelberg auf Linker Fernerkogel, Schwierigkeit ZS- (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 6836,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-kopfkraxen",
+    "name": "Kopfkraxen",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-06",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Jägerwirt",
+      "hoehe": 890,
+      "koordinaten": {
+        "lat": 47.53668,
+        "lon": 12.26607
+      }
+    },
+    "gipfelhoehe": 2118,
+    "hoehenmeter": 1227,
+    "dauerStunden": 5.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 4,
+    "sacSkala": "S-",
+    "maxHangneigung": 45,
+    "exposition": [
+      "SW"
+    ],
+    "abfahrtscharakter": "steil",
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 4.3,
+    "koordinaten": {
+      "lat": 47.56216,
+      "lon": 12.27769
+    },
+    "lawinenregion": {
+      "id": "AT-07-06",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Jägerwirt auf Kopfkraxen, Schwierigkeit S- (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 626,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-zagutnigspitz",
+    "name": "Zagutnigspitz",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-02-03-01-01",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Dösnertal",
+      "hoehe": 1462,
+      "koordinaten": {
+        "lat": 46.97934,
+        "lon": 13.20768
+      }
+    },
+    "gipfelhoehe": 2693,
+    "hoehenmeter": 1231,
+    "dauerStunden": 5.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 4,
+    "sacSkala": "S-",
+    "maxHangneigung": 53,
+    "exposition": [
+      "N"
+    ],
+    "abfahrtscharakter": "steil",
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 3.8,
+    "koordinaten": {
+      "lat": 46.97231,
+      "lon": 13.24358
+    },
+    "lawinenregion": {
+      "id": "AT-02-03-01-01",
+      "warndienst": "AT-02"
+    },
+    "beschreibung": "Route von Dösnertal auf Zagutnigspitz, Schwierigkeit S- (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 3430,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-grosser-beil",
+    "name": "Großer Beil",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-17-01",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Schönangeralm",
+      "hoehe": 1164,
+      "koordinaten": {
+        "lat": 47.36204,
+        "lon": 12.05702
+      }
+    },
+    "gipfelhoehe": 2254,
+    "hoehenmeter": 1091,
+    "dauerStunden": 4.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 4,
+    "sacSkala": "S-",
+    "maxHangneigung": 47,
+    "exposition": [
+      "N",
+      "NO"
+    ],
+    "abfahrtscharakter": "steil",
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 3.8,
+    "koordinaten": {
+      "lat": 47.34143,
+      "lon": 12.02691
+    },
+    "lawinenregion": {
+      "id": "AT-07-17-01",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Schönangeralm auf Großer Beil, Schwierigkeit S- (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 6546,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-brennkopf",
+    "name": "Brennkopf",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-06",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Schwaigs",
+      "hoehe": 669,
+      "koordinaten": {
+        "lat": 47.66121,
+        "lon": 12.29508
+      }
+    },
+    "gipfelhoehe": 1331,
+    "hoehenmeter": 662,
+    "dauerStunden": 3.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 1,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L+",
+    "maxHangneigung": 30,
+    "exposition": [
+      "W"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 4.1,
+    "koordinaten": {
+      "lat": 47.67495,
+      "lon": 12.31023
+    },
+    "lawinenregion": {
+      "id": "AT-07-06",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Schwaigs auf Brennkopf, Schwierigkeit L+ (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 4560,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-dreiwallnerhoehe",
+    "name": "Dreiwallnerhöhe",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-05-10",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Kaprun",
+      "hoehe": 764,
+      "koordinaten": {
+        "lat": 47.27413,
+        "lon": 12.75713
+      }
+    },
+    "gipfelhoehe": 1837,
+    "hoehenmeter": 1073,
+    "dauerStunden": 4.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L",
+    "maxHangneigung": 30,
+    "exposition": [
+      "N",
+      "NO"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 4.9,
+    "koordinaten": {
+      "lat": 47.25119,
+      "lon": 12.71049
+    },
+    "lawinenregion": {
+      "id": "AT-05-10",
+      "warndienst": "AT-05"
+    },
+    "beschreibung": "Route von Kaprun auf Dreiwallnerhöhe, Schwierigkeit L (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 3658,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-schatzberg",
+    "name": "Schatzberg",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-17-01",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Inneralpbach",
+      "hoehe": 1008,
+      "koordinaten": {
+        "lat": 47.37509,
+        "lon": 11.96074
+      }
+    },
+    "gipfelhoehe": 1880,
+    "hoehenmeter": 872,
+    "dauerStunden": 3.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 1,
+    "sacSkala": "L+",
+    "maxHangneigung": 32,
+    "exposition": [
+      "SW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 2.5,
+    "koordinaten": {
+      "lat": 47.3851,
+      "lon": 11.98442
+    },
+    "lawinenregion": {
+      "id": "AT-07-17-01",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Inneralpbach auf Schatzberg, Schwierigkeit L+ (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 3848,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-trainsjoch",
+    "name": "Trainsjoch",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-05",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Ursprungpass",
+      "hoehe": 828,
+      "koordinaten": {
+        "lat": 47.60545,
+        "lon": 12.019
+      }
+    },
+    "gipfelhoehe": 1666,
+    "hoehenmeter": 838,
+    "dauerStunden": 3.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 1,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS",
+    "maxHangneigung": 27,
+    "exposition": [
+      "NW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 3.8,
+    "koordinaten": {
+      "lat": 47.61526,
+      "lon": 12.05432
+    },
+    "lawinenregion": {
+      "id": "AT-07-05",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Ursprungpass auf Trainsjoch, Schwierigkeit WS (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 570,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-amertaler-hoehe",
+    "name": "Amertaler Höhe",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-24",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Matreier Tauernhaus",
+      "hoehe": 1510,
+      "koordinaten": {
+        "lat": 47.119,
+        "lon": 12.49698
+      }
+    },
+    "gipfelhoehe": 2791,
+    "hoehenmeter": 1281,
+    "dauerStunden": 5.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS+",
+    "maxHangneigung": 33,
+    "exposition": [
+      "SW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 6.1,
+    "koordinaten": {
+      "lat": 47.12726,
+      "lon": 12.55317
+    },
+    "lawinenregion": {
+      "id": "AT-07-24",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Matreier Tauernhaus auf Amertaler Höhe, Schwierigkeit WS+ (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 650,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-gamsjoch",
+    "name": "Gamsjoch",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-04-01",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Eng",
+      "hoehe": 1197,
+      "koordinaten": {
+        "lat": 47.40305,
+        "lon": 11.56695
+      }
+    },
+    "gipfelhoehe": 2405,
+    "hoehenmeter": 1209,
+    "dauerStunden": 6.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS+",
+    "maxHangneigung": 36,
+    "exposition": [
+      "SW",
+      "W"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 9.7,
+    "koordinaten": {
+      "lat": 47.41746,
+      "lon": 11.54478
+    },
+    "lawinenregion": {
+      "id": "AT-07-04-01",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Eng auf Gamsjoch, Schwierigkeit WS+ (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 5221,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-sonnenjoch",
+    "name": "Sonnenjoch",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-17-01",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Erlauerhütte",
+      "hoehe": 1218,
+      "koordinaten": {
+        "lat": 47.32269,
+        "lon": 12.07242
+      }
+    },
+    "gipfelhoehe": 2275,
+    "hoehenmeter": 1057,
+    "dauerStunden": 4.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS+",
+    "maxHangneigung": 31,
+    "exposition": [
+      "O",
+      "SO"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 4.7,
+    "koordinaten": {
+      "lat": 47.32161,
+      "lon": 12.0228
+    },
+    "lawinenregion": {
+      "id": "AT-07-17-01",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Erlauerhütte auf Sonnenjoch, Schwierigkeit WS+ (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 534,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-salzburger-hochthron",
+    "name": "Salzburger Hochthron",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-05-20",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Fürstenbrunn",
+      "hoehe": 462,
+      "koordinaten": {
+        "lat": 47.74301,
+        "lon": 12.99164
+      }
+    },
+    "gipfelhoehe": 1838,
+    "hoehenmeter": 1376,
+    "dauerStunden": 6.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS",
+    "maxHangneigung": 36,
+    "exposition": [
+      "N",
+      "NW"
+    ],
+    "abfahrtscharakter": null,
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 5.6,
+    "koordinaten": {
+      "lat": 47.71801,
+      "lon": 13.00474
+    },
+    "lawinenregion": {
+      "id": "AT-05-20",
+      "warndienst": "AT-05"
+    },
+    "beschreibung": "Route von Fürstenbrunn auf Salzburger Hochthron, Schwierigkeit WS (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 737,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-malgruebler",
+    "name": "Malgrübler",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-15",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Ghf. Haneburger",
+      "hoehe": 1350,
+      "koordinaten": {
+        "lat": 47.22547,
+        "lon": 11.61623
+      }
+    },
+    "gipfelhoehe": 2708,
+    "hoehenmeter": 1358,
+    "dauerStunden": 5.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS+",
+    "maxHangneigung": 46,
+    "exposition": [
+      "NO"
+    ],
+    "abfahrtscharakter": "steil",
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 5.7,
+    "koordinaten": {
+      "lat": 47.20066,
+      "lon": 11.58838
+    },
+    "lawinenregion": {
+      "id": "AT-07-15",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Ghf. Haneburger auf Malgrübler, Schwierigkeit WS+ (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 41,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-firmisanschneide",
+    "name": "Firmisanschneide",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-20",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Vent",
+      "hoehe": 1895,
+      "koordinaten": {
+        "lat": 46.86039,
+        "lon": 10.91472
+      }
+    },
+    "gipfelhoehe": 3418,
+    "hoehenmeter": 1522,
+    "dauerStunden": 6.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 2,
+    "sacSkala": "WS-",
+    "maxHangneigung": 43,
+    "exposition": [
+      "SW",
+      "W",
+      "NW"
+    ],
+    "abfahrtscharakter": "gletscher",
+    "frequentierung": null,
+    "gletscher": true,
+    "streckeKm": 8.2,
+    "koordinaten": {
+      "lat": 46.81973,
+      "lon": 10.95308
+    },
+    "lawinenregion": {
+      "id": "AT-07-20",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Vent auf Firmisanschneide, Schwierigkeit WS- (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 5437,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-kl-toerl",
+    "name": "Kl. Törl",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-06",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Griesner Alm",
+      "hoehe": 990,
+      "koordinaten": {
+        "lat": 47.57983,
+        "lon": 12.33071
+      }
+    },
+    "gipfelhoehe": 2095,
+    "hoehenmeter": 1105,
+    "dauerStunden": 4.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 3,
+    "sacSkala": "ZS",
+    "maxHangneigung": 59,
+    "exposition": [
+      "N",
+      "NO"
+    ],
+    "abfahrtscharakter": "steil",
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 3.4,
+    "koordinaten": {
+      "lat": 47.55775,
+      "lon": 12.33366
+    },
+    "lawinenregion": {
+      "id": "AT-07-06",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Griesner Alm auf Kl. Törl, Schwierigkeit ZS (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte. Die berechnete Steilheit (59°) ist zu hoch: Die Route führt durch eine enge Rinne zwischen Felswänden, und das 25-m-Höhenmodell misst die Wände mit. Die Rinne selbst ist flacher, ihre genaue Steilheit lässt sich aus diesen Daten nicht bestimmen.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 624,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-graue-schimme",
+    "name": "Graue Schimme",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-26-01",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Raneburg",
+      "hoehe": 1307,
+      "koordinaten": {
+        "lat": 47.06686,
+        "lon": 12.53163
+      }
+    },
+    "gipfelhoehe": 2980,
+    "hoehenmeter": 1674,
+    "dauerStunden": 6.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 4,
+    "technischeSchwierigkeit": 3,
+    "sacSkala": "ZS",
+    "maxHangneigung": 51,
+    "exposition": [
+      "W"
+    ],
+    "abfahrtscharakter": "steil",
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 4.7,
+    "koordinaten": {
+      "lat": 47.07844,
+      "lon": 12.58366
+    },
+    "lawinenregion": {
+      "id": "AT-07-26-01",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Raneburg auf Graue Schimme, Schwierigkeit ZS (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 721,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-wibmerscharte",
+    "name": "Wibmerscharte",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-04-01",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Gießenbach",
+      "hoehe": 1021,
+      "koordinaten": {
+        "lat": 47.3764,
+        "lon": 11.23745
+      }
+    },
+    "gipfelhoehe": 2092,
+    "hoehenmeter": 1071,
+    "dauerStunden": 5.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 3,
+    "sacSkala": "ZS",
+    "maxHangneigung": 40,
+    "exposition": [
+      "N",
+      "NO"
+    ],
+    "abfahrtscharakter": "steil",
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 8.2,
+    "koordinaten": {
+      "lat": 47.31964,
+      "lon": 11.25285
+    },
+    "lawinenregion": {
+      "id": "AT-07-04-01",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Gießenbach auf Wibmerscharte, Schwierigkeit ZS (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 4418,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-regalpscharte",
+    "name": "Regalpscharte",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-07-06",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Griesner Alm",
+      "hoehe": 990,
+      "koordinaten": {
+        "lat": 47.57983,
+        "lon": 12.33071
+      }
+    },
+    "gipfelhoehe": 2184,
+    "hoehenmeter": 1194,
+    "dauerStunden": 5.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 4,
+    "sacSkala": "S-",
+    "maxHangneigung": 59,
+    "exposition": [
+      "N",
+      "NW"
+    ],
+    "abfahrtscharakter": "steil",
+    "frequentierung": null,
+    "gletscher": false,
+    "streckeKm": 3.6,
+    "koordinaten": {
+      "lat": 47.5573,
+      "lon": 12.33914
+    },
+    "lawinenregion": {
+      "id": "AT-07-06",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Route von Griesner Alm auf Regalpscharte, Schwierigkeit S- (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte. Die berechnete Steilheit (59°) ist zu hoch: Die Route führt durch eine enge Rinne zwischen Felswänden, und das 25-m-Höhenmodell misst die Wände mit. Die Rinne selbst ist flacher, ihre genaue Steilheit lässt sich aus diesen Daten nicht bestimmen.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 4534,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
+      }
+    }
+  },
+  {
+    "id": "at-grossglockner",
+    "name": "Großglockner",
+    "land": "AT",
+    "region": "Lawinenwarnregion AT-02-01-01",
+    "gebiet": "Österreichische Alpen",
+    "ausgangspunkt": {
+      "name": "Franz-Josefs-Höhe",
+      "hoehe": 2347,
+      "koordinaten": {
+        "lat": 47.07521,
+        "lon": 12.75089
+      }
+    },
+    "gipfelhoehe": 3721,
+    "hoehenmeter": 1374,
+    "dauerStunden": 6.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 4,
+    "sacSkala": "S-",
+    "maxHangneigung": 38,
+    "exposition": [
+      "NO",
+      "O"
+    ],
+    "abfahrtscharakter": "gletscher",
+    "frequentierung": null,
+    "gletscher": true,
+    "streckeKm": 5.7,
+    "koordinaten": {
+      "lat": 47.07431,
+      "lon": 12.69434
+    },
+    "lawinenregion": {
+      "id": "AT-02-01-01",
+      "warndienst": "AT-02"
+    },
+    "beschreibung": "Route von Franz-Josefs-Höhe auf Großglockner, Schwierigkeit S- (SAC-Skala). Routenverlauf aus den Skitourenrouten von ÖAV, DAV und AVS; Höhen, Steilheit und Exposition aus dem europäischen Höhenmodell EU-DEM berechnet. Vor der Tour aktuelle Verhältnisse und Fachliteratur prüfen.",
+    "datenstatus": {
+      "verifiziert": true,
+      "art": "Offene Daten",
+      "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten. Das 25-m-Höhenmodell glättet Gipfel: Gipfelhöhe und Höhenmeter liegen meist 15 bis 100 m unter den Werten der Landkarte.",
+      "erstellt": "2026-12-07",
+      "quelle": {
+        "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+        "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
+        "attribution": "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0",
+        "url": "https://github.com/skitourenguru/Routes/tree/fbc0ba8dc6736cb08f820c98f4c72facd5b76625/Austria",
+        "routeId": 3497,
+        "sacId": null,
+        "hoehenmodell": "EU-DEM v1.1 (Copernicus), 25 m, über api.opentopodata.org"
+      },
+      "felder": {
+        "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten, Feld mdiff); technische Stufe aus der Skala abgeleitet",
+        "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil (150 Punkte, EU-DEM)",
+        "maxHangneigung, exposition": "berechnet aus EU-DEM an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 25 m, ohne Gipfelbereich 60 m)",
+        "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
+        "gletscher": "Ersatzregel: Gipfel ab 3000 m gilt als Gletschertour",
+        "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",
+        "frequentierung": "keine Angabe in der Quelle",
+        "koordinaten": "aus EPSG:31287 umgerechnet (Lambert-Projektion, Datum MGI → WGS84)"
       }
     }
   }
