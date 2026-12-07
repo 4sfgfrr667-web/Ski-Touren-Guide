@@ -478,3 +478,11 @@ select.input:focus, input.input:focus { outline: none; border-color: var(--green
   .detail-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; align-items: start; }
   .hero-inner { padding: 90px var(--page-pad) 170px; }
 }
+
+/* KI-Assistent im Tourenfinder */
+.ai-box { background: var(--surface, #fff); border: 1px solid var(--cream-2); border-radius: 16px; padding: 16px; margin: 16px 0 24px; display: grid; gap: 10px; }
+.ai-box .ai-title { margin: 0; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+.ai-box textarea { resize: vertical; width: 100%; font: inherit; }
+.ai-box .badge { font-size: .7rem; padding: 2px 8px; border-radius: 999px; background: var(--orange); color: #fff; font-weight: 600; }
+.ai-result { padding: 10px 12px; border-radius: 12px; background: rgba(31, 77, 58, .08); }
+.ai-result.ai-error { background: var(--orange-soft); }

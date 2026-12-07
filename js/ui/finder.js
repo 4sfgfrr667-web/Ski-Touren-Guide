@@ -14,6 +14,7 @@ import { icon, esc } from './components.js';
 import { getSearch, saveSearch } from '../store/preferences.js';
 import { getStartorte } from '../data/tourRepository.js';
 import { navigate } from '../router.js';
+import { askAssistant, isAiAvailable, MAX_TEXT_LENGTH } from '../services/ai.js';
 
 const LEVELS = [
   { value: 1, label: 'Einsteiger', hint: 'erste Touren, sicher auf Pisten' },
@@ -173,6 +174,47 @@ export function parseValue(field, raw) {
 }
 
 /* ------------------------------------------------------------------
+ * KI-Assistent (nur sichtbar, wenn in js/config.js ein Proxy eingetragen ist)
+ * ------------------------------------------------------------------ */
+let aiMessage = null; // letzte Rückmeldung des Assistenten (überlebt das Neuzeichnen)
+
+const FIELD_LABELS = Object.fromEntries(STEPS.flatMap((st) => st.fields.map((f) => [f.key, f.label])));
+
+function assistantHtml() {
+  const msg = aiMessage
+    ? `<div class="ai-result ${aiMessage.error ? 'ai-error' : ''}" role="status">${esc(aiMessage.text)}${aiMessage.set && aiMessage.set.length
+      ? `<div class="hint">Übernommen: ${aiMessage.set.map((k) => esc(FIELD_LABELS[k] || k)).join(', ')}. Bitte prüfe die Angaben unten.</div>` : ''}</div>`
+    : '';
+  return `<section class="ai-box" aria-labelledby="ai-title">
+    <h2 id="ai-title" class="ai-title">KI-Assistent <span class="badge">Beta</span></h2>
+    <p class="muted">Beschreibe deine Wunschtour in einem Satz. Die KI füllt die Fragen vor, die Auswahl der Touren bleibt regelbasiert.</p>
+    <textarea id="ai-text" class="input" rows="3" maxlength="${MAX_TEXT_LENGTH}" placeholder="z. B. Wir sind zu zweit, ich bin Anfänger, wollen eine ruhige Tour bei Innsbruck, nicht länger als 4 Stunden."></textarea>
+    <button type="button" class="btn btn-dark" id="ai-submit">Fragen ausfüllen lassen</button>
+    <div id="ai-status" aria-live="polite">${msg}</div>
+    <div class="hint">Dein Text wird zur Verarbeitung an einen KI-Dienst (Anthropic) gesendet. Bitte keine persönlichen Daten eingeben.</div>
+  </section>`;
+}
+
+function bindAssistant(container, params) {
+  const button = container.querySelector('#ai-submit');
+  if (!button) return;
+  button.addEventListener('click', async () => {
+    const text = container.querySelector('#ai-text').value;
+    button.disabled = true;
+    container.querySelector('#ai-status').textContent = 'Die KI liest deine Beschreibung …';
+    try {
+      const { eingaben, hinweis } = await askAssistant(text);
+      const set = Object.keys(eingaben);
+      saveSearch({ ...getSearch(), ...eingaben });
+      aiMessage = { text: hinweis || (set.length ? 'Fertig.' : 'Ich konnte keine konkreten Angaben erkennen.'), set };
+    } catch (err) {
+      aiMessage = { text: err.message, error: true, set: [] };
+    }
+    renderFinder(container, params);
+  });
+}
+
+/* ------------------------------------------------------------------
  * Seite zeichnen
  * ------------------------------------------------------------------ */
 export function renderFinder(container, params) {
@@ -190,6 +232,7 @@ export function renderFinder(container, params) {
     <div class="progress" aria-hidden="true">${progress}</div>
     <div class="step-title">${icon(step.icon)}<h1 style="margin:0">${esc(step.title)}</h1></div>
     <p class="muted">${esc(step.intro)}</p>
+    ${stepIndex === 0 && isAiAvailable() ? assistantHtml() : ''}
     <form id="finder-form" novalidate>
       ${visibleFields.map((f) => fieldHtml(f, state)).join('')}
     </form>
@@ -204,6 +247,7 @@ export function renderFinder(container, params) {
   </div>`;
 
   const form = container.querySelector('#finder-form');
+  if (stepIndex === 0) bindAssistant(container, params);
 
   // Jede Änderung sofort übernehmen und speichern
   form.addEventListener('input', (event) => {

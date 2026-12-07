@@ -4,7 +4,7 @@ Die Qualität der App wird auf drei Ebenen geprüft:
 
 | Ebene | Was wird geprüft? | Wie? |
 |---|---|---|
-| 1. Automatische Tests | Logik, Datenbank, Datendienste, Router | Testseite `tests/index.html` (61 Tests) |
+| 1. Automatische Tests | Logik, Datenbank, Datendienste, Router | Testseite `tests/index.html` (67 Tests) |
 | 2. Manuelle Funktionstests | Bedienabläufe aller Seiten | im Browser, nach jeder Phase |
 | 3. Darstellungstests | Mobile-First, Tablet, Desktop | Browser mit 375 / 768 / 1280 px Breite |
 
@@ -39,7 +39,8 @@ function eq(actual, expected, msg = '') {
 | Packliste | 7 | Grundausrüstung immer dabei, Gletscher bringt Seil/Gurt/Steigeisen, keine Duplikate, Trinkmenge |
 | Datendienste | 7 | Höhen- und Expositionslogik, Windrichtung aus u/v, Auswertung eines simulierten Lageberichts, **Server liefert nichts bzw. ist offline → „nicht verfügbar“ statt erfundener Werte** |
 | Router | 4 | Platzhalter, optionale Parameter, unbekannte Adressen |
-| **Summe** | **61** | |
+| KI-Antwort prüfen | 6 | gültige Werte übernommen, unbekannte Felder und Startorte verworfen, Zahlen auf erlaubte Stufen gerundet, falsche Datentypen ignoriert |
+| **Summe** | **67** | |
 
 ### Testen ohne Internet: simulierte Serverantworten
 
@@ -95,3 +96,11 @@ So lässt sich die Anforderung „niemals Daten erfinden“ automatisch und wied
 | Wetter = Modellwerte | keine Stationsmessungen | Messstationen der Lawinenwarndienste einbinden |
 | Lawinenregion über ungefähren Gipfelpunkt bestimmt | an Regionsgrenzen ist eine falsche Zuordnung möglich | exakte Koordinaten verwenden |
 | Leaflet und Schriften über das Internet geladen | ohne Internet keine Karte und Ersatzschrift | lokal mitliefern |
+
+
+### Zusätzlich manuell geprüft (Phase 6)
+
+- Finder mit simuliertem Proxy: Freitext wird in Felder übernommen, unbekannte Felder werden ignoriert, Hinweis und Liste der übernommenen Felder erscheinen.
+- Ohne eingetragenen Proxy ist der KI-Assistent unsichtbar.
+- Proxy mit simulierter Claude-Antwort: richtige Modellwahl, Zugriff nur von der erlaubten Webseite (sonst 403), zu kurzer Text → 400, mehr als 6 Anfragen pro Minute → 429.
+- Der echte Aufruf der Claude-API wurde noch **nicht** getestet, weil kein Schlüssel hinterlegt ist.

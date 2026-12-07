@@ -1,0 +1,7 @@
+name = "ski-touren-ki"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Adresse der Webseite, die den Proxy nutzen darf (anpassen!)
+ALLOWED_ORIGIN = "https://4sfgfrr667-web.github.io"

@@ -246,10 +246,40 @@ Nutzt **dieselben Feldbeschreibungen** (`STEPS`) wie der Tourenfinder. Es gibt a
 
 ---
 
+## Phase 6 – Nachbesserung nach Abgleich mit der Aufgabenstellung
+
+**Ziel:** Lücken zur PDF „Aufgabenstellung App mit Generative AI“ schließen.
+
+**Befund des Abgleichs:** Es fehlten eine GenAI-Komponente in der App, ein Business Model Canvas, ein Business Case, ein Kapitel „Lessons Learned“ und ein Kapitel zur Skalierung.
+
+### Umgesetzt
+
+1. **KI-Assistent** (Freitext → Finder-Eingaben): `js/services/ai.js`, `js/logic/aiSanitize.js`, Proxy `worker/worker.js`, Oberfläche in `js/ui/finder.js`. Modell: Claude Haiku 5.5. Eigene Daten (Tourenliste, Startorte) stehen im Systemprompt.
+2. **Absicherung:** Modellantwort wird geprüft und bereinigt, der API-Schlüssel liegt nur im Proxy, Limits für Textlänge, Antwortlänge, Anfragen pro Minute und pro Tag.
+3. **Dokumentation:** Kapitel 8 (Canvas und Business Case), Kapitel 9 (Lessons Learned, Fazit, Skalierung), Kapitel 5 und 6 aktualisiert.
+4. **Tests:** 6 neue Tests, insgesamt 67 von 67 bestanden.
+
+### Prompt des Projektautors (Phase 6)
+
+> okay dann machen wir das
+
+(Vorher: Rückfrage zu Kosten, 30 $ API-Guthaben. Mit Haiku 5.5 reichen sie rechnerisch für über 60.000 Anfragen.)
+
+### Geänderte Dateien
+
+`js/config.js`, `js/services/ai.js`, `js/logic/aiSanitize.js`, `js/ui/finder.js`, `css/styles.css`, `worker/` (neu), `tests/tests.js`, `docs/05` bis `docs/09`, `README.md`
+
+### Offen
+
+Proxy deployen und Schlüssel hinterlegen (siehe `worker/README.md`), danach `AI_PROXY_URL` eintragen und einmal mit der echten API testen.
+
+---
+
 ## Offene Punkte
 
 | Punkt | Status |
 |---|---|
-| Abgleich mit der PDF-Aufgabenstellung | **offen**: Die KI konnte die PDF nicht lesen (macOS-Zugriffssperre auf „Downloads“). Lösung: PDF in den Projektordner kopieren, dann wird die Dokumentation mit den Vorgaben abgeglichen. |
+| Abgleich mit der PDF-Aufgabenstellung | **erledigt** in Phase 6 |
+| Proxy deployen, echter API-Test | offen (siehe `worker/README.md`) |
 | Echte, lizenzierte Tourendaten | Ausblick |
 | Routing für echte Anfahrtszeiten | Ausblick |

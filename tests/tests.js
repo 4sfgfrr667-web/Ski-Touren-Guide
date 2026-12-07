@@ -22,6 +22,7 @@ import { pickTourOfDay, dayNumber } from '../js/logic/tourOfDay.js';
 import { generatePacklist, drinkLiters } from '../js/logic/packlist.js';
 import { elevationApplies, elevationText, toGermanAspects, getAvalancheReport } from '../js/services/avalanche.js';
 import { windFromComponents, degToCompass, getGeoSphere, getOpenMeteo } from '../js/services/weather.js';
+import { sanitizePreferences, sanitizeHint } from '../js/logic/aiSanitize.js';
 import { addRoute, matchRoute } from '../js/router.js';
 import { DEFAULT_PREFERENCES } from '../js/store/preferences.js';
 
@@ -349,6 +350,36 @@ group('Router (router.js)', () => {
     eq(matchRoute('#/finder').params, {}); eq(matchRoute('#/finder/3').params, { schritt: '3' });
   });
   test('unbekannte Adresse → null', () => eq(matchRoute('#/gibtsnicht/1/2'), null));
+});
+
+/* ================================================================
+ * 8. KI-Assistent: Bereinigung der Modellantwort
+ * ================================================================ */
+group('KI-Antwort prüfen (aiSanitize.js)', () => {
+  const ids = ['innsbruck', 'salzburg'];
+  test('gültige Werte werden übernommen', () => {
+    eq(sanitizePreferences({ startort: 'innsbruck', koennen: 1, abfahrt: 'wald' }, ids), { startort: 'innsbruck', koennen: 1, abfahrt: 'wald' });
+  });
+  test('unbekannte Felder und Startorte werden verworfen', () => {
+    eq(sanitizePreferences({ startort: 'mars', hack: true, __proto__: { x: 1 } }, ids), {});
+  });
+  test('Zahlen werden auf erlaubte Werte gerundet', () => {
+    const r = sanitizePreferences({ maxHangneigung: 33, zeitStunden: 4, maxAnfahrtMin: 1000, koennen: 9, gruppengroesse: 3 }, ids);
+    eq(r, { maxAnfahrtMin: 300, koennen: 4, maxHangneigung: 35, zeitStunden: 3, gruppengroesse: 2 });
+  });
+  test('Länderliste: nur gültige, nie leer', () => {
+    eq(sanitizePreferences({ laender: ['AT', 'XX', 'AT'] }, ids), { laender: ['AT'] });
+    eq(sanitizePreferences({ laender: ['XX'] }, ids), {});
+  });
+  test('falsche Datentypen werden ignoriert', () => {
+    eq(sanitizePreferences({ koennen: '3', mehrtaegig: 'ja', gletschererfahrung: 1 }, ids), {});
+    eq(sanitizePreferences(null, ids), {});
+  });
+  test('Hinweistext wird gekürzt, Nicht-Text ergibt leeren Text', () => {
+    eq(sanitizeHint('  Hallo  '), 'Hallo');
+    eq(sanitizeHint('x'.repeat(1000)).length, 400);
+    eq(sanitizeHint({}), '');
+  });
 });
 
 /* ---------------- Ausführen und anzeigen ---------------- */

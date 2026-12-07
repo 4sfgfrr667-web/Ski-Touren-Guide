@@ -23,3 +23,9 @@ Dann im Browser öffnen: <http://localhost:8000>. Die Tests laufen unter <http:/
 | 5 | [KI-Dokumentation](docs/05_KI-Dokumentation.md) |
 | 6 | [Test-Dokumentation](docs/06_Test-Dokumentation.md) |
 | 7 | [Entwicklungsprotokoll](docs/07_Entwicklungsprotokoll.md) |
+| 8 | [Business Model Canvas und Business Case](docs/08_Canvas-und-Business-Case.md) |
+| 9 | [Lessons Learned, Fazit, Skalierung](docs/09_Lessons-Learned-und-Skalierung.md) |
+
+## KI-Assistent (optional)
+
+Im Tourenfinder kann ein Sprachmodell (Claude Haiku 5.5) einen Freitext-Wunsch in die Fragen übersetzen. Die Auswahl der Touren bleibt regelbasiert. Der Assistent braucht einen kleinen Proxy (Ordner `worker/`, Anleitung dort). Ohne Proxy ist er ausgeschaltet.
