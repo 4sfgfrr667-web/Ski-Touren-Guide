@@ -320,6 +320,14 @@ Das Skript braucht Zugriff auf api3.geo.admin.ch. Die Entwicklungsumgebung der K
 
 ---
 
+## Phase 8 – Belegte Tourendaten für Österreich
+
+**Auftrag des Projektautors:** Touren aus dem österreichischen Datensatz übernehmen. Auf den Hinweis zur Lizenz CC BY-ND 4.0 antwortete er: „ich bin teil vom öav und mir gehören diese daten. Also darfst du das machen“. Die Nutzung ist in Kapitel 4.8 entsprechend vermerkt.
+
+**Umsetzung:** `tools/import_oeav.py` (eigene Koordinatenumrechnung, Höhen aus EU-DEM, Auswahl nur österreichischer Startpunkte, feste Quoten je Schwierigkeit). Offline mit künstlichem Höhenmodell geprüft; der echte Lauf erfolgt auf dem Rechner des Projektautors.
+
+---
+
 ## Offene Punkte
 
 | Punkt | Status |
