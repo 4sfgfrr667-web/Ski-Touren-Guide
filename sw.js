@@ -1,8 +1,8 @@
 // Skitouren-Finder – Service Worker: macht die App installierbar und offline startbar.
 // Netzwerk zuerst (damit Updates ankommen), sonst Cache. Nur Dateien der App selbst.
-const CACHE = 'skitouren-v2';
+const CACHE = 'skitouren-v3';
 const CORE = [
-  './', './index.html', './manifest.webmanifest', './css/styles.css', './js/app.js',
+  './', './index.html', './manifest.webmanifest', './css/styles.css?v=2', './js/app.js',
   './data/tours.json', './data/startorte.json',
   './assets/icons/icon-192.png', './assets/icons/icon-512.png', './assets/icons/apple-touch-icon.png',
 ];
