@@ -1,0 +1,881 @@
+[
+  {
+    "id": "glungezer",
+    "name": "Glungezer",
+    "land": "AT",
+    "region": "Tuxer Alpen",
+    "gebiet": "Tirol",
+    "ausgangspunkt": {
+      "name": "Tulfes, Parkplatz Halsmarter",
+      "hoehe": 1567,
+      "koordinaten": {
+        "lat": 47.244,
+        "lon": 11.539
+      }
+    },
+    "gipfelhoehe": 2677,
+    "hoehenmeter": 1110,
+    "dauerStunden": 5.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 1,
+    "maxHangneigung": 30,
+    "exposition": [
+      "N",
+      "NW"
+    ],
+    "abfahrtscharakter": "offen",
+    "frequentierung": "hoch",
+    "gletscher": false,
+    "koordinaten": {
+      "lat": 47.2203,
+      "lon": 11.5478
+    },
+    "lawinenregion": {
+      "id": "AT-07-15",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Beispielbeschreibung: Skitour auf den Glungezer (2677 m) in der Region Tuxer Alpen. Charakter: überwiegend offene Hänge, technisch leicht, konditionell mittel. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
+    "datenstatus": {
+      "verifiziert": false,
+      "art": "Beispieldaten",
+      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
+      "erstellt": "2026-12-07"
+    }
+  },
+  {
+    "id": "rosskogel",
+    "name": "Rosskogel",
+    "land": "AT",
+    "region": "Stubaier Alpen",
+    "gebiet": "Tirol",
+    "ausgangspunkt": {
+      "name": "Oberperfuss, Stiglreith",
+      "hoehe": 1360,
+      "koordinaten": {
+        "lat": 47.234,
+        "lon": 11.2265
+      }
+    },
+    "gipfelhoehe": 2646,
+    "hoehenmeter": 1290,
+    "dauerStunden": 5.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 2,
+    "maxHangneigung": 35,
+    "exposition": [
+      "N",
+      "NO"
+    ],
+    "abfahrtscharakter": "offen",
+    "frequentierung": "hoch",
+    "gletscher": false,
+    "koordinaten": {
+      "lat": 47.2117,
+      "lon": 11.215
+    },
+    "lawinenregion": {
+      "id": "AT-07-14-04",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Beispielbeschreibung: Skitour auf den Rosskogel (2646 m) in der Region Stubaier Alpen. Charakter: überwiegend offene Hänge, technisch mittel, konditionell schwierig. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
+    "datenstatus": {
+      "verifiziert": false,
+      "art": "Beispieldaten",
+      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
+      "erstellt": "2026-12-07"
+    }
+  },
+  {
+    "id": "zischgeles",
+    "name": "Zischgeles",
+    "land": "AT",
+    "region": "Stubaier Alpen (Sellrain)",
+    "gebiet": "Tirol",
+    "ausgangspunkt": {
+      "name": "Praxmar",
+      "hoehe": 1689,
+      "koordinaten": {
+        "lat": 47.154,
+        "lon": 11.133
+      }
+    },
+    "gipfelhoehe": 3004,
+    "hoehenmeter": 1315,
+    "dauerStunden": 6.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 2,
+    "maxHangneigung": 35,
+    "exposition": [
+      "O",
+      "NO"
+    ],
+    "abfahrtscharakter": "offen",
+    "frequentierung": "hoch",
+    "gletscher": false,
+    "koordinaten": {
+      "lat": 47.1308,
+      "lon": 11.1194
+    },
+    "lawinenregion": {
+      "id": "AT-07-14-03",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Beispielbeschreibung: Skitour auf den Zischgeles (3004 m) in der Region Stubaier Alpen (Sellrain). Charakter: überwiegend offene Hänge, technisch mittel, konditionell schwierig. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
+    "datenstatus": {
+      "verifiziert": false,
+      "art": "Beispieldaten",
+      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
+      "erstellt": "2026-12-07"
+    }
+  },
+  {
+    "id": "lampsenspitze",
+    "name": "Lampsenspitze",
+    "land": "AT",
+    "region": "Stubaier Alpen (Sellrain)",
+    "gebiet": "Tirol",
+    "ausgangspunkt": {
+      "name": "Praxmar",
+      "hoehe": 1689,
+      "koordinaten": {
+        "lat": 47.154,
+        "lon": 11.133
+      }
+    },
+    "gipfelhoehe": 2875,
+    "hoehenmeter": 1186,
+    "dauerStunden": 5.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 2,
+    "maxHangneigung": 32,
+    "exposition": [
+      "O",
+      "SO"
+    ],
+    "abfahrtscharakter": "offen",
+    "frequentierung": "hoch",
+    "gletscher": false,
+    "koordinaten": {
+      "lat": 47.1458,
+      "lon": 11.1083
+    },
+    "lawinenregion": {
+      "id": "AT-07-14-03",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Beispielbeschreibung: Skitour auf den Lampsenspitze (2875 m) in der Region Stubaier Alpen (Sellrain). Charakter: überwiegend offene Hänge, technisch mittel, konditionell mittel. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
+    "datenstatus": {
+      "verifiziert": false,
+      "art": "Beispieldaten",
+      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
+      "erstellt": "2026-12-07"
+    }
+  },
+  {
+    "id": "pirchkogel",
+    "name": "Pirchkogel",
+    "land": "AT",
+    "region": "Stubaier Alpen (Kühtai)",
+    "gebiet": "Tirol",
+    "ausgangspunkt": {
+      "name": "Kühtai",
+      "hoehe": 2017,
+      "koordinaten": {
+        "lat": 47.213,
+        "lon": 11.025
+      }
+    },
+    "gipfelhoehe": 2828,
+    "hoehenmeter": 811,
+    "dauerStunden": 3.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 1,
+    "technischeSchwierigkeit": 2,
+    "maxHangneigung": 33,
+    "exposition": [
+      "S",
+      "SO"
+    ],
+    "abfahrtscharakter": "offen",
+    "frequentierung": "hoch",
+    "gletscher": false,
+    "koordinaten": {
+      "lat": 47.2258,
+      "lon": 11.0358
+    },
+    "lawinenregion": {
+      "id": "AT-07-09",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Beispielbeschreibung: Skitour auf den Pirchkogel (2828 m) in der Region Stubaier Alpen (Kühtai). Charakter: überwiegend offene Hänge, technisch mittel, konditionell leicht. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
+    "datenstatus": {
+      "verifiziert": false,
+      "art": "Beispieldaten",
+      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
+      "erstellt": "2026-12-07"
+    }
+  },
+  {
+    "id": "gilfert",
+    "name": "Gilfert",
+    "land": "AT",
+    "region": "Tuxer Alpen",
+    "gebiet": "Tirol",
+    "ausgangspunkt": {
+      "name": "Innerst bei Weerberg",
+      "hoehe": 1280,
+      "koordinaten": {
+        "lat": 47.252,
+        "lon": 11.742
+      }
+    },
+    "gipfelhoehe": 2506,
+    "hoehenmeter": 1226,
+    "dauerStunden": 5.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 2,
+    "maxHangneigung": 35,
+    "exposition": [
+      "W",
+      "NW"
+    ],
+    "abfahrtscharakter": "wald",
+    "frequentierung": "mittel",
+    "gletscher": false,
+    "koordinaten": {
+      "lat": 47.2433,
+      "lon": 11.7703
+    },
+    "lawinenregion": {
+      "id": "AT-07-16",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Beispielbeschreibung: Skitour auf den Gilfert (2506 m) in der Region Tuxer Alpen. Charakter: Aufstieg und Abfahrt teils durch Wald und Lichtungen, technisch mittel, konditionell schwierig. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
+    "datenstatus": {
+      "verifiziert": false,
+      "art": "Beispieldaten",
+      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
+      "erstellt": "2026-12-07"
+    }
+  },
+  {
+    "id": "schafsiedel",
+    "name": "Schafsiedel",
+    "land": "AT",
+    "region": "Kitzbüheler Alpen",
+    "gebiet": "Tirol",
+    "ausgangspunkt": {
+      "name": "Kelchsau, Kurzer Grund",
+      "hoehe": 1200,
+      "koordinaten": {
+        "lat": 47.317,
+        "lon": 12.03
+      }
+    },
+    "gipfelhoehe": 2447,
+    "hoehenmeter": 1250,
+    "dauerStunden": 5.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 2,
+    "maxHangneigung": 33,
+    "exposition": [
+      "N",
+      "NO"
+    ],
+    "abfahrtscharakter": "offen",
+    "frequentierung": "mittel",
+    "gletscher": false,
+    "koordinaten": {
+      "lat": 47.3006,
+      "lon": 12.0175
+    },
+    "lawinenregion": {
+      "id": "AT-07-17-01",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Beispielbeschreibung: Skitour auf den Schafsiedel (2447 m) in der Region Kitzbüheler Alpen. Charakter: überwiegend offene Hänge, technisch mittel, konditionell schwierig. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
+    "datenstatus": {
+      "verifiziert": false,
+      "art": "Beispieldaten",
+      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
+      "erstellt": "2026-12-07"
+    }
+  },
+  {
+    "id": "grossvenediger",
+    "name": "Großvenediger",
+    "land": "AT",
+    "region": "Venedigergruppe",
+    "gebiet": "Tirol (Osttirol)",
+    "ausgangspunkt": {
+      "name": "Matreier Tauernhaus",
+      "hoehe": 1512,
+      "koordinaten": {
+        "lat": 47.1236,
+        "lon": 12.4997
+      }
+    },
+    "gipfelhoehe": 3657,
+    "hoehenmeter": 2145,
+    "dauerStunden": 11.0,
+    "tage": 2,
+    "konditionelleSchwierigkeit": 4,
+    "technischeSchwierigkeit": 3,
+    "maxHangneigung": 40,
+    "exposition": [
+      "O",
+      "NO"
+    ],
+    "abfahrtscharakter": "gletscher",
+    "frequentierung": "mittel",
+    "gletscher": true,
+    "koordinaten": {
+      "lat": 47.1092,
+      "lon": 12.3464
+    },
+    "lawinenregion": {
+      "id": "AT-07-24",
+      "warndienst": "AT-07"
+    },
+    "beschreibung": "Beispielbeschreibung: Skitour auf den Großvenediger (3657 m) in der Region Venedigergruppe. Charakter: Gletschergelände mit Spaltengefahr, technisch schwierig, konditionell sehr schwierig. Mehrtägige Unternehmung mit Hüttenübernachtung. Gletscherausrüstung und Spaltenbergung erforderlich. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
+    "datenstatus": {
+      "verifiziert": false,
+      "art": "Beispieldaten",
+      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
+      "erstellt": "2026-12-07"
+    }
+  },
+  {
+    "id": "hundstein",
+    "name": "Hundstein",
+    "land": "AT",
+    "region": "Salzburger Schieferalpen",
+    "gebiet": "Salzburg",
+    "ausgangspunkt": {
+      "name": "Thumersbach bei Zell am See",
+      "hoehe": 950,
+      "koordinaten": {
+        "lat": 47.329,
+        "lon": 12.813
+      }
+    },
+    "gipfelhoehe": 2117,
+    "hoehenmeter": 1167,
+    "dauerStunden": 5.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 1,
+    "maxHangneigung": 28,
+    "exposition": [
+      "S",
+      "SW"
+    ],
+    "abfahrtscharakter": "offen",
+    "frequentierung": "mittel",
+    "gletscher": false,
+    "koordinaten": {
+      "lat": 47.3756,
+      "lon": 12.915
+    },
+    "lawinenregion": {
+      "id": "AT-05-13",
+      "warndienst": "AT-05"
+    },
+    "beschreibung": "Beispielbeschreibung: Skitour auf den Hundstein (2117 m) in der Region Salzburger Schieferalpen. Charakter: überwiegend offene Hänge, technisch leicht, konditionell mittel. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
+    "datenstatus": {
+      "verifiziert": false,
+      "art": "Beispieldaten",
+      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
+      "erstellt": "2026-12-07"
+    }
+  },
+  {
+    "id": "hirschberg",
+    "name": "Hirschberg",
+    "land": "DE",
+    "region": "Tegernseer Berge",
+    "gebiet": "Bayern",
+    "ausgangspunkt": {
+      "name": "Kreuth, Scharling",
+      "hoehe": 770,
+      "koordinaten": {
+        "lat": 47.649,
+        "lon": 11.735
+      }
+    },
+    "gipfelhoehe": 1670,
+    "hoehenmeter": 900,
+    "dauerStunden": 4.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 1,
+    "maxHangneigung": 30,
+    "exposition": [
+      "N",
+      "NW"
+    ],
+    "abfahrtscharakter": "wald",
+    "frequentierung": "hoch",
+    "gletscher": false,
+    "koordinaten": {
+      "lat": 47.65,
+      "lon": 11.715
+    },
+    "lawinenregion": {
+      "id": "DE-BY-42",
+      "warndienst": "DE-BY"
+    },
+    "beschreibung": "Beispielbeschreibung: Skitour auf den Hirschberg (1670 m) in der Region Tegernseer Berge. Charakter: Aufstieg und Abfahrt teils durch Wald und Lichtungen, technisch leicht, konditionell mittel. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
+    "datenstatus": {
+      "verifiziert": false,
+      "art": "Beispieldaten",
+      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
+      "erstellt": "2026-12-07"
+    }
+  },
+  {
+    "id": "rotwand",
+    "name": "Rotwand",
+    "land": "DE",
+    "region": "Mangfallgebirge",
+    "gebiet": "Bayern",
+    "ausgangspunkt": {
+      "name": "Spitzingsee",
+      "hoehe": 1085,
+      "koordinaten": {
+        "lat": 47.665,
+        "lon": 11.886
+      }
+    },
+    "gipfelhoehe": 1884,
+    "hoehenmeter": 800,
+    "dauerStunden": 3.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 1,
+    "technischeSchwierigkeit": 1,
+    "maxHangneigung": 28,
+    "exposition": [
+      "N",
+      "W"
+    ],
+    "abfahrtscharakter": "offen",
+    "frequentierung": "hoch",
+    "gletscher": false,
+    "koordinaten": {
+      "lat": 47.6511,
+      "lon": 11.9339
+    },
+    "lawinenregion": {
+      "id": "DE-BY-42",
+      "warndienst": "DE-BY"
+    },
+    "beschreibung": "Beispielbeschreibung: Skitour auf den Rotwand (1884 m) in der Region Mangfallgebirge. Charakter: überwiegend offene Hänge, technisch leicht, konditionell leicht. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
+    "datenstatus": {
+      "verifiziert": false,
+      "art": "Beispieldaten",
+      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
+      "erstellt": "2026-12-07"
+    }
+  },
+  {
+    "id": "seekarkreuz",
+    "name": "Seekarkreuz",
+    "land": "DE",
+    "region": "Bayerische Voralpen",
+    "gebiet": "Bayern",
+    "ausgangspunkt": {
+      "name": "Lenggries",
+      "hoehe": 700,
+      "koordinaten": {
+        "lat": 47.68,
+        "lon": 11.573
+      }
+    },
+    "gipfelhoehe": 1601,
+    "hoehenmeter": 900,
+    "dauerStunden": 4.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 1,
+    "maxHangneigung": 27,
+    "exposition": [
+      "O",
+      "N"
+    ],
+    "abfahrtscharakter": "wald",
+    "frequentierung": "mittel",
+    "gletscher": false,
+    "koordinaten": {
+      "lat": 47.6175,
+      "lon": 11.5644
+    },
+    "lawinenregion": {
+      "id": "DE-BY-41",
+      "warndienst": "DE-BY"
+    },
+    "beschreibung": "Beispielbeschreibung: Skitour auf den Seekarkreuz (1601 m) in der Region Bayerische Voralpen. Charakter: Aufstieg und Abfahrt teils durch Wald und Lichtungen, technisch leicht, konditionell mittel. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
+    "datenstatus": {
+      "verifiziert": false,
+      "art": "Beispieldaten",
+      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
+      "erstellt": "2026-12-07"
+    }
+  },
+  {
+    "id": "schneibstein",
+    "name": "Schneibstein",
+    "land": "DE",
+    "region": "Berchtesgadener Alpen",
+    "gebiet": "Bayern",
+    "ausgangspunkt": {
+      "name": "Hinterbrand bei Berchtesgaden",
+      "hoehe": 1100,
+      "koordinaten": {
+        "lat": 47.5917,
+        "lon": 13.0247
+      }
+    },
+    "gipfelhoehe": 2276,
+    "hoehenmeter": 1176,
+    "dauerStunden": 5.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 2,
+    "maxHangneigung": 33,
+    "exposition": [
+      "N",
+      "NW"
+    ],
+    "abfahrtscharakter": "offen",
+    "frequentierung": "mittel",
+    "gletscher": false,
+    "koordinaten": {
+      "lat": 47.56,
+      "lon": 13.04
+    },
+    "lawinenregion": {
+      "id": "DE-BY-60",
+      "warndienst": "DE-BY"
+    },
+    "beschreibung": "Beispielbeschreibung: Skitour auf den Schneibstein (2276 m) in der Region Berchtesgadener Alpen. Charakter: überwiegend offene Hänge, technisch mittel, konditionell schwierig. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
+    "datenstatus": {
+      "verifiziert": false,
+      "art": "Beispieldaten",
+      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
+      "erstellt": "2026-12-07"
+    }
+  },
+  {
+    "id": "flueela-schwarzhorn",
+    "name": "Flüela Schwarzhorn",
+    "land": "CH",
+    "region": "Albula-Alpen",
+    "gebiet": "Graubünden",
+    "ausgangspunkt": {
+      "name": "Flüelapass",
+      "hoehe": 2383,
+      "koordinaten": {
+        "lat": 46.75,
+        "lon": 9.9475
+      }
+    },
+    "gipfelhoehe": 3146,
+    "hoehenmeter": 763,
+    "dauerStunden": 4.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 2,
+    "maxHangneigung": 35,
+    "exposition": [
+      "NO",
+      "N"
+    ],
+    "abfahrtscharakter": "offen",
+    "frequentierung": "hoch",
+    "gletscher": false,
+    "koordinaten": {
+      "lat": 46.7397,
+      "lon": 9.9406
+    },
+    "lawinenregion": {
+      "id": "CH-5123",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Beispielbeschreibung: Skitour auf den Flüela Schwarzhorn (3146 m) in der Region Albula-Alpen. Charakter: überwiegend offene Hänge, technisch mittel, konditionell mittel. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
+    "datenstatus": {
+      "verifiziert": false,
+      "art": "Beispieldaten",
+      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
+      "erstellt": "2026-12-07"
+    }
+  },
+  {
+    "id": "piz-lunghin",
+    "name": "Piz Lunghin",
+    "land": "CH",
+    "region": "Oberengadin",
+    "gebiet": "Graubünden",
+    "ausgangspunkt": {
+      "name": "Maloja",
+      "hoehe": 1810,
+      "koordinaten": {
+        "lat": 46.4036,
+        "lon": 9.695
+      }
+    },
+    "gipfelhoehe": 2780,
+    "hoehenmeter": 970,
+    "dauerStunden": 4.5,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 2,
+    "maxHangneigung": 35,
+    "exposition": [
+      "N",
+      "NO"
+    ],
+    "abfahrtscharakter": "offen",
+    "frequentierung": "mittel",
+    "gletscher": false,
+    "koordinaten": {
+      "lat": 46.415,
+      "lon": 9.665
+    },
+    "lawinenregion": {
+      "id": "CH-7111",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Beispielbeschreibung: Skitour auf den Piz Lunghin (2780 m) in der Region Oberengadin. Charakter: überwiegend offene Hänge, technisch mittel, konditionell mittel. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
+    "datenstatus": {
+      "verifiziert": false,
+      "art": "Beispieldaten",
+      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
+      "erstellt": "2026-12-07"
+    }
+  },
+  {
+    "id": "allalinhorn",
+    "name": "Allalinhorn",
+    "land": "CH",
+    "region": "Walliser Alpen",
+    "gebiet": "Wallis",
+    "ausgangspunkt": {
+      "name": "Mittelallalin (Bergbahn)",
+      "hoehe": 3456,
+      "koordinaten": {
+        "lat": 46.064,
+        "lon": 7.903
+      }
+    },
+    "gipfelhoehe": 4027,
+    "hoehenmeter": 571,
+    "dauerStunden": 4.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 2,
+    "technischeSchwierigkeit": 3,
+    "maxHangneigung": 40,
+    "exposition": [
+      "N",
+      "NW"
+    ],
+    "abfahrtscharakter": "gletscher",
+    "frequentierung": "hoch",
+    "gletscher": true,
+    "koordinaten": {
+      "lat": 46.0461,
+      "lon": 7.8947
+    },
+    "lawinenregion": {
+      "id": "CH-4223",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Beispielbeschreibung: Skitour auf den Allalinhorn (4027 m) in der Region Walliser Alpen. Charakter: Gletschergelände mit Spaltengefahr, technisch schwierig, konditionell mittel. Gletscherausrüstung und Spaltenbergung erforderlich. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
+    "datenstatus": {
+      "verifiziert": false,
+      "art": "Beispieldaten",
+      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
+      "erstellt": "2026-12-07"
+    }
+  },
+  {
+    "id": "sustenhorn",
+    "name": "Sustenhorn",
+    "land": "CH",
+    "region": "Urner Alpen",
+    "gebiet": "Bern / Uri",
+    "ausgangspunkt": {
+      "name": "Steingletscher am Sustenpass",
+      "hoehe": 1865,
+      "koordinaten": {
+        "lat": 46.7194,
+        "lon": 8.4278
+      }
+    },
+    "gipfelhoehe": 3503,
+    "hoehenmeter": 1640,
+    "dauerStunden": 10.0,
+    "tage": 2,
+    "konditionelleSchwierigkeit": 4,
+    "technischeSchwierigkeit": 3,
+    "maxHangneigung": 38,
+    "exposition": [
+      "N"
+    ],
+    "abfahrtscharakter": "gletscher",
+    "frequentierung": "niedrig",
+    "gletscher": true,
+    "koordinaten": {
+      "lat": 46.6983,
+      "lon": 8.4561
+    },
+    "lawinenregion": {
+      "id": "CH-2221",
+      "warndienst": "CH"
+    },
+    "beschreibung": "Beispielbeschreibung: Skitour auf den Sustenhorn (3503 m) in der Region Urner Alpen. Charakter: Gletschergelände mit Spaltengefahr, technisch schwierig, konditionell sehr schwierig. Mehrtägige Unternehmung mit Hüttenübernachtung. Gletscherausrüstung und Spaltenbergung erforderlich. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
+    "datenstatus": {
+      "verifiziert": false,
+      "art": "Beispieldaten",
+      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
+      "erstellt": "2026-12-07"
+    }
+  },
+  {
+    "id": "gran-paradiso",
+    "name": "Gran Paradiso",
+    "land": "IT",
+    "region": "Grajische Alpen",
+    "gebiet": "Aostatal",
+    "ausgangspunkt": {
+      "name": "Pont (Valsavarenche)",
+      "hoehe": 1960,
+      "koordinaten": {
+        "lat": 45.5258,
+        "lon": 7.2003
+      }
+    },
+    "gipfelhoehe": 4061,
+    "hoehenmeter": 2100,
+    "dauerStunden": 12.0,
+    "tage": 2,
+    "konditionelleSchwierigkeit": 4,
+    "technischeSchwierigkeit": 3,
+    "maxHangneigung": 40,
+    "exposition": [
+      "N",
+      "NW"
+    ],
+    "abfahrtscharakter": "gletscher",
+    "frequentierung": "hoch",
+    "gletscher": true,
+    "koordinaten": {
+      "lat": 45.5181,
+      "lon": 7.2669
+    },
+    "lawinenregion": {
+      "id": "IT-23-AO-13",
+      "warndienst": "IT-23"
+    },
+    "beschreibung": "Beispielbeschreibung: Skitour auf den Gran Paradiso (4061 m) in der Region Grajische Alpen. Charakter: Gletschergelände mit Spaltengefahr, technisch schwierig, konditionell sehr schwierig. Mehrtägige Unternehmung mit Hüttenübernachtung. Gletscherausrüstung und Spaltenbergung erforderlich. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
+    "datenstatus": {
+      "verifiziert": false,
+      "art": "Beispieldaten",
+      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
+      "erstellt": "2026-12-07"
+    }
+  },
+  {
+    "id": "rittner-horn",
+    "name": "Rittner Horn",
+    "land": "IT",
+    "region": "Sarntaler Alpen",
+    "gebiet": "Südtirol",
+    "ausgangspunkt": {
+      "name": "Pemmern",
+      "hoehe": 1530,
+      "koordinaten": {
+        "lat": 46.5975,
+        "lon": 11.4489
+      }
+    },
+    "gipfelhoehe": 2260,
+    "hoehenmeter": 730,
+    "dauerStunden": 3.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 1,
+    "technischeSchwierigkeit": 1,
+    "maxHangneigung": 25,
+    "exposition": [
+      "W",
+      "S"
+    ],
+    "abfahrtscharakter": "offen",
+    "frequentierung": "hoch",
+    "gletscher": false,
+    "koordinaten": {
+      "lat": 46.6122,
+      "lon": 11.4558
+    },
+    "lawinenregion": {
+      "id": "IT-32-BZ-08-03",
+      "warndienst": "IT-32-BZ"
+    },
+    "beschreibung": "Beispielbeschreibung: Skitour auf den Rittner Horn (2260 m) in der Region Sarntaler Alpen. Charakter: überwiegend offene Hänge, technisch leicht, konditionell leicht. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
+    "datenstatus": {
+      "verifiziert": false,
+      "art": "Beispieldaten",
+      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
+      "erstellt": "2026-12-07"
+    }
+  },
+  {
+    "id": "schoentaufspitze",
+    "name": "Schöntaufspitze",
+    "land": "IT",
+    "region": "Ortlergruppe",
+    "gebiet": "Südtirol",
+    "ausgangspunkt": {
+      "name": "Sulden",
+      "hoehe": 1900,
+      "koordinaten": {
+        "lat": 46.5181,
+        "lon": 10.5944
+      }
+    },
+    "gipfelhoehe": 3325,
+    "hoehenmeter": 1425,
+    "dauerStunden": 6.0,
+    "tage": 1,
+    "konditionelleSchwierigkeit": 3,
+    "technischeSchwierigkeit": 2,
+    "maxHangneigung": 33,
+    "exposition": [
+      "W",
+      "NW"
+    ],
+    "abfahrtscharakter": "offen",
+    "frequentierung": "hoch",
+    "gletscher": false,
+    "koordinaten": {
+      "lat": 46.4983,
+      "lon": 10.6058
+    },
+    "lawinenregion": {
+      "id": "IT-32-BZ-14",
+      "warndienst": "IT-32-BZ"
+    },
+    "beschreibung": "Beispielbeschreibung: Skitour auf den Schöntaufspitze (3325 m) in der Region Ortlergruppe. Charakter: überwiegend offene Hänge, technisch mittel, konditionell schwierig. Routenverlauf und Details sind vor der Tour in aktueller Fachliteratur zu prüfen.",
+    "datenstatus": {
+      "verifiziert": false,
+      "art": "Beispieldaten",
+      "hinweis": "Realitätsnahe Beispielwerte (gerundet, von KI geschätzt). Nicht mit Tourenführer oder Karte abgeglichen. Koordinaten ungefähr.",
+      "erstellt": "2026-12-07"
+    }
+  }
+]

@@ -1,1 +1,25 @@
 # Ski-Touren-Guide
+
+Intelligente Web-App zur Suche und Empfehlung von Skitouren im Alpenraum (AT, DE, CH, IT). Entstanden als Projekt im Masterstudium („App mit Generative AI“).
+
+> ⚠️ **Beispieldaten:** Die 20 Touren in `data/tours.json` sind realitätsnahe, aber **nicht verifizierte** Beispiele. Lawinen- und Wetterdaten werden live aus offiziellen Quellen geladen. Die App ersetzt keine eigene Tourenplanung.
+
+## Starten
+
+```bash
+python3 -m http.server 8000
+```
+
+Dann im Browser öffnen: <http://localhost:8000>. Die Tests laufen unter <http://localhost:8000/tests/>.
+
+## Dokumentation
+
+| Nr. | Dokument |
+|---|---|
+| 1 | [Projektbeschreibung](docs/01_Projektbeschreibung.md) |
+| 2 | [Technische Architektur](docs/02_Technische-Architektur.md) |
+| 3 | [Matching-Algorithmus](docs/03_Matching-Algorithmus.md) |
+| 4 | [Datenmodell](docs/04_Datenmodell.md) |
+| 5 | [KI-Dokumentation](docs/05_KI-Dokumentation.md) |
+| 6 | [Test-Dokumentation](docs/06_Test-Dokumentation.md) |
+| 7 | [Entwicklungsprotokoll](docs/07_Entwicklungsprotokoll.md) |

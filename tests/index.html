@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tests – Ski-Touren-Guide</title>
+  <style>
+    body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: #F7F3EA; color: #1A2620; max-width: 900px; margin: 0 auto; padding: 24px; }
+    h1 { font-size: 1.6rem; margin-bottom: 4px; }
+    #summary { padding: 14px 18px; border-radius: 12px; font-weight: 600; margin: 16px 0; }
+    .ok { background: #E4ECE5; color: #16301F; }
+    .fail { background: #FBE7D5; color: #8A3A05; }
+    h2 { font-size: 1.05rem; margin: 22px 0 6px; color: #1E3A2B; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { padding: 6px 10px; border-bottom: 1px solid rgba(0,0,0,.06); font-size: .92rem; }
+    li.pass::before { content: "✔ "; color: #2B5039; font-weight: 700; }
+    li.failed { background: #FBE7D5; }
+    li.failed::before { content: "✘ "; color: #B9570F; font-weight: 700; }
+    code { font-size: .85rem; color: #8A3A05; }
+  </style>
+</head>
+<body>
+  <h1>Automatische Tests</h1>
+  <p>Diese Seite prüft die Logik der App (Filter, Matching, Anfahrt, Packliste, Tour des Tages, Datendienste) und die Tourendatenbank. Die Tests laufen beim Öffnen der Seite automatisch.</p>
+  <div id="summary">Tests laufen …</div>
+  <div id="results"></div>
+  <script type="module" src="tests.js"></script>
+</body>
+</html>

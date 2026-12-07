@@ -1,0 +1,16 @@
+[
+  { "id": "innsbruck", "name": "Innsbruck", "land": "AT", "lat": 47.2692, "lon": 11.4041 },
+  { "id": "salzburg", "name": "Salzburg", "land": "AT", "lat": 47.8095, "lon": 13.0550 },
+  { "id": "lienz", "name": "Lienz", "land": "AT", "lat": 46.8297, "lon": 12.7700 },
+  { "id": "wien", "name": "Wien", "land": "AT", "lat": 48.2082, "lon": 16.3738 },
+  { "id": "graz", "name": "Graz", "land": "AT", "lat": 47.0707, "lon": 15.4395 },
+  { "id": "muenchen", "name": "München", "land": "DE", "lat": 48.1372, "lon": 11.5756 },
+  { "id": "garmisch", "name": "Garmisch-Partenkirchen", "land": "DE", "lat": 47.4917, "lon": 11.0955 },
+  { "id": "stuttgart", "name": "Stuttgart", "land": "DE", "lat": 48.7758, "lon": 9.1829 },
+  { "id": "zuerich", "name": "Zürich", "land": "CH", "lat": 47.3769, "lon": 8.5417 },
+  { "id": "bern", "name": "Bern", "land": "CH", "lat": 46.9480, "lon": 7.4474 },
+  { "id": "chur", "name": "Chur", "land": "CH", "lat": 46.8508, "lon": 9.5320 },
+  { "id": "bozen", "name": "Bozen", "land": "IT", "lat": 46.4983, "lon": 11.3548 },
+  { "id": "mailand", "name": "Mailand", "land": "IT", "lat": 45.4642, "lon": 9.1900 },
+  { "id": "aosta", "name": "Aosta", "land": "IT", "lat": 45.7370, "lon": 7.3200 }
+]
