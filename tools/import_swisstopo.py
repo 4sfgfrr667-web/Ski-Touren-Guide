@@ -162,10 +162,11 @@ def height(e, n):
 
 
 def terrain(e, n, h, step=20.0):
-    """Hangneigung (Grad) und Exposition (Richtung, in die der Hang abfällt)
-    aus zwei Nachbarpunkten im Abstand von 20 m."""
-    dzdx = (height(e + step, n) - h) / step
-    dzdy = (height(e, n + step) - h) / step
+    """Hangneigung (Grad) und Exposition (Richtung, in die der Hang abfällt).
+    Zentrale Differenzen aus vier Nachbarpunkten im Abstand von 20 m (Basis 40 m):
+    Felsblöcke und kleine Stufen im sehr feinen Höhenmodell werden so geglättet."""
+    dzdx = (height(e + step, n) - height(e - step, n)) / (2 * step)
+    dzdy = (height(e, n + step) - height(e, n - step)) / (2 * step)
     slope = math.degrees(math.atan(math.hypot(dzdx, dzdy)))
     bearing = (math.degrees(math.atan2(-dzdx, -dzdy)) + 360) % 360
     return slope, DIRS[int((bearing + 22.5) // 45) % 8]
@@ -252,7 +253,10 @@ def build_tour(comp, segments, glayer):
     # Steilheit/Exposition: die 15 entlang der Spur steilsten Stellen + Gipfelbereich
     steep = sorted(range(1, len(prof)), key=lambda i: -(prof[i]["h"] - prof[i - 1]["h"]) / max(prof[i]["d"] - prof[i - 1]["d"], 1))[:15]
     upper = [i for i in range(len(prof)) if prof[i]["h"] >= start["h"] + 0.6 * hm][::8]
-    samples = [terrain(prof[i]["e"], prof[i]["n"], prof[i]["h"]) for i in sorted(set(steep + upper))]
+    # Gipfelbereich (60 m um den Gipfelpunkt) auslassen: dort meist Fußaufstieg über Fels
+    near_top = lambda q: math.hypot(q["e"] - summit["e"], q["n"] - summit["n"]) < 60
+    idx = [i for i in sorted(set(steep + upper)) if not near_top(prof[i])]
+    samples = [terrain(prof[i]["e"], prof[i]["n"], prof[i]["h"]) for i in idx]
     max_slope = round(max(s for s, _ in samples))
 
     if glayer:
@@ -308,7 +312,7 @@ def build_tour(comp, segments, glayer):
             "felder": {
                 "name, ausgangspunkt.name, sacSkala, technischeSchwierigkeit": "Quelle (Routendaten); technische Stufe aus SAC-Skala abgeleitet",
                 "hoehenmeter, gipfelhoehe, ausgangspunkt.hoehe": "berechnet aus Höhenprofil",
-                "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten (Abstand 20 m)",
+                "maxHangneigung, exposition": "berechnet aus dem Höhenmodell an Stichprobenpunkten entlang der Spur (vier Nachbarpunkte je 20 m, ohne Gipfelbereich 60 m)",
                 "dauerStunden, konditionelleSchwierigkeit": "Faustformel aus Höhenmetern und Strecke",
                 "gletscher": g_note,
                 "abfahrtscharakter": "nur gesetzt bei Gletscher oder ab 38° Steilheit, sonst keine Angabe",

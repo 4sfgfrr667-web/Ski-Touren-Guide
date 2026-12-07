@@ -155,7 +155,7 @@ Die Schweizer Touren stammen nicht mehr aus Beispieldaten, sondern aus einer off
 | `name`, `ausgangspunkt.name`, `sacSkala` | direkt aus der Quelle |
 | `technischeSchwierigkeit` | aus der SAC-Skala: L → 1, WS → 2, ZS → 3, ab S → 4 |
 | `hoehenmeter`, `gipfelhoehe`, `ausgangspunkt.hoehe` | Höhenprofil entlang der Route (200 Punkte) |
-| `maxHangneigung`, `exposition` | Geländeneigung und Hangrichtung an Stichprobenpunkten (steilste Stellen der Spur und oberer Teil), berechnet aus zwei Nachbarpunkten im Abstand von 20 m |
+| `maxHangneigung`, `exposition` | Geländeneigung und Hangrichtung an Stichprobenpunkten (steilste Stellen der Spur und oberer Teil), berechnet aus vier Nachbarpunkten im Abstand von 20 m (zentrale Differenzen über 40 m), ohne den Gipfelbereich (60 m um den Gipfelpunkt) |
 | `dauerStunden` | Faustformel: Aufstieg 350 Hm/h und 4 km/h (größere Zeit plus halbe kleinere), Abfahrt ein Viertel davon |
 | `konditionelleSchwierigkeit` | aus den Höhenmetern: unter 850 → 1, unter 1200 → 2, unter 1600 → 3, sonst 4 |
 | `gletscher` | Gletscher-Layer von geo.admin an Punkten entlang der Route. Ist er nicht abrufbar, gilt vorsichtig: Gipfel ab 3000 m = Gletschertour. Welche Methode verwendet wurde, steht in `datenstatus.felder.gletscher`. |

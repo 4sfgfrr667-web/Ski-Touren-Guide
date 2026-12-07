@@ -299,6 +299,10 @@ Proxy deployen und Schlüssel hinterlegen (siehe `worker/README.md`), danach `AI
 
 Die Teilstücke einer Route stehen im Datensatz nicht in Wegreihenfolge. Das erste Zusammensetzen ergab Sprünge von bis zu 5 km. Lösung: Verkettung über gemeinsame Endpunkte, beginnend am offenen Ende. Danach hatte jede der 49 Routen genau zwei offene Enden.
 
+### Zweiter Fehler: unrealistische Steilheit
+
+Erster Lauf auf dem Rechner des Projektautors: Höhen stimmen mit den offiziellen Gipfelhöhen überein (z. B. Allalinhorn 4028 m statt 4027 m, Sustenhorn 3501 m statt 3503 m). Die maximale Steilheit war aber unbrauchbar (bis 72° bei einer leichten Tour). Ursache: Das 2-m-Höhenmodell erfasst Felsblöcke und Stufen neben der Spur, und der felsige Gipfelaufbau wurde mitgezählt. Lösung: Neigung aus vier statt zwei Nachbarpunkten (glättet über 40 m) und Gipfelbereich (60 m) ausgelassen.
+
 ### Offen
 
 Das Skript braucht Zugriff auf api3.geo.admin.ch. Die Entwicklungsumgebung der KI hat diesen Zugriff nicht. Es wird deshalb einmal auf dem Rechner des Projektautors ausgeführt (`python3 tools/import_swisstopo.py`). Die Auswertung wurde vorher mit einem künstlichen Höhenmodell geprüft.
