@@ -332,6 +332,8 @@ Das Skript braucht Zugriff auf api3.geo.admin.ch. Die Entwicklungsumgebung der K
 
 **Auftrag:** „mach noch welche aus dem datensatz die in deutschland und südtirol sind“. `tools/import_oeav.py` nimmt jetzt das Land als Angabe (AT, DE, IT); das Land einer Route ergibt sich aus der Lawinenwarnregion des Startpunkts. Offline geprüft: Läufe für IT und DE nacheinander lassen die Touren der anderen Länder unverändert.
 
+**Ergebnis:** Südtirol 30 Touren (Gipfelhöhen z. B. Rittner Horn 2240 m statt 2260 m, Hintere Schöntaufspitze 3277 m statt 3325 m; zwei steile Felsrouten mit 59° sind bei der Tour erklärt). Bayern 0 Touren: Von 154 eindeutig bayerischen Routen hat nur eine eine Schwierigkeit, keine einen Starttyp.
+
 ---
 
 ## Phase 10 – Seite „Bedingungen“: Sortierung, Suche, Karte
