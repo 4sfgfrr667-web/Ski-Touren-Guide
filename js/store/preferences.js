@@ -24,7 +24,7 @@ export const DEFAULT_PREFERENCES = {
   maxHoehenmeter: 1200,        // Kondition: so viele Höhenmeter am Tag
   maxHangneigung: 35,          // ab dieser Steilheit fühlt man sich unsicher
   gletschererfahrung: false,
-  zeitStunden: 6,              // verfügbare Zeit am Tourentag
+  zeitStunden: 7,              // verfügbare Zeit am Tourentag
   mehrtaegig: false,           // Hüttenübernachtung möglich?
   gruppengroesse: 1,
   gruppeKoennen: 4,            // Können des schwächsten Mitglieds (4 = keine Einschränkung)

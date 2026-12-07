@@ -3,10 +3,12 @@
  * ------------------------------------------------------------
  * 1. baut die Navigation (oben + unten)
  * 2. meldet alle Seiten beim Router an
- * 3. startet den Router
+ * 3. lädt die Tourendatenbank
+ * 4. startet den Router
  */
 
 import { addRoute, startRouter } from './router.js';
+import { loadDatabase } from './data/tourRepository.js';
 import { icon } from './ui/components.js';
 import { renderHome } from './ui/home.js';
 import { renderFinder } from './ui/finder.js';
@@ -59,4 +61,10 @@ function renderNotFound(container) {
 
 /* ---------- Start ---------- */
 buildNavigation();
-startRouter(document.getElementById('app'), highlightNavigation, renderNotFound);
+const app = document.getElementById('app');
+loadDatabase()
+  .then(() => startRouter(app, highlightNavigation, renderNotFound))
+  .catch((error) => {
+    app.innerHTML = `<div class="page empty">${icon('alert')}<h2>Daten konnten nicht geladen werden</h2>
+      <p>${error.message}<br>Bitte die App über einen lokalen Webserver starten (siehe README).</p></div>`;
+  });

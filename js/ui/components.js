@@ -136,7 +136,7 @@ export function mountainArt(seedText, opts = {}) {
 
   const layerSvg = pal.layers.map((color, i) => {
     const baseY = H * (0.55 + i * 0.13);
-    const amp = H * (0.42 - i * 0.08);
+    const amp = H * (0.5 - i * 0.1);
     const pts = ridgePoints(rand, W, baseY, amp);
     const top = Math.min(...pts.map((p) => p[1]));
     const d = 'M' + pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' L') + ` L${W},${H} L0,${H} Z`;
