@@ -218,3 +218,38 @@ Nutzt **dieselben Feldbeschreibungen** (`STEPS`) wie der Tourenfinder. Es gibt a
 ### Geänderte Dateien
 
 `js/services/avalanche.js`, `js/services/weather.js`, `js/ui/conditions.js`, `js/logic/tourOfDay.js`, `js/logic/packlist.js`, `js/ui/packlist.js`, `js/ui/favorites.js`, `js/ui/profile.js`, `js/ui/home.js`, `js/ui/finder.js` (Feldbeschreibungen exportiert), `js/ui/results.js`
+
+---
+
+## Phase 5 – Qualitätssicherung (07.12.2026)
+
+**Ziel:** Die App systematisch prüfen und die Dokumentation abschließen.
+
+### Was umgesetzt wurde
+
+1. **Testumgebung** `tests/index.html` + `tests/tests.js`: 61 automatische Tests in 8 Gruppen (Details: [Test-Dokumentation](06_Test-Dokumentation.md)).
+   - Besonders wichtig: Tests, die beweisen, dass die App bei fehlenden Daten „nicht verfügbar“ meldet und **keine Werte erfindet**. Dafür werden Serverantworten simuliert (Mock).
+   - Das Rechenbeispiel aus Kapitel 3.6 ist als Test hinterlegt. Ändert jemand die Gewichte, fällt sofort auf, dass die Doku angepasst werden muss.
+2. **Darstellung geprüft** auf Smartphone- (ca. 400 px), Tablet- (768 px) und Desktopbreite (1280 px).
+3. **Live-Test aller drei Lawinen-Warndienstgruppen** (Tirol, Schweiz, Bayern).
+4. **Dokumentation vervollständigt:** Kapitel 2 um Modulübersicht und Quellen-Tabelle ergänzt, Kapitel 6 neu.
+
+### Ergebnis
+
+- 61 von 61 automatischen Tests bestanden.
+- 13 manuelle Funktionstests bestanden.
+- Keine Fehler in der Browser-Konsole.
+
+### Geänderte Dateien
+
+`tests/index.html`, `tests/tests.js`, `docs/02_Technische-Architektur.md`, `docs/06_Test-Dokumentation.md`, `docs/07_Entwicklungsprotokoll.md`
+
+---
+
+## Offene Punkte
+
+| Punkt | Status |
+|---|---|
+| Abgleich mit der PDF-Aufgabenstellung | **offen**: Die KI konnte die PDF nicht lesen (macOS-Zugriffssperre auf „Downloads“). Lösung: PDF in den Projektordner kopieren, dann wird die Dokumentation mit den Vorgaben abgeglichen. |
+| Echte, lizenzierte Tourendaten | Ausblick |
+| Routing für echte Anfahrtszeiten | Ausblick |

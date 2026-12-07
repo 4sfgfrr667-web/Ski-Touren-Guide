@@ -36,7 +36,8 @@ Die App ist in **sechs klar getrennte Schichten** aufgeteilt, genau die in der A
 │  js/logic/matching.js       │   │  js/services/weather.js   │
 │  js/logic/travel.js         │   └────────────┬──────────────┘
 │  js/logic/packlist.js       │                │ fetch (Internet)
-│  js/logic/tourOfDay.js      │   Lawinen.report/EAWS, GeoSphere,
+│  js/logic/tourOfDay.js      │
+│  js/logic/search.js         │   Lawinen.report/EAWS, GeoSphere,
 └──────────────┬──────────────┘   Open-Meteo
                │ liest
 ┌──────────────▼──────────────┐   ┌───────────────────────────┐
@@ -81,7 +82,44 @@ Ski-Touren-Guide/
 6. `logic/matching.js` berechnet für die übrigen Touren den **gewichteten Match-Score** (0–100 %).
 7. Die Ergebnisseite sortiert nach Wahl (Match, Anfahrt, Dauer, Höhenmeter) und zeigt Tourenkarten.
 
-## 2.5 Starten der App
+## 2.5 Übersicht aller Module
+
+| Datei | Schicht | Aufgabe |
+|---|---|---|
+| `js/app.js` | Start | Navigation bauen, Daten laden, Routen anmelden |
+| `js/router.js` | Start | Seitenwechsel über die Adresse (#/…) |
+| `js/ui/components.js` | Oberfläche | Icons, Berg-Illustrationen, Tourenkarte, Kompassrose |
+| `js/ui/home.js` | Oberfläche | Startseite inkl. Tour des Tages |
+| `js/ui/finder.js` | Oberfläche | Tourenfinder (5 Schritte) |
+| `js/ui/results.js` | Oberfläche | Ergebnisliste, Sortierung, ausgeschlossene Touren |
+| `js/ui/detail.js` | Oberfläche | Tourdetail, Karte, Score-Aufschlüsselung |
+| `js/ui/conditions.js` | Oberfläche | Aktuelle Bedingungen |
+| `js/ui/favorites.js` | Oberfläche | Merkliste |
+| `js/ui/profile.js` | Oberfläche | Profil |
+| `js/ui/packlist.js` | Oberfläche | Packliste zum Abhaken |
+| `js/logic/travel.js` | Logik | Anfahrtsschätzung |
+| `js/logic/filter.js` | Logik (Filterlogik) | harte Ausschlusskriterien |
+| `js/logic/matching.js` | Logik (Matching-Algorithmus) | gewichteter Score, Sortierung |
+| `js/logic/search.js` | Logik | verbindet Anfahrt → Filter → Matching |
+| `js/logic/tourOfDay.js` | Logik | Tour des Tages |
+| `js/logic/packlist.js` | Logik | Packlisten-Regeln |
+| `js/data/tourRepository.js` | Tourendatenbank | Zugriff auf `data/*.json` |
+| `js/services/avalanche.js` | Externe Datenquellen | Lawinenlagebericht |
+| `js/services/weather.js` | Externe Datenquellen | Wetter und Schnee |
+| `js/store/preferences.js` | Benutzerpräferenzen | Profil, Suche, Merkliste, Packliste speichern |
+
+## 2.6 Externe Datenquellen im Detail
+
+| Quelle | Adresse | Inhalt | Aktualisierung |
+|---|---|---|---|
+| Lawinen.report (EAWS-Datenserver) | `static.avalanche.report/eaws_bulletins/<Datum>/<Datum>-<Warndienst>.de.json` | Lageberichte der Warndienste AT-05 (Salzburg), AT-07 (Tirol), DE-BY (Bayern), CH (SLF), IT-32-BZ (Südtirol), IT-23 (Aostatal) | täglich ca. 17 Uhr, bei Bedarf zusätzlich morgens |
+| GeoSphere Austria | `dataset.api.hub.geosphere.at/v1/timeseries/forecast/nwp-v2-1h-1km` | Temperatur, Wind, Böen, Bewölkung, Schneefall | neuer Modelllauf alle paar Stunden |
+| Open-Meteo | `api.open-meteo.com/v1/forecast` | Schneehöhe, Sicht, Neuschnee, 3-Tages-Vorschau | stündlich |
+| OpenTopoMap | `tile.opentopomap.org` | Kartenkacheln | – |
+
+Alle Adressen wurden am 07.12.2026 auf Erreichbarkeit und Browserzugriff (CORS) geprüft. Keine Quelle verlangt einen Zugangsschlüssel.
+
+## 2.7 Starten der App
 
 Weil die App Daten per `fetch` lädt, muss sie über einen kleinen lokalen Webserver geöffnet werden. Ein Doppelklick auf `index.html` reicht nicht, weil Browser das Laden lokaler Dateien aus Sicherheitsgründen blockieren:
 
