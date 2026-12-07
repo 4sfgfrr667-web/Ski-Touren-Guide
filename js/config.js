@@ -9,4 +9,4 @@
  * regelbasiert weiter. Eintragen nach dem Deployment, z. B.:
  *   export const AI_PROXY_URL = 'https://ski-touren-ki.DEINNAME.workers.dev';
  */
-export const AI_PROXY_URL = '';
+export const AI_PROXY_URL = 'https://ski-touren-ki.fleissigesskizourenbienchen.workers.dev';

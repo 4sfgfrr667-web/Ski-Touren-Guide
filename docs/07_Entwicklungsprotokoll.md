@@ -280,6 +280,7 @@ Proxy deployen und Schlüssel hinterlegen (siehe `worker/README.md`), danach `AI
 | Punkt | Status |
 |---|---|
 | Abgleich mit der PDF-Aufgabenstellung | **erledigt** in Phase 6 |
-| Proxy deployen, echter API-Test | offen (siehe `worker/README.md`) |
+| Proxy deployen | **erledigt** (Cloudflare Worker `ski-touren-ki`, Adresse in `js/config.js`) |
+| Echter API-Test im Browser über GitHub Pages | offen |
 | Echte, lizenzierte Tourendaten | Ausblick |
 | Routing für echte Anfahrtszeiten | Ausblick |
