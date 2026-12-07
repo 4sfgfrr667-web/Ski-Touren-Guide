@@ -5,9 +5,10 @@
  * und einer Auswahl an Touren.
  */
 
-import { icon, mountainArt, tourCard, bindFavButtons } from './components.js';
+import { icon, esc, mountainArt, tourCard, bindFavButtons, favButton, levelBars, formatDuration, formatMinutes, COUNTRY } from './components.js';
 import { getAllTours, getStartorte } from '../data/tourRepository.js';
-import { getSearch, hasSearch } from '../store/preferences.js';
+import { getSearch, hasSearch, getProfile, hasProfile } from '../store/preferences.js';
+import { pickTourOfDay } from '../logic/tourOfDay.js';
 import { resolveStart } from '../logic/search.js';
 import { estimateTravelMinutes } from '../logic/travel.js';
 
@@ -42,7 +43,7 @@ export function renderHome(container) {
       <a class="card quick" href="#/packliste">${icon('backpack')}<strong>Packliste</strong><span>Nichts vergessen</span></a>
     </div>
 
-    <div id="tour-of-day"></div>
+    ${tourOfDayHtml(start)}
 
     <section class="section">
       <div class="section-head"><div><div class="eyebrow">Für den Einstieg</div><h2>Leichte Touren</h2></div></div>
@@ -56,4 +57,33 @@ export function renderHome(container) {
   </div>`;
 
   bindFavButtons(container);
+}
+
+/** Großformatige Karte "Tour des Tages" (Regel: siehe logic/tourOfDay.js). */
+function tourOfDayHtml(start) {
+  const tour = pickTourOfDay(getAllTours(), new Date(), hasProfile() ? getProfile() : null);
+  if (!tour) return '';
+  const travel = estimateTravelMinutes(start, tour);
+  return `
+    <section class="section">
+      <div class="section-head"><div><div class="eyebrow">${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
+        <h2>Tour des Tages</h2></div>
+        ${hasProfile() ? '<span class="chip">passend zu deinem Profil</span>' : ''}</div>
+      <a class="card feature-day tour-card" href="#/tour/${tour.id}">
+        <div class="tour-card-art">${mountainArt(tour.id + '-tag', { height: 450 })}${favButton(tour.id)}</div>
+        <div class="tour-card-body" style="padding:22px">
+          <div class="chips"><span class="chip chip-orange">${icon('sun')} Tour des Tages</span><span class="chip">${esc(COUNTRY[tour.land])}</span></div>
+          <h3 style="font-size:1.6rem;margin:4px 0 0">${esc(tour.name)}</h3>
+          <div class="tour-card-sub" style="margin:0">${esc(tour.region)} · ${tour.gipfelhoehe} m</div>
+          <p class="muted" style="margin:0;font-size:.92rem">Start in ${esc(tour.ausgangspunkt.name)}, ${tour.hoehenmeter} Höhenmeter, ${tour.tage > 1 ? tour.tage + ' Tage' : 'ca. ' + formatDuration(tour.dauerStunden)}.</p>
+          <div class="tour-stats">
+            <div class="stat"><span class="stat-label">Technik</span><span class="stat-value">${levelBars(tour.technischeSchwierigkeit)}</span></div>
+            <div class="stat"><span class="stat-label">Kondition</span><span class="stat-value">${levelBars(tour.konditionelleSchwierigkeit)}</span></div>
+            <div class="stat"><span class="stat-label">Max. Neigung</span><span class="stat-value">${tour.maxHangneigung}°</span></div>
+            <div class="stat"><span class="stat-label">Anfahrt</span><span class="stat-value">${formatMinutes(travel)}</span></div>
+          </div>
+          <span class="btn btn-dark" style="align-self:flex-start;margin-top:6px">Details ansehen ${icon('next')}</span>
+        </div>
+      </a>
+    </section>`;
 }

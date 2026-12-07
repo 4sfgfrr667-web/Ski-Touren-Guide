@@ -6,7 +6,7 @@
  * ausgeschlossenen Touren mit ihren Gründen (Transparenz).
  */
 
-import { icon, esc, tourCard, bindFavButtons, COUNTRY, LEVEL_TEXT } from './components.js';
+import { icon, esc, tourCard, bindFavButtons, COUNTRY } from './components.js';
 import { getSearch, hasSearch } from '../store/preferences.js';
 import { getAllTours, getStartorte } from '../data/tourRepository.js';
 import { runSearch } from '../logic/search.js';
@@ -14,6 +14,7 @@ import { SORTERS } from '../logic/matching.js';
 import { effectiveSkill } from '../logic/filter.js';
 
 let currentSort = 'match';
+const SKILL_TEXT = { 1: 'Einsteiger', 2: 'Fortgeschritten', 3: 'Erfahren', 4: 'Experte' };
 
 export function renderResults(container) {
   if (!hasSearch()) {
@@ -32,7 +33,7 @@ function draw(container) {
   const summary = [
     start ? `ab ${esc(start.name)}` : 'ohne Startort',
     `max. ${prefs.maxAnfahrtMin} min Anfahrt`,
-    `Können: ${LEVEL_TEXT[effectiveSkill(prefs)]}`,
+    `Können: ${SKILL_TEXT[effectiveSkill(prefs)]}`,
     `≤ ${prefs.maxHoehenmeter} Hm`,
     prefs.laender.map((l) => COUNTRY[l]).join(', '),
   ].map((t) => `<span class="chip">${t}</span>`).join('');

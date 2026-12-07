@@ -26,7 +26,7 @@ const LEVELS = [
  * Beschreibung der fünf Schritte
  * type: 'select' | 'range' | 'radio' | 'check' (Mehrfachauswahl) | 'bool'
  * ------------------------------------------------------------------ */
-const STEPS = [
+export const STEPS = [
   {
     title: 'Standort & Anreise',
     icon: 'pin',
@@ -121,7 +121,7 @@ const STEPS = [
 /* ------------------------------------------------------------------
  * Formularfelder als HTML
  * ------------------------------------------------------------------ */
-function fieldHtml(field, state) {
+export function fieldHtml(field, state) {
   const value = state[field.key];
   const hint = field.hint ? `<div class="hint">${esc(field.hint)}</div>` : '';
   const head = `<span class="label">${esc(field.label)}</span>${hint}`;
@@ -165,7 +165,7 @@ function fieldHtml(field, state) {
 }
 
 /** Wandelt den Text aus einem Formularfeld zurück in den richtigen Datentyp. */
-function parseValue(field, raw) {
+export function parseValue(field, raw) {
   if (field.type === 'bool') return raw === 'true';
   if (field.type === 'range') return Number(raw);
   if (field.type === 'radio') return Number.isNaN(Number(raw)) ? raw : Number(raw);

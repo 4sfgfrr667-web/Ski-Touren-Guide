@@ -138,3 +138,83 @@ Im Browser getestet: Finder Schritt 1–5 (Eingaben werden gespeichert, das Feld
 ### Geänderte Dateien
 
 `data/tours.json`, `data/startorte.json`, `tools/assign_regions.py`, `.gitignore`, `js/app.js`, `js/data/tourRepository.js`, `js/logic/travel.js`, `js/logic/filter.js`, `js/logic/matching.js`, `js/logic/search.js`, `js/ui/home.js`, `js/ui/finder.js`, `js/ui/results.js`, `js/ui/detail.js`, `js/ui/components.js`, `js/store/preferences.js`, `css/styles.css`, `docs/03_Matching-Algorithmus.md`, `docs/04_Datenmodell.md`
+
+---
+
+## Phase 4 – Erweiterungen (07.12.2026)
+
+**Ziel:** aktuelle Bedingungen aus offiziellen Quellen, Tour des Tages, Merkliste, Profil, Packlisten-Generator.
+
+### Was umgesetzt wurde
+
+#### 1. Aktuelle Bedingungen (`js/services/*.js`, `js/ui/conditions.js`)
+
+| Angezeigter Wert | Quelle | Art |
+|---|---|---|
+| Gefahrenstufe je Höhenlage, Lawinenprobleme mit Expositionen, Tendenz, Berichtstext | Lawinen.report-Datenserver (Berichte der zuständigen Warndienste: LWD Tirol, LWD Salzburg, LWD Bayern, SLF, Südtirol, Aostatal) | offizieller Lagebericht |
+| Temperatur, Wind (Stärke + Richtung), Böen, Bewölkung, Neuschnee-Prognose 24 h | GeoSphere Austria, Wettermodell 1 km | Modellwert |
+| Schneehöhe, Sichtweite, Neuschnee letzte 24 h, 3-Tages-Vorschau | Open-Meteo | Modellwert |
+| Exposition der Tour | Tourendatenbank | Beispielwert |
+
+**Ablauf beim Laden eines Lageberichts** (`avalanche.js`):
+1. Aus der Tour die Lawinenregion lesen, z. B. `AT-07-14-03` beim Warndienst `AT-07`.
+2. Den deutschsprachigen Bericht des Tages laden: `…/eaws_bulletins/2026-12-07/2026-12-07-AT-07.de.json`.
+3. Prüfen, ob sein Gültigkeitszeitraum *jetzt* umfasst (Berichte gelten von 17 Uhr bis 17 Uhr des Folgetages).
+4. Im Bericht den Abschnitt suchen, der die Region der Tour enthält.
+5. Gefahrenstufen auf den Höhenbereich der Tour (Ausgangspunkt bis Gipfel) beziehen und prüfen, ob die Expositionen der Tour in einem Lawinenproblem liegen. Diese Überschneidung wird orange markiert.
+
+**Umsetzung des Grundsatzes „keine erfundenen Daten“:**
+- Jede Service-Funktion gibt entweder echte Werte zurück oder `{ verfuegbar: false, grund: "…" }`.
+- Einzelne fehlende Werte bleiben `null` und erscheinen als „nicht verfügbar“.
+- Unten auf der Seite steht eine Liste **„Fehlende Daten“** mit dem Grund für jede Lücke.
+- Bei jedem Block stehen Quelle, Veröffentlichungs- bzw. Modellzeitpunkt und ein Link auf die Rohdaten.
+- Die Daten werden nicht gespeichert, sondern bei jedem Aufruf frisch geladen.
+
+**Wichtiger Codeabschnitt – Ehrlicher Rückgabewert (`avalanche.js`):**
+
+```js
+if (!file) {
+  return { verfuegbar: false,
+           grund: `Für den Warndienst ${region.warndienst} ist derzeit kein gültiger Lagebericht veröffentlicht …` };
+}
+```
+
+**Entscheidung GeoSphere vs. Open-Meteo:** GeoSphere Austria war als Quelle vorgegeben und liefert Temperatur und Wind. Schneehöhe und Sichtweite bietet GeoSphere im Vorhersage-Datensatz nicht an. Statt diese Werte wegzulassen, kommen sie von Open-Meteo und sind ausdrücklich so beschriftet. Beide Quellen liefern **Modellwerte** (berechnet), keine Messwerte von Stationen.
+
+**Hinweis zur Temperatur:** GeoSphere liefert den Wert für den nächsten Punkt des 1-km-Rasters, dessen Höhe vom Gipfel abweichen kann. Open-Meteo rechnet auf die Gipfelhöhe um. Deshalb können sich die Temperaturen unterscheiden. Die App erklärt das in der Quellenzeile.
+
+#### 2. Tour des Tages (`js/logic/tourOfDay.js`)
+Auswahl über `Tagesnummer mod Anzahl Touren`. Das ist deterministisch: Am selben Tag erscheint immer dieselbe Tour. Gibt es ein Profil, wird nur unter den Touren gewählt, die die Sicherheitsfilter für dieses Profil bestehen.
+
+#### 3. Packlisten-Generator (`js/logic/packlist.js`, `js/ui/packlist.js`)
+21 Gegenstände Grundausrüstung, dazu 9 Regeln (Gletscher, Steilheit ≥ 38° oder Technik ≥ 3, Hangneigung ≥ 30°, Mehrtägigkeit, Dauer ≥ 6 h, Gipfel ≥ 3000 m, Gruppe, Land AT bzw. CH für die Notrufnummer). Jeder Zusatzgegenstand zeigt seinen Grund. Die Trinkmenge wird berechnet: 0,5 l pro 2 h, mindestens 1 l. Abgehakte Gegenstände werden pro Tour gespeichert.
+
+```js
+{
+  wenn: ({ tour }) => tour.gletscher,
+  grund: 'Gletschertour',
+  items: [ { id: 'gurt', name: 'Klettergurt', … }, … ],
+}
+```
+
+#### 4. Merkliste (`js/ui/favorites.js`)
+Herz-Symbol auf jeder Tourenkarte und auf der Detailseite. Die IDs der gemerkten Touren liegen im localStorage.
+
+#### 5. Profil (`js/ui/profile.js`)
+Nutzt **dieselben Feldbeschreibungen** (`STEPS`) wie der Tourenfinder. Es gibt also keinen doppelten Code und beide Seiten sehen gleich aus. Funktionen: speichern, „Mit Profil suchen“, alle lokalen Daten löschen.
+
+### Prüfung (Live-Test am 07.12.2026, ca. 15:30 Uhr)
+
+| Test | Ergebnis |
+|---|---|
+| Bedingungen Zischgeles (Tirol) | LWD Tirol, Region AT-07-14-03 „Sellrain - Alpeiner Berge“, Stufe 2 oberhalb 2400 m, Problem Altschnee O/N/W/NW/NO → Überschneidung mit Tour-Exposition O/NO korrekt erkannt; alle Wetterwerte vorhanden |
+| Bedingungen Allalinhorn (Schweiz) | SLF, Region CH-4223 „Saas Fee“, Stufe 2, Problem Altschnee |
+| Packliste Großvenediger (Gruppe 4) | 38 Gegenstände inkl. Gletscher-, Hütten- und Höhenausrüstung, jeweils mit Grund |
+| Merkliste | Herz auf der Startseite → Tour erscheint in der Merkliste |
+| Profil | Einsteiger, 30° gespeichert → „Mit Profil suchen“ führt zu den Ergebnissen |
+
+**Behobene Probleme:** (1) Die App fragte den Lagebericht für „morgen“ auch vor 17 Uhr ab. Das führte zu einer harmlosen 404-Fehlermeldung in der Konsole. Jetzt wird der Bericht für morgen erst ab 16 Uhr UTC angefragt. (2) Auf der Ergebnisseite stand „Können: schwierig“ statt „Erfahren“.
+
+### Geänderte Dateien
+
+`js/services/avalanche.js`, `js/services/weather.js`, `js/ui/conditions.js`, `js/logic/tourOfDay.js`, `js/logic/packlist.js`, `js/ui/packlist.js`, `js/ui/favorites.js`, `js/ui/profile.js`, `js/ui/home.js`, `js/ui/finder.js` (Feldbeschreibungen exportiert), `js/ui/results.js`
