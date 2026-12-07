@@ -111,10 +111,10 @@ function ridgePoints(rand, width, baseY, amplitude) {
 }
 
 const PALETTES = [
-  { name: 'morgen', sky: ['#1E3A2B', '#7E8F78', '#F1C9A1'], sun: '#FBE7D5', layers: ['#8A9E90', '#4E7062', '#1E3A2B'], snow: '#FFF8EE' },
-  { name: 'mittag', sky: ['#5E8695', '#B9CDCF', '#F2EEE4'], sun: '#FFFDF6', layers: ['#9FB3B1', '#5F7F74', '#244533'], snow: '#FFFFFF' },
-  { name: 'abend', sky: ['#16301F', '#4B5E4E', '#E2711D'], sun: '#FBD3A8', layers: ['#5C6E60', '#34503F', '#16301F'], snow: '#F7E6D6' },
-  { name: 'daemmerung', sky: ['#0F1F17', '#24453A', '#6F8F80'], sun: '#EFE8DA', layers: ['#4E6B5E', '#2B4A3B', '#0F1F17'], snow: '#E4ECE5' },
+  { name: 'morgen', sky: ['#182F40', '#738694', '#F1C9A1'], sun: '#FBE7D5', layers: ['#8696A2', '#476377', '#182F40'], snow: '#FFF8EE' },
+  { name: 'mittag', sky: ['#5E8695', '#B9CDCF', '#F2EEE4'], sun: '#FFFDF6', layers: ['#9BABB7', '#597385', '#1D384C'], snow: '#FFFFFF' },
+  { name: 'abend', sky: ['#112635', '#475762', '#E2711D'], sun: '#FBD3A8', layers: ['#586772', '#2E4556', '#112635'], snow: '#F7E6D6' },
+  { name: 'daemmerung', sky: ['#0C1922', '#1D384C', '#698395'], sun: '#EFE8DA', layers: ['#486071', '#253E50', '#0C1922'], snow: '#E2E9EE' },
 ];
 
 let artCounter = 0;

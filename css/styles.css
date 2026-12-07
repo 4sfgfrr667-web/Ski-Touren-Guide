@@ -13,14 +13,16 @@
 
 /* ---------- 1. Design-Variablen ---------- */
 :root {
-  /* Leitfarbe Dunkelgrün */
-  --green-950: #0F1F17;
-  --green-900: #16301F;
-  --green-800: #1E3A2B;
-  --green-700: #2B5039;
-  --green-500: #4E7A5E;
-  --green-200: #C9D8CC;
-  --green-100: #E4ECE5;
+  /* Leitfarbe Hellblau (die Namen "green-…" sind historisch, die Werte sind blau)
+     800 = Hellblau für Flächen (Knöpfe, aktive Navigation), darauf dunkle Schrift
+     900/950 = dunkles Blau für Text, 700 = mittleres Blau für Links und Balken */
+  --green-950: #0E1E2C;
+  --green-900: #15304A;
+  --green-800: #8EC8EE;
+  --green-700: #2E6E9E;
+  --green-500: #5B8DB8;
+  --green-200: #BFDDF2;
+  --green-100: #E3F1FB;
 
   /* Cremeweiß als Hintergrund */
   --cream: #F7F3EA;
@@ -35,7 +37,7 @@
   /* Text */
   --text: #1A2620;
   --muted: #5F6C64;
-  --line: rgba(30, 58, 43, 0.12);
+  --line: rgba(21, 48, 74, 0.12);
 
   /* Lawinen-Gefahrenstufen (offizielle EAWS-Farben) */
   --danger-1: #CCFF66;
@@ -44,12 +46,14 @@
   --danger-4: #FF0000;
   --danger-5: #A50000;
 
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* Century Gothic (auf Mac/Windows meist vorhanden). Wo sie fehlt (z. B. Handy),
+     springt "Didact Gothic" ein: frei von Google Fonts, sehr ähnliche Form. */
+  --font-display: "Century Gothic", CenturyGothic, "Didact Gothic", "Avenir Next", sans-serif;
+  --font-body: "Century Gothic", CenturyGothic, "Didact Gothic", "Avenir Next", sans-serif;
 
   --radius: 18px;
   --radius-sm: 12px;
-  --shadow: 0 1px 2px rgba(15, 31, 23, 0.06), 0 8px 24px rgba(15, 31, 23, 0.07);
+  --shadow: 0 1px 2px rgba(14, 30, 44, 0.06), 0 8px 24px rgba(14, 30, 44, 0.07);
   --shadow-lift: 0 2px 4px rgba(15, 31, 23, 0.08), 0 16px 36px rgba(15, 31, 23, 0.12);
   --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
 
@@ -134,12 +138,12 @@ button, input, select { font: inherit; color: inherit; }
 .brand-name { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; }
 
 .nav a { text-decoration: none; color: var(--muted); }
-.nav a.active { color: var(--green-800); }
+.nav a.active { color: var(--green-900); }
 
 .nav-top { display: none; gap: 4px; }
 .nav-top a { padding: 8px 14px; border-radius: 999px; font-weight: 500; font-size: 0.95rem; transition: background .2s, color .2s; }
-.nav-top a:hover { background: var(--green-100); color: var(--green-800); }
-.nav-top a.active { background: var(--green-800); color: var(--cream); }
+.nav-top a:hover { background: var(--green-100); color: var(--green-900); }
+.nav-top a.active { background: var(--green-800); color: var(--green-950); }
 
 .nav-bottom {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
@@ -168,9 +172,9 @@ button, input, select { font: inherit; color: inherit; }
 .btn:active { transform: scale(0.97); }
 .btn-primary { background: var(--orange); color: #fff; box-shadow: 0 6px 16px rgba(226, 113, 29, 0.28); }
 .btn-primary:hover { background: var(--orange-dark); }
-.btn-dark { background: var(--green-800); color: var(--cream); }
-.btn-dark:hover { background: var(--green-900); }
-.btn-ghost { background: transparent; color: var(--green-800); border-color: var(--green-200); }
+.btn-dark { background: var(--green-800); color: var(--green-950); }
+.btn-dark:hover { background: #A8D6F3; }
+.btn-ghost { background: transparent; color: var(--green-900); border-color: var(--green-200); }
 .btn-ghost:hover { background: var(--green-100); }
 .btn-icon { padding: 10px; border-radius: 50%; }
 .btn[disabled] { opacity: .45; pointer-events: none; }
@@ -187,12 +191,12 @@ button, input, select { font: inherit; color: inherit; }
 .chip {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 5px 11px; border-radius: 999px;
-  background: var(--green-100); color: var(--green-800);
+  background: var(--green-100); color: var(--green-900);
   font-size: 0.8rem; font-weight: 500; white-space: nowrap;
 }
 .chip .icon { width: 15px; height: 15px; }
 .chip-orange { background: var(--orange-soft); color: var(--orange-dark); }
-.chip-dark { background: var(--green-800); color: var(--cream); }
+.chip-dark { background: var(--green-800); color: var(--green-950); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 
 /* Kennzeichnung von Beispiel-/Schätzwerten */
@@ -269,7 +273,7 @@ button, input, select { font: inherit; color: inherit; }
 .fav-btn {
   width: 40px; height: 40px; border-radius: 50%; border: none; cursor: pointer;
   display: grid; place-items: center;
-  background: rgba(255, 253, 249, 0.92); color: var(--green-800);
+  background: rgba(255, 253, 249, 0.92); color: var(--green-900);
   box-shadow: 0 4px 12px rgba(0,0,0,.12);
   transition: transform .2s var(--ease);
 }
@@ -281,7 +285,7 @@ button, input, select { font: inherit; color: inherit; }
 /* Startseite – Hero */
 .hero {
   position: relative; overflow: hidden; color: var(--cream);
-  background: var(--green-900);
+  background: #1C3A55;
   border-radius: 0 0 28px 28px;
   margin-top: -1px;
 }
@@ -290,7 +294,7 @@ button, input, select { font: inherit; color: inherit; }
 /* dunkler Verlauf über dem Bild, damit der Text immer gut lesbar ist */
 .hero-art::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(15, 31, 23, 0.78) 0%, rgba(15, 31, 23, 0.45) 55%, rgba(15, 31, 23, 0.1) 100%);
+  background: linear-gradient(180deg, rgba(14, 30, 44, 0.72) 0%, rgba(14, 30, 44, 0.4) 55%, rgba(14, 30, 44, 0.08) 100%);
 }
 .hero-inner {
   position: relative; max-width: 1080px; margin: 0 auto;
@@ -369,10 +373,10 @@ select.input:focus, input.input:focus { outline: none; border-color: var(--green
   padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--white);
   cursor: pointer; font-size: .88rem; font-weight: 500; white-space: nowrap; transition: all .2s;
 }
-.seg.active { background: var(--green-800); color: var(--cream); border-color: var(--green-800); }
+.seg.active { background: var(--green-800); color: var(--green-950); border-color: var(--green-800); }
 
 .excluded { margin-top: 28px; }
-.excluded summary { cursor: pointer; font-weight: 600; color: var(--green-800); padding: 10px 0; }
+.excluded summary { cursor: pointer; font-weight: 600; color: var(--on-page-accent, var(--green-900)); padding: 10px 0; }
 .excluded ul { margin: 0; padding-left: 18px; font-size: .9rem; color: var(--muted); }
 .excluded li { margin-bottom: 6px; }
 
@@ -487,7 +491,7 @@ select.input:focus, input.input:focus { outline: none; border-color: var(--green
 .ai-box .ai-title { margin: 0; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
 .ai-box textarea { resize: vertical; width: 100%; font: inherit; }
 .ai-box .badge { font-size: .7rem; padding: 2px 8px; border-radius: 999px; background: var(--orange); color: #fff; font-weight: 600; }
-.ai-result { padding: 10px 12px; border-radius: 12px; background: rgba(31, 77, 58, .08); }
+.ai-result { padding: 10px 12px; border-radius: 12px; background: var(--green-100); }
 .ai-result.ai-error { background: var(--orange-soft); }
 
 /* =====================================================================
@@ -501,7 +505,7 @@ select.input:focus, input.input:focus { outline: none; border-color: var(--green
   --page-2: #35393D;        /* etwas heller, für Leisten */
   --on-page: #ECE8E0;       /* Text auf dem Grau */
   --on-page-muted: #B4B9B4; /* Nebentext auf dem Grau */
-  --on-page-accent: #9FC4AB;/* Akzent (Grün) auf dem Grau */
+  --on-page-accent: #8EC8EE;/* Akzent (Hellblau) auf dem Grau */
 }
 body { background: var(--page); color: var(--on-page); }
 h1, h2, h3 { color: var(--on-page); }
@@ -518,7 +522,7 @@ small, .muted, .empty, .footer-note, .source-line, .source-line a { color: var(-
 .nav a { color: var(--on-page-muted); }
 .nav a.active { color: var(--on-page); }
 .nav-top a:hover { background: rgba(236, 232, 224, .1); color: var(--on-page); }
-.nav-top a.active { background: var(--green-700); color: var(--cream); }
+.nav-top a.active { background: var(--green-800); color: var(--green-950); }
 .nav-bottom { background: rgba(53, 57, 61, .96); border-top-color: rgba(255, 255, 255, .08); }
 .finder-nav { background: rgba(43, 46, 49, .9) !important; }
 .progress span { background: #4A4F54; }
@@ -532,11 +536,17 @@ small, .muted, .empty, .footer-note, .source-line, .source-line a { color: var(-
 .card .muted, .card small, .card .source-line, .card .source-line a, .tour-card .muted, .ai-box .muted, .ai-box .hint,
 .option label .muted { color: var(--muted); }
 .card .eyebrow { color: var(--green-500); }
-.card .btn-ghost, .ai-box .btn-ghost { color: var(--green-800); border-color: var(--green-200); }
+.card .btn-ghost, .ai-box .btn-ghost { color: var(--green-900); border-color: var(--green-200); }
 .card .btn-ghost:hover { background: var(--green-100); }
-.seg.active { color: var(--cream); }
+.seg.active { color: var(--green-950); }
 .field .label, .field legend.label { color: var(--on-page) !important; }
 .field .hint { color: var(--on-page-muted); }
 .card .field .label, .card .field legend.label, .ai-box .field .label { color: var(--green-900) !important; }
 .card .field .hint { color: var(--muted); }
 .range-row output { color: var(--on-page); }
+
+/* =====================================================================
+   Schriftstärke: überall Regular, nur Überschriften fett
+   ===================================================================== */
+body, body * { font-weight: 400 !important; }
+h1, h2, h3, h1 *, h2 *, h3 *, .brand-name { font-weight: 700 !important; }

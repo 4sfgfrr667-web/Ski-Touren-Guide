@@ -18,7 +18,7 @@ import { navigate } from '../router.js';
 import { getAvalancheReport, cleanText } from '../services/avalanche.js';
 import { getGeoSphere, getOpenMeteo, degToCompass } from '../services/weather.js';
 
-const DANGER_COLORS = ['#E4ECE5', 'var(--danger-1)', 'var(--danger-2)', 'var(--danger-3)', 'var(--danger-4)', 'var(--danger-5)'];
+const DANGER_COLORS = ['#E2E9EE', 'var(--danger-1)', 'var(--danger-2)', 'var(--danger-3)', 'var(--danger-4)', 'var(--danger-5)'];
 const NA = 'nicht verfügbar';
 
 function tourSelect(selectedId) {

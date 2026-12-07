@@ -144,7 +144,7 @@ function drawMap(tour) {
     .addTo(map).bindPopup(`${esc(tour.name)} (${tour.gipfelhoehe} m)`);
   const s = tour.ausgangspunkt.koordinaten;
   if (s) {
-    window.L.circleMarker([s.lat, s.lon], { radius: 7, color: '#fff', weight: 2, fillColor: '#1E3A2B', fillOpacity: 1 })
+    window.L.circleMarker([s.lat, s.lon], { radius: 7, color: '#fff', weight: 2, fillColor: '#182F40', fillOpacity: 1 })
       .addTo(map).bindPopup(`Ausgangspunkt: ${esc(tour.ausgangspunkt.name)}`);
     map.fitBounds([[lat, lon], [s.lat, s.lon]], { padding: [40, 40], maxZoom: 13 });
   }
