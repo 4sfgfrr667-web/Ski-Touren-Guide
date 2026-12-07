@@ -328,6 +328,12 @@ Das Skript braucht Zugriff auf api3.geo.admin.ch. Die Entwicklungsumgebung der K
 
 ---
 
+## Phase 9 – Bayern und Südtirol aus demselben Datensatz
+
+**Auftrag:** „mach noch welche aus dem datensatz die in deutschland und südtirol sind“. `tools/import_oeav.py` nimmt jetzt das Land als Angabe (AT, DE, IT); das Land einer Route ergibt sich aus der Lawinenwarnregion des Startpunkts. Offline geprüft: Läufe für IT und DE nacheinander lassen die Touren der anderen Länder unverändert.
+
+---
+
 ## Offene Punkte
 
 | Punkt | Status |

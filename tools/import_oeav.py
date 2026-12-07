@@ -22,8 +22,10 @@ Ablauf
      Dienst OpenTopoData (höchstens 100 Punkte je Anfrage, 1 Anfrage/Sekunde).
   5. Daraus Höhenmeter, Steilheit, Exposition, Dauer – gleiche Regeln wie Schweiz.
 
-Ausführen (Rechner mit Internet, nur Python 3):
-  python3 tools/import_oeav.py
+Ausführen (Rechner mit Internet, nur Python 3), je Land einmal:
+  python3 tools/import_oeav.py AT    # Österreich
+  python3 tools/import_oeav.py DE    # Bayern
+  python3 tools/import_oeav.py IT    # Südtirol
 """
 
 import hashlib
@@ -41,13 +43,25 @@ import assign_regions as ar  # noqa: E402
 COMMIT = ch.COMMIT
 RAW = "https://raw.githubusercontent.com/skitourenguru/Routes/" + COMMIT + "/Austria/"
 DEM = "https://api.opentopodata.org/v1/eudem25m"
-TARGET = {1: 10, 2: 16, 3: 9, 4: 5}  # Anzahl je technischer Stufe (40 Touren)
-REPLACE = {3788: "glungezer"}        # ersetzt die Beispieltour Glungezer
-AT_PROVIDERS = ["AT-02", "AT-03", "AT-04", "AT-05", "AT-06", "AT-07", "AT-08"]
+# Einstellungen je Land. Der Datensatz deckt Österreich, Bayern und Südtirol ab;
+# das Land einer Route ergibt sich aus der Lawinenwarnregion ihres Startpunkts.
+LANDS = {
+    "AT": {"providers": ["AT-02", "AT-03", "AT-04", "AT-05", "AT-06", "AT-07", "AT-08"],
+           "target": {1: 10, 2: 16, 3: 9, 4: 5}, "replace": {3788: "glungezer"},
+           "gebiet": "Österreichische Alpen", "prefix": "at"},
+    "DE": {"providers": ["DE-BY"],
+           "target": {1: 6, 2: 8, 3: 4, 4: 2}, "replace": {},
+           "gebiet": "Bayerische Alpen", "prefix": "de"},
+    "IT": {"providers": ["IT-32-BZ"],
+           "target": {1: 8, 2: 12, 3: 7, 4: 3}, "replace": {5054: "rittner-horn", 5160: "schoentaufspitze"},
+           "gebiet": "Südtirol", "prefix": "it"},
+}
+LAND = "AT"
 ATTRIBUTION = "© ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0"
 
-# Kandidaten in Prioritätsreihenfolge (abwechselnd aus allen Gebieten und Stufen)
-CANDIDATES = [3788, 4548, 842, 550, 3704, 481, 466, 901, 6528, 75, 569, 649, 5220, 533, 732, 441, 13, 5436, 1001, 71, 623, 651, 4417, 544, 727, 3925, 458, 6836, 10, 626, 3430, 6546, 7209, 449, 416, 4560, 3658, 3848, 3739, 3927, 3794, 5006, 570, 650, 5221, 534, 737, 483, 41, 5437, 72, 624, 721, 4418, 638, 798, 7069, 517, 78, 4534, 3497, 3828, 5010, 4561, 3728, 6763, 5501, 7113, 3835, 5014, 625, 720, 5223, 535, 873, 490, 528, 82, 4528, 790, 4419, 771, 4200, 7070, 3767, 80, 3621, 6668, 5024, 6874, 7159, 7120, 3836, 5017, 628, 789, 5224, 542, 4201, 511, 3769, 83, 4530, 797, 4421, 3846, 7535, 7115, 3770, 81, 3627, 5081, 7094, 7147, 3888, 5018, 629, 804, 6723, 543, 4241, 667, 3783, 84, 4531, 807, 5212, 3850, 7536, 7119, 3781, 91, 3639, 5130, 7130, 7208, 3904, 5027, 4532, 808, 545, 4594, 886, 3789, 86, 4536, 814, 5230, 3876, 7537, 7279, 3782, 99, 5131]
+# Kandidaten in Prioritätsreihenfolge: alle Routen mit Schwierigkeit, Start an
+# Straße/Bahn und sauber verkettbarem Verlauf, abwechselnd aus allen Gebieten und Stufen
+CANDIDATES = [848, 4548, 842, 550, 3704, 481, 466, 901, 6528, 75, 850, 569, 649, 5220, 533, 732, 441, 13, 6625, 5436, 1001, 71, 852, 623, 651, 4417, 544, 727, 3925, 458, 6836, 10, 626, 3430, 6546, 7209, 449, 416, 856, 4560, 3658, 3848, 3739, 3927, 531, 5006, 853, 570, 650, 5221, 534, 737, 483, 41, 5437, 72, 860, 624, 721, 4418, 638, 798, 7069, 517, 78, 4534, 3497, 6548, 3828, 5010, 3075, 4561, 3728, 6763, 5501, 7113, 3794, 5014, 854, 625, 720, 5223, 535, 873, 490, 528, 82, 867, 4528, 790, 4419, 771, 4200, 7070, 3767, 80, 3621, 6668, 5024, 3076, 3741, 6874, 7159, 7120, 3835, 5017, 855, 628, 789, 5224, 542, 4201, 511, 3769, 83, 868, 4530, 797, 4420, 3844, 7535, 7115, 3770, 81, 3627, 7367, 5081, 3077, 7091, 7656, 7147, 3836, 5018, 858, 629, 804, 6723, 543, 4241, 667, 3780, 84, 870, 4531, 807, 4421, 3845, 7536, 7119, 3781, 91, 3639, 5130, 3078, 7094, 7690, 7205, 3888, 5027, 859, 4532, 808, 6728, 545, 4594, 886, 3783, 86, 882, 4536, 814, 5212, 3846, 7537, 7279, 3782, 99, 5131, 3080, 7130, 7691, 7208, 3904, 5045, 865, 4541, 815, 553, 5500, 3911, 3787, 90, 883, 4537, 829, 5230, 3850, 7539, 7330, 3784, 324, 5144, 4242, 7181, 7233, 3905, 5054, 872, 4542, 816, 558, 7635, 3912, 3788, 95, 3136, 4538, 3431, 5231, 3863, 3785, 325, 5182, 4250, 7240, 6505, 5055, 874, 4544, 834, 562, 7636, 3928, 3789, 304, 4202, 4540, 3434, 5232, 3876, 3786, 326, 6835, 4256, 6527, 5126, 875, 3494, 564, 7637, 3929, 3790, 330, 4203, 4543, 3435, 5237, 4415, 3807, 327, 4273, 6633, 5169, 876, 3541, 641, 7638, 3935, 3795, 331, 4207, 4545, 3490, 5239, 4416, 3808, 328, 4276, 6642, 877, 3542, 644, 7639, 7067, 3798, 332, 4209, 4546, 3496, 6703, 6750, 3810, 341, 4279, 6753, 879, 3551, 3841, 7640, 7071, 3809, 333, 4221, 4547, 3498, 6726, 6787, 3811, 343, 4293, 6754, 3910, 3559, 3842, 7641, 7072, 3813, 336, 4223, 4588, 3529, 6789, 3814, 364, 4306, 7380, 4204, 3560, 3843, 7642, 7075, 3821, 337, 4225, 3540, 6876, 3815, 365, 4307, 7397, 4208, 3561, 3847, 7643, 7079, 3833, 338, 4226, 3543, 6877, 3816, 373, 4308, 4219, 3562, 3849, 7080, 3834, 340, 4227, 3544, 6878, 3817, 383, 4309, 4220, 3563, 3851, 7148, 3838, 352, 4228, 3552, 6888, 3818, 5002, 4310, 4222, 3619, 3854, 7149, 3839, 354, 4231, 3553, 6889, 3819, 5007, 4311, 4237, 3633, 3855, 7150, 3840, 356, 4233, 3564, 6890, 3820, 5008, 4313, 4238, 3635, 3856, 7151, 3890, 358, 4234, 3565, 6892, 3822, 5009, 4314, 4244, 3637, 3860, 7156, 3897, 360, 4235, 3569, 7056, 3823, 5015, 7104, 4245, 3644, 3861, 7165, 3901, 361, 4236, 3580, 7093, 3824, 5028, 7276, 4246, 3645, 3862, 7170, 3902, 363, 4239, 3581, 7100, 3825, 5041, 4252, 3655, 3864, 7171, 3903, 366, 4240, 3582, 7101, 3827, 5099, 4253, 3659, 3865, 7172, 3919, 367, 4243, 3583, 7122, 3829, 5111, 4254, 3664, 3866, 7174, 6510, 379, 4248, 3584, 7123, 3830, 5112, 4255, 3683, 3873, 7212, 6511, 380, 4249, 3617, 7124, 3831, 5113, 4258, 3685, 3874, 7213, 6512, 5004, 4251, 3620, 7131, 3832, 5114, 4259, 3688, 3875, 7218, 6513, 5005, 4257, 3622, 3907, 5121, 4260, 3689, 3877, 7219, 6536, 5013, 4264, 3623, 3915, 5122, 4261, 3692, 3878, 7220, 6537, 5016, 4265, 3624, 3916, 5123, 4262, 3702, 3879, 7225, 6538, 5019, 4266, 3625, 3917, 5124, 4263, 3703, 6547, 7250, 6605, 5020, 4268, 3626, 3918, 5127, 4267, 3716, 6549, 7268, 6638, 5021, 4270, 3632, 6507, 5129, 4274, 3717, 6751, 6639, 5022, 4271, 3638, 6508, 5134, 4275, 3718, 6757, 6671, 5023, 4278, 3640, 6525, 5137, 4277, 3724, 6758, 6672, 5029, 4281, 3641, 6529, 5138, 4280, 3730, 6759, 6675, 5030, 4289, 3642, 6539, 5139, 4282, 3731, 6760, 6692, 5048, 4290, 3646, 6543, 5146, 4283, 3732, 6761, 6693, 5050, 4291, 3648, 6636, 5160, 4284, 3740, 6762, 6699, 5060, 4296, 3656, 6637, 5171, 4285, 3744, 6766, 6700, 5061, 4297, 3657, 6651, 5172, 4286, 3745, 6774, 6701, 5062, 4299, 3665, 6659, 5174, 4287, 3746, 6775, 6702, 5070, 4302, 3667, 6676, 5175, 4292, 3751, 6790, 7342, 5071, 4322, 3668, 6698, 5176, 4294, 3756, 6799, 7343, 5075, 4326, 3669, 7359, 5181, 4298, 4329, 6863, 7355, 5076, 4328, 3671, 7362, 5183, 4301, 4360, 6864, 7358, 5098, 4330, 3681, 7372, 5186, 4303, 6865, 7361, 5125, 4333, 3682, 7374, 5187, 4305, 6866, 7375, 5128, 4334, 3686, 7392, 5196, 4312, 6867, 7385, 5133, 4335, 3687, 7403, 5372, 4316, 6868, 7386, 5140, 4341, 3690, 5376, 4321, 6869, 7387, 5141, 4344, 3691, 5429, 4323, 6870, 7412, 5142, 4345, 3693, 5430, 4324, 6871, 5145, 4347, 3706, 6833, 4327, 6872, 5147, 4350, 3714, 6834, 4331, 6873, 5154, 4352, 3720, 4336, 6875, 5155, 4353, 3721, 4339, 6879, 5157, 4361, 3726, 4340, 6880, 5158, 7103, 3733, 4342, 6881, 5159, 7282, 3742, 4343, 6882, 5161, 7321, 3743, 4348, 6883, 5163, 3930, 4349, 6884, 5167, 4351, 6887, 5168, 4354, 7044, 5173, 4355, 7045, 5178, 4356, 7053, 5179, 4357, 7054, 5184, 4358, 7055, 5189, 4359, 7057, 5190, 4362, 7058, 5191, 4400, 7059, 5192, 4401, 7060, 5193, 7061, 5194, 7062, 5195, 7063, 7064, 7066, 7095, 7098, 7099, 7125, 7126, 7127, 7128, 7129, 7132, 7133, 7135, 7138, 7139, 7140, 7141, 7144, 7146, 7338]
 
 
 def mgi_lambert_to_wgs84(x, y):
@@ -125,6 +139,7 @@ def resample(line, n):
 
 
 def build(p, segments, region):
+    cfg = LANDS[LAND]
     line = ch.chain([int(s) for s in str(p["segments"]).split(",")], segments)
     pts = resample(line, 150)
     hs = heights([mgi_lambert_to_wgs84(x, y) for x, y, _ in pts])
@@ -161,11 +176,11 @@ def build(p, segments, region):
     s_lat, s_lon = mgi_lambert_to_wgs84(start["e"], start["n"])
     g_lat, g_lon = mgi_lambert_to_wgs84(summit["e"], summit["n"])
     return {
-        "id": REPLACE.get(p["id"]) or "at-" + ch.slug(p["stop"]),
+        "id": cfg["replace"].get(p["id"]) or cfg["prefix"] + "-" + ch.slug(p["stop"]),
         "name": p["stop"],
-        "land": "AT",
+        "land": LAND,
         "region": "Lawinenwarnregion " + region["id"],
-        "gebiet": "Österreichische Alpen",
+        "gebiet": cfg["gebiet"],
         "ausgangspunkt": {"name": p["start"], "hoehe": round(start["h"]), "koordinaten": {"lat": s_lat, "lon": s_lon}},
         "gipfelhoehe": round(summit["h"]),
         "hoehenmeter": hm,
@@ -191,7 +206,7 @@ def build(p, segments, region):
             "hinweis": "Route und Schwierigkeit aus den Skitourenrouten von ÖAV, DAV und AVS. Höhenwerte, Steilheit und Exposition aus dem Höhenmodell EU-DEM (25 m) berechnet, Dauer nach Faustformel geschätzt. Andrang und Abfahrtscharakter sind in der Quelle nicht enthalten.",
             "erstellt": ch.TODAY,
             "quelle": {
-                "name": "Skitourenrouten Österreich (ÖAV, DAV, AVS), über skitourenguru/Routes",
+                "name": "Skitourenrouten Österreich, Bayern, Südtirol (ÖAV, DAV, AVS), über skitourenguru/Routes",
                 "lizenz": "CC BY-ND 4.0; Nutzung abgeleiteter Daten mit Rechten des ÖAV laut Projektautor",
                 "attribution": ATTRIBUTION,
                 "url": "https://github.com/skitourenguru/Routes/tree/" + COMMIT + "/Austria",
@@ -214,32 +229,41 @@ def build(p, segments, region):
 
 
 def main():
+    global LAND
+    if len(sys.argv) > 1:
+        LAND = sys.argv[1].upper()
+    if LAND not in LANDS:
+        sys.exit("Land angeben: AT, DE oder IT, z. B. python3 tools/import_oeav.py IT")
+    cfg = LANDS[LAND]
     comps = {c["properties"]["id"]: c["properties"] for c in ch.cached_json("Austria_Compositions.geojson", RAW + "Austria_Compositions.geojson")["features"]}
     segs = ch.cached_json("Austria_Segments.geojson", RAW + "Austria_Segments.geojson")["features"]
     segments = {f["properties"]["id"]: f["geometry"]["coordinates"] for f in segs if f.get("geometry")}
-    regions = [(pr, f) for pr in AT_PROVIDERS for f in ar.load_geojson(pr)["features"]
+    regions = [(pr, f) for pr in cfg["providers"] for f in ar.load_geojson(pr)["features"]
                if f["properties"].get("end_date") is None and f.get("geometry")]
 
     with open(ch.TOURS, encoding="utf-8") as f:
         tours = json.load(f)
-    is_at_source = lambda t: t.get("land") == "AT" and t.get("datenstatus", {}).get("art") == "Offene Daten"
-    keep = [t for t in tours if not is_at_source(t) and t["id"] not in REPLACE.values()]
+    is_own = lambda t: t.get("land") == LAND and t.get("datenstatus", {}).get("art") == "Offene Daten" \
+        and "skitourenguru/Routes/tree/" in t["datenstatus"].get("quelle", {}).get("url", "") and "/Austria" in t["datenstatus"]["quelle"]["url"]
+    keep = [t for t in tours if not is_own(t) and t["id"] not in cfg["replace"].values()]
 
-    done, count, used = [], {1: 0, 2: 0, 3: 0, 4: 0}, {t["id"] for t in keep}
-    for rid in CANDIDATES:
-        if all(count[b] >= TARGET[b] for b in TARGET):
+    target = cfg["target"]
+    done, count, used = [], {b: 0 for b in target}, {t["id"] for t in keep}
+    order = list(cfg["replace"]) + [c for c in CANDIDATES if c not in cfg["replace"]]
+    for rid in order:
+        if all(count[b] >= target[b] for b in target):
             break
         p = comps.get(rid)
-        if not p:
+        if not p or not p.get("mdiff"):
             continue
         band = ch.technik(int(p["mdiff"]))
-        if count[band] >= TARGET[band]:
+        if count[band] >= target[band]:
             continue
         first = segments[int(str(p["segments"]).split(",")[0])][0]
         lat, lon = mgi_lambert_to_wgs84(first[0], first[1])
         hit = next(((pr, f) for pr, f in regions if ar.point_in_geometry(lon, lat, f["geometry"])), None)
         if not hit:
-            continue  # Start nicht in Österreich (Südtirol oder Bayern)
+            continue  # Startpunkt liegt in einem anderen Land
         print(f"[{len(done) + 1}] {p['stop']} ({p['start']})", flush=True)
         try:
             tour = build(p, segments, {"id": hit[1]["properties"]["id"], "warndienst": hit[0]})
@@ -258,7 +282,7 @@ def main():
     with open(ch.TOURS, "w", encoding="utf-8") as f:
         json.dump(keep + done, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print(f"\nFertig: {len(done)} belegte österreichische Touren.")
+    print(f"\nFertig ({LAND}): {len(done)} belegte Touren. Je Stufe: {count} (Ziel {target}).")
     for t in done:
         print(f"  {t['id']:30s} {t['hoehenmeter']:5d} Hm  {t['maxHangneigung']:2d}°  {','.join(t['exposition']):10s} "
               f"{t['sacSkala']:4s} Gipfel {t['gipfelhoehe']} m  Region={t['lawinenregion']['id']}")

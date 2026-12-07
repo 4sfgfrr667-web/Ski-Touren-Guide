@@ -177,7 +177,7 @@ Andrang und Abfahrtscharakter fehlen in der Quelle. Statt sie zu erfinden, sind 
 - Die Dauer ist eine Schätzung, keine Messung.
 - Die Route ist belegt, aber nicht vor Ort überprüft. Aktuelle Verhältnisse, Lawinenlage und Fachliteratur bleiben Pflicht.
 
-## 4.8 Belegte österreichische Touren (`data/tours.json`)
+## 4.8 Belegte Touren aus Österreich, Bayern und Südtirol (`data/tours.json`)
 
 Import mit `tools/import_oeav.py`, gleiche Regeln wie für die Schweiz (Kapitel 4.7), mit diesen Unterschieden:
 
@@ -199,5 +199,7 @@ Import mit `tools/import_oeav.py`, gleiche Regeln wie für die Schweiz (Kapitel 
 - Drei Routen im Wilden Kaiser (Goinger Törl, Kleines Törl, Regalpscharte) führen durch enge Rinnen zwischen Felswänden. Dort ergibt die Berechnung 59°, weil die Wände mitgemessen werden. Der Wert bleibt stehen (sicherere Seite) und ist bei der Tour erklärt.
 
 **Lücke im Datensatz:** Bei rund 4.000 der 5.094 Routen fehlt die Schwierigkeit, darunter bekannte Touren wie Zischgeles, Lampsenspitze oder Pirchkogel. Diese bleiben vorerst Beispieldaten.
+
+**Bayern und Südtirol:** Derselbe Datensatz enthält Routen des DAV (Bayern) und des AVS (Südtirol). Aufruf je Land: `python3 tools/import_oeav.py DE` bzw. `IT`. Ziel: Südtirol 30 Touren (8/12/7/3 je Stufe), Bayern 20 Touren (6/8/4/2). In Bayern ist bei fast allen Routen keine Schwierigkeit eingetragen; es kommen daher nur so viele Touren dazu, wie es mit Schwierigkeitsangabe gibt. Die bayerischen Beispieltouren (Hirschberg, Rotwand, Seekarkreuz, Schneibstein) haben im Datensatz keine Schwierigkeit und bleiben Beispieldaten. In Südtirol werden die Beispieltouren Rittner Horn und Hintere Schöntaufspitze durch belegte Routen ersetzt.
 
 **Rechte:** Der Datensatz steht laut Herausgeber unter CC BY-ND 4.0, das abgeleitete Datensätze nicht abdeckt. Die Nutzung in dieser App beruht auf der Angabe des Projektautors, Mitglied des ÖAV zu sein und über die Rechte an diesen Daten zu verfügen. Für eine Veröffentlichung über das Uni-Projekt hinaus sollte eine schriftliche Zustimmung des ÖAV vorliegen (Ansprechpartner laut Datensatz: Projektleitung Skitourenrouten, ÖAV). Namensnennung: © ÖAV, DAV, AVS – Ski Touring Routes for Austria, Germany and South Tyrol, CC BY-ND 4.0.
