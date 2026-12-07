@@ -351,6 +351,8 @@ Das Skript braucht Zugriff auf api3.geo.admin.ch. Die Entwicklungsumgebung der K
 
 **Auftrag:** Variante 1 („ja dann eins“): bayerische Routen aufnehmen und die technische Stufe aus der Steilheit schätzen, offen gekennzeichnet. Umsetzung in `tools/import_oeav.py DE`, Kennzeichnung `technikGeschaetzt`, neuer Test für die Schätzregel (74 von 74 bestanden).
 
+**Ergebnis:** 18 bayerische Touren nach Entfernen von 2 Dubletten im Datensatz. Spuren mit `tools/build_tracks.py` ergänzt (jetzt 137).
+
 ---
 
 ## Phase 12 – Spurverlauf auf der Karte
