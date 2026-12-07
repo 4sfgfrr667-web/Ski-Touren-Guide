@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ski-touren-guide",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "/Users/ferdinandbachmair/Uniprojekte Laptop/Ski-Touren-Guide"],
+      "port": 8765
+    }
+  ]
+}
