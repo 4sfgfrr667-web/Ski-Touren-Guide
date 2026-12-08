@@ -42,7 +42,12 @@ export async function askAssistant(text) {
   if (response.status === 429) throw new Error('Zu viele Anfragen. Bitte warte einen Moment oder nutze die Fragen unten.');
   if (!response.ok) throw new Error('Der KI-Assistent hat nicht geantwortet. Bitte nutze die Fragen unten.');
 
-  const data = await response.json();
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error('Der KI-Assistent hat eine unlesbare Antwort geschickt. Bitte nutze die Fragen unten.');
+  }
   const ids = getStartorte().map((s) => s.id);
   return { eingaben: sanitizePreferences(data.eingaben, ids), hinweis: sanitizeHint(data.hinweis) };
 }

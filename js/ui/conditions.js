@@ -11,7 +11,7 @@
  *   - Fehlende Werte heißen "nicht verfügbar" und werden unten aufgelistet.
  */
 
-import { icon, esc, compassRose, formatDateTime, COUNTRY, dataBadge } from './components.js';
+import { icon, esc, compassRose, formatDateTime, COUNTRY, dataBadge, safeUrl } from './components.js';
 import { getAllTours, getTourById, getTrack } from '../data/tourRepository.js';
 import { getFavorites } from '../store/preferences.js';
 import { navigate } from '../router.js';
@@ -154,18 +154,22 @@ export function renderConditions(container, params) {
 
   bindPicker(container);
   drawOverviewMap(tour);
-  loadAll(container, tour);
+  // Kennzeichen dieses Aufrufs: Nur seine eigenen Antworten dürfen gezeichnet werden
+  const token = String(Date.now()) + Math.random();
+  container.dataset.loadToken = token;
+  loadAll(container, tour, token);
 }
 
-async function loadAll(container, tour) {
+async function loadAll(container, tour, token) {
   const { lat, lon } = tour.koordinaten;
   const [lawine, geo, om] = await Promise.all([
     getAvalancheReport(tour),
     getGeoSphere(lat, lon),
     getOpenMeteo(lat, lon, tour.gipfelhoehe),
   ]);
-  // Falls der Nutzer inzwischen die Seite gewechselt hat, nichts mehr zeichnen
-  if (!container.querySelector('#avalanche')) return;
+  // Hat der Nutzer inzwischen eine andere Seite oder Tour geöffnet, nichts mehr zeichnen –
+  // sonst stünde z. B. der Lawinenbericht von Tour A auf der Seite von Tour B.
+  if (container.dataset.loadToken !== token || !container.querySelector('#avalanche')) return;
 
   const missing = [];
   container.querySelector('#avalanche').innerHTML = avalancheHtml(lawine, tour, missing);
@@ -192,7 +196,7 @@ function avalancheHtml(r, tour, missing) {
   const problems = r.problems.length ? r.problems.map((p) => `
       <div class="problem">
         ${compassRose([], p.expositionen, 70)}
-        <div><strong>${esc(p.typ)}</strong><div class="muted" style="font-size:.88rem">${esc(p.hoehe)} · ${p.expositionen.join(', ') || 'alle Expositionen'}</div>
+        <div><strong>${esc(p.typ)}</strong><div class="muted" style="font-size:.88rem">${esc(p.hoehe)} · ${esc(p.expositionen.join(', ')) || 'alle Expositionen'}</div>
         ${p.tourBetroffen ? `<span class="chip chip-orange" style="margin-top:6px">${icon('alert')} betrifft Exposition & Höhe der Tour</span>` : ''}</div>
       </div>`).join('') : '<p class="muted">Keine Lawinenprobleme angegeben.</p>';
 
@@ -202,7 +206,7 @@ function avalancheHtml(r, tour, missing) {
     <h2>Lawinenlage</h2>
     <div class="danger-row">
       <span class="danger-badge" style="background:${DANGER_COLORS[r.maxStufe]}">${r.maxStufe || '–'}</span>
-      <div><div style="font-weight:600;font-size:1.1rem">Gefahrenstufe ${r.maxStufe}: ${esc(r.maxStufeText)}</div>
+      <div><div style="font-weight:600;font-size:1.1rem">${r.maxStufe ? `Gefahrenstufe ${r.maxStufe}: ` : 'Ohne Gefahrenstufe: '}${esc(r.maxStufeText)}</div>
       <div class="muted" style="font-size:.88rem">höchste Stufe im Höhenbereich der Tour (${tour.ausgangspunkt.hoehe}–${tour.gipfelhoehe} m)</div></div>
     </div>
     <ul class="check-list" style="margin:12px 0">${ratings}</ul>
@@ -213,9 +217,9 @@ function avalancheHtml(r, tour, missing) {
     ${r.kommentar || r.schneedecke ? `<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:600;color:var(--green-800)">Ausführlicher Bericht</summary>
       ${r.kommentar ? `<p class="bulletin-text" style="white-space:pre-line;margin-top:8px">${esc(cleanText(r.kommentar))}</p>` : ''}
       ${r.schneedecke ? `<p class="bulletin-text" style="white-space:pre-line"><strong>Schneedecke:</strong> ${esc(cleanText(r.schneedecke))}</p>` : ''}</details>` : ''}
-    <p class="source-line">Quelle: <a href="${esc(r.quelleWebseite)}" target="_blank" rel="noopener">${esc(r.quelle)}</a> über Lawinen.report ·
+    <p class="source-line">Quelle: <a href="${safeUrl(r.quelleWebseite, 'https://lawinen.report')}" target="_blank" rel="noopener">${esc(r.quelle)}</a> über Lawinen.report ·
       Region ${esc(r.regionId)}${r.regionName ? ` (${esc(r.regionName)})` : ''} · veröffentlicht ${formatDateTime(r.veroeffentlicht)} ·
-      gültig bis ${formatDateTime(r.gueltigBis)} · <a href="${esc(r.datenUrl)}" target="_blank" rel="noopener">Rohdaten</a></p>`;
+      gültig bis ${formatDateTime(r.gueltigBis)} · <a href="${safeUrl(r.datenUrl)}" target="_blank" rel="noopener">Rohdaten</a></p>`;
 }
 
 /* ---------------- Wetter ---------------- */
@@ -270,9 +274,9 @@ function weatherHtml(geo, om, missing) {
     <div class="wx-grid">${tiles}</div>
     ${forecast}
     <p class="source-line">GeoSphere Austria (Datensatz nwp-v2-1h-1km)${g.zeitpunkt ? `, Stundenwert ${formatDateTime(g.zeitpunkt)}, Modelllauf ${formatDateTime(g.modelllauf)}` : ''} ·
-      <a href="${esc(geo.url)}" target="_blank" rel="noopener">Rohdaten</a><br>
+      <a href="${safeUrl(geo.url)}" target="_blank" rel="noopener">Rohdaten</a><br>
       Open-Meteo (Temperatur auf Gipfelhöhe umgerechnet)${o.zeitpunkt ? `, Stand ${formatDateTime(o.zeitpunkt)}` : ''} ·
-      <a href="${esc(om.url)}" target="_blank" rel="noopener">Rohdaten</a><br>
+      <a href="${safeUrl(om.url)}" target="_blank" rel="noopener">Rohdaten</a><br>
       Alle Wetterwerte sind berechnete Modellwerte, keine Messungen. GeoSphere-Werte gelten für die Höhe des nächstgelegenen Modell-Gitterpunkts (1-km-Raster) und können daher von der Gipfelhöhe abweichen. Die Open-Meteo-Vorschau ist auf die Gipfelhöhe umgerechnet.</p>`;
 }
 

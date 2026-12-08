@@ -104,3 +104,40 @@ So lässt sich die Anforderung „niemals Daten erfinden“ automatisch und wied
 - Ohne eingetragenen Proxy ist der KI-Assistent unsichtbar.
 - Proxy mit simulierter Claude-Antwort: richtige Modellwahl, Zugriff nur von der erlaubten Webseite (sonst 403), zu kurzer Text → 400, mehr als 6 Anfragen pro Minute → 429.
 - Der echte Aufruf der Claude-API wurde noch **nicht** getestet, weil kein Schlüssel hinterlegt ist.
+
+
+## Ausführliche Fehlersuche (Phase 13, 9. Dezember 2026)
+
+Zusätzlich zu den automatischen Tests wurde die App mit eigens geschriebenen Prüfprogrammen (Playwright im Browser, Node.js für die Logik) systematisch auf Fehler untersucht. Externe Dienste (Lawinen.report, GeoSphere, Open-Meteo, KI-Proxy) wurden dabei nachgebildet, auch mit Ausfällen, Serverfehlern, unvollständigen und absichtlich manipulierten Antworten.
+
+| Prüfung | Umfang | Ergebnis |
+|---|---|---|
+| Alle Seiten aller Touren (Detail, Bedingungen, Packliste), Desktop und Handy (375 px) | ca. 900 Seitenaufrufe | nach Korrektur fehlerfrei |
+| Kaputte und ungewöhnliche Adressen | 16 Fälle | 2 Fehler gefunden, behoben |
+| Beschädigter oder unsinniger Browserspeicher | 22 Fälle | 4 Fehler gefunden, behoben |
+| Gesperrter Speicher (privater Modus) | alle Hauptseiten | fehlerfrei |
+| Dienste offline, Serverfehler, unvollständige Daten, „keine Einstufung“ | 4 Modi | 3 Fehler gefunden, behoben |
+| Schneller Tourwechsel mit verzögerter Antwort | gezielt | **1 sicherheitsrelevanter Fehler**, behoben |
+| Rechenlogik mit Zufallseingaben | 5.000 Suchen | Sicherheitsregeln immer eingehalten |
+| Bedienabläufe (Finder, Zurück, Sortierung, Merkliste, Packliste, Profil, Links, Navigation) | Desktop und Handy | 1 Fehler gefunden, behoben |
+| Einschleusen von Schadcode (Adresse, Suche, Speicher, manipulierte Datendienste) | 10 Wege | 1 Lücke gefunden, behoben |
+| KI-Proxy mit Grenzfällen | 13 Fälle | 1 Fehler gefunden, behoben |
+
+### Gefundene und behobene Fehler
+
+| # | Fehler | Auswirkung | Behebung |
+|---|---|---|---|
+| 1 | Unter „Bedingungen“ konnte bei schnellem Tourwechsel die verspätete Antwort der vorigen Tour die neue Seite überschreiben | **Lawinenbericht einer anderen Region bei der falschen Tour** | Jeder Ladevorgang bekommt ein Kennzeichen; nur der aktuelle darf zeichnen |
+| 2 | Tourenfinder mit unveränderten Voreinstellungen durchgeklickt → „Noch keine Suche“ | Finder scheinbar kaputt | Suche wird beim Klick auf „Touren finden“ immer gespeichert |
+| 3 | Lagebericht „keine Einstufung“ wurde als „kein Schnee“ angezeigt | falsche Aussage zur Lage | Text kommt aus der Einstufung selbst |
+| 4 | Handy: Wetterkacheln machten die Bedingungen-Seite breiter als den Bildschirm; die untere Navigation verschwand aus dem Bild | Navigation nicht erreichbar | Gitterspalten dürfen schrumpfen, lange Wörter umbrechen |
+| 5 | Adresse mit einzelnem „%“ (z. B. `#/tour/%`) | leere Seite, Absturz | fehlertolerante Dekodierung |
+| 6 | Finder-Schritt „abc“ oder „1.5“ in der Adresse | Absturz | Schritt wird als ganze Zahl gelesen und begrenzt |
+| 7 | Beschädigte Merkliste/Packliste im Speicher | fast alle Seiten stürzten ab | Werte werden beim Lesen geprüft |
+| 8 | Unsinnige gespeicherte Sucheinstellungen | Anzeige „Infinity“, „undefined“, Absturz der Ergebnisse | jede Einstellung wird beim Lesen gegen erlaubte Werte geprüft (`cleanPreferences`) |
+| 9 | Unvollständige Daten der Dienste | technische Meldungen wie „Cannot read properties of undefined“ | verständliche Meldungen („unvollständige Daten geliefert“) |
+| 10 | Manipulierter Lawinendienst konnte einen `javascript:`-Link einschleusen | fremder Code beim Klick | Links aus fremden Daten nur noch als http(s) (`safeUrl`) |
+| 11 | Unlesbare Antwort des KI-Proxys | technische Meldung | verständliche Meldung |
+| 12 | KI-Proxy verwarf gültige Antworten, wenn das Modell danach Text mit Klammern schrieb | Assistent meldete Fehler | genaue Auswertung des ersten JSON-Objekts (`firstJsonObject`) |
+
+Für die Fehler 1, 3, 5, 7–10 gibt es neue automatische Tests (Gruppe „Regression“): **83 von 83 bestanden.**

@@ -25,7 +25,8 @@ import { windFromComponents, degToCompass, getGeoSphere, getOpenMeteo } from '..
 import { sanitizePreferences, sanitizeHint } from '../js/logic/aiSanitize.js';
 import { normalize, groupByCountry, searchTours } from '../js/logic/tourLookup.js';
 import { addRoute, matchRoute } from '../js/router.js';
-import { DEFAULT_PREFERENCES } from '../js/store/preferences.js';
+import { DEFAULT_PREFERENCES, cleanPreferences } from '../js/store/preferences.js';
+import { safeUrl } from '../js/ui/components.js';
 
 /* ---------------- Mini-Testumgebung ---------------- */
 const groups = [];
@@ -445,6 +446,68 @@ group('Tourensuche und Sortierung (tourLookup.js)', () => {
     const t = ['Ahorn', 'Zahn', 'Hornspitze'].map((n) => ({ name: n, land: 'AT', ausgangspunkt: { name: 'x' }, region: 'y' }));
     eq(searchTours(t, 'horn').map((x) => x.name), ['Hornspitze', 'Ahorn']);
     ok(searchTours(tours, 'a').length <= 8);
+  });
+});
+
+/* ================================================================
+ * 10. Regressionstests aus der Fehlersuche (Phase 13)
+ * ================================================================ */
+group('Regression: Fehler aus der Fehlersuche', () => {
+  test('kaputte %-Kodierung in der Adresse stürzt nicht ab', () => {
+    eq(matchRoute('#/tour/%').params, { id: '%' });
+    eq(matchRoute('#/tour/%E0%A4%A').params, { id: '%E0%A4%A' });
+  });
+  test('gespeicherte Einstellungen: ungültige Werte werden durch Standardwerte ersetzt', () => {
+    const r = cleanPreferences({ koennen: 'abc', maxHoehenmeter: 0, zeitStunden: -1, laender: 'AT', maxHangneigung: null,
+      gruppengroesse: 'x', abfahrt: '<img>', gletschererfahrung: 'ja', maxAnfahrtMin: Infinity });
+    eq(r, DEFAULT_PREFERENCES);
+  });
+  test('gespeicherte Einstellungen: gültige Werte bleiben, leere Länderliste ist erlaubt', () => {
+    const r = cleanPreferences({ koennen: 3, laender: [], maxHoehenmeter: 1550, startort: 'gps', startKoordinaten: { lat: 47.2, lon: 11.4 } });
+    eq([r.koennen, r.laender, r.maxHoehenmeter, r.startort, r.startKoordinaten], [3, [], 1550, 'gps', { lat: 47.2, lon: 11.4 }]);
+  });
+  test('gespeicherte Einstellungen: kein Objekt (Zahl, Text, Liste, null) → Standardwerte', () => {
+    [5, 'x', [], null, undefined].forEach((raw) => eq(cleanPreferences(raw), DEFAULT_PREFERENCES));
+    eq(cleanPreferences({ startKoordinaten: { lat: 'x', lon: 11 } }).startKoordinaten, undefined);
+  });
+  test('Lagebericht "keine Einstufung" wird nicht als "kein Schnee" angezeigt', async () => {
+    const now = new Date('2026-12-07T10:00:00Z');
+    const bulletin = { bulletins: [{ validTime: { startTime: '2026-12-06T16:00:00Z', endTime: '2026-12-07T16:00:00Z' },
+      regions: [{ regionID: 'AT-07-14-03' }], dangerRatings: [{ mainValue: 'no_rating' }] }] };
+    const realFetch = window.fetch;
+    window.fetch = async () => ({ ok: true, json: async () => bulletin });
+    try {
+      const r = await getAvalancheReport(fakeTour(), now);
+      eq([r.maxStufe, r.maxStufeText], [0, 'keine Einstufung']);
+    } finally { window.fetch = realFetch; }
+  });
+  test('unvollständiger oder unlesbarer Lagebericht → "kein Bericht", ohne Programmfehlermeldung', async () => {
+    const realFetch = window.fetch;
+    try {
+      for (const json of [async () => ({ bulletins: [{ regions: [] }] }), async () => { throw new SyntaxError('Unexpected token'); }, async () => null]) {
+        window.fetch = async () => ({ ok: true, json });
+        const r = await getAvalancheReport(fakeTour(), new Date('2026-12-07T10:00:00Z'));
+        eq(r.verfuegbar, false);
+        ok(!/Cannot read|undefined|Unexpected/.test(r.grund), r.grund);
+      }
+    } finally { window.fetch = realFetch; }
+  });
+  test('unvollständige Wetterdaten → verständliche Meldung statt Programmfehler', async () => {
+    const realFetch = window.fetch;
+    window.fetch = async () => ({ ok: true, json: async () => ({ timestamps: ['x'], features: [{ properties: { parameters: { '2t': {} } } }], daily: { time: ['a', 'b'] } }) });
+    try {
+      const g = await getGeoSphere(47, 11);
+      const o = await getOpenMeteo(47, 11, 2000);
+      eq([g.verfuegbar, g.grund], [false, 'GeoSphere hat unvollständige Daten geliefert.']);
+      eq([o.verfuegbar, o.grund], [false, 'Open-Meteo hat unvollständige Daten geliefert.']);
+    } finally { window.fetch = realFetch; }
+  });
+  test('Links aus fremden Daten: nur http(s), kein "javascript:"', () => {
+    eq(safeUrl('javascript:alert(1)'), '#');
+    eq(safeUrl(' JavaScript:alert(1)'), '#');
+    eq(safeUrl('data:text/html,x'), '#');
+    eq(safeUrl('kein link', 'https://lawinen.report'), 'https://lawinen.report');
+    eq(safeUrl('https://lawinen.report/?a=1&b=2'), 'https://lawinen.report/?a=1&amp;b=2');
   });
 });
 

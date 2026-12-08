@@ -411,21 +411,21 @@ select.input:focus, input.input:focus { outline: none; border-color: var(--green
 .compass text { font-size: 9px; font-weight: 600; fill: var(--green-900); text-anchor: middle; dominant-baseline: middle; font-family: var(--font-body); }
 
 /* Bedingungen */
-.cond-grid { display: grid; gap: 14px; }
+.cond-grid { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
 .danger-badge {
   display: inline-grid; place-items: center; width: 54px; height: 54px; border-radius: 14px;
   font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; color: #111;
   box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);
 }
 .danger-row { display: flex; align-items: center; gap: 14px; }
-.wx-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.wx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .wx { padding: 14px; }
 .wx .icon { stroke: var(--green-700); width: 22px; height: 22px; }
 .wx-value { font-size: 1.35rem; font-weight: 600; color: var(--green-900); font-family: var(--font-display); }
 .wx-value.na { font-family: var(--font-body); font-size: .95rem; color: var(--muted); font-weight: 500; }
 .source-line { font-size: .78rem; color: var(--muted); margin-top: 6px; }
 .source-line a { color: var(--muted); }
-.forecast { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+.forecast { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center; }
 .forecast div { padding: 12px 6px; border-radius: var(--radius-sm); background: var(--cream); }
 .problem { padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; gap: 14px; align-items: center; }
 .problem:last-child { border-bottom: none; }
@@ -464,7 +464,7 @@ select.input:focus, input.input:focus { outline: none; border-color: var(--green
   .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
   .quick-grid { grid-template-columns: repeat(4, 1fr); }
   .facts { grid-template-columns: repeat(3, 1fr); }
-  .wx-grid { grid-template-columns: repeat(3, 1fr); }
+  .wx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .options { grid-template-columns: repeat(3, 1fr); }
   .options.cols-2 { grid-template-columns: repeat(2, 1fr); }
 }
@@ -478,7 +478,7 @@ select.input:focus, input.input:focus { outline: none; border-color: var(--green
   .finder-nav { bottom: 16px; }
   .feature-day { grid-template-columns: 1.2fr 1fr; }
   .feature-day .tour-card-art { aspect-ratio: auto; height: 100%; min-height: 260px; }
-  .cond-grid { grid-template-columns: 1fr 1fr; }
+  .cond-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .detail-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; align-items: start; }
   .hero-inner { padding: 90px var(--page-pad) 170px; }
 }
@@ -561,3 +561,6 @@ h1, h2, h3, h1 *, h2 *, h3 *, .brand-name { font-weight: 700 !important; }
 .cond-hits a:hover, .cond-hits a:focus { background: var(--green-100); outline: none; }
 .cond-hits .muted { color: var(--muted); font-size: .85rem; }
 .cond-map { height: 420px; }
+
+/* Lange Wörter (z. B. in Wetterkacheln) umbrechen statt die Seite zu verbreitern */
+.wx, .forecast > div, .card { overflow-wrap: anywhere; }

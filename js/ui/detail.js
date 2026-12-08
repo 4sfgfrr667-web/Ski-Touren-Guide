@@ -8,7 +8,7 @@
 
 import {
   icon, esc, mountainArt, favButton, bindFavButtons, levelBars, compassRose, simBadge,
-  formatDuration, formatMinutes, COUNTRY, LEVEL_TEXT, DESCENT_TEXT, CROWD_TEXT, NO_DATA, isSourced, dataBadge,
+  formatDuration, formatMinutes, COUNTRY, LEVEL_TEXT, DESCENT_TEXT, CROWD_TEXT, NO_DATA, isSourced, dataBadge, safeUrl,
 } from './components.js';
 import { getTourById, getStartorte, getTrack } from '../data/tourRepository.js';
 import { getSearch, hasSearch } from '../store/preferences.js';
@@ -58,7 +58,7 @@ export function renderDetail(container, params) {
   const dataNotice = isSourced(tour)
     ? `<div class="notice" style="margin:12px 0 20px">${icon('info')}
       <div><strong>Belegte Daten: ${esc(q.name)}</strong> (Route ${esc(String(q.routeId))}${q.sacId ? `, SAC-Nr. ${esc(String(q.sacId))}` : ''}).
-      ${esc(tour.datenstatus.hinweis)} Lizenz: ${esc(q.lizenz)}.${q.attribution ? ` ${esc(q.attribution)}.` : ''} <a href="${esc(q.url)}" target="_blank" rel="noopener">Datensatz ansehen</a></div></div>`
+      ${esc(tour.datenstatus.hinweis)} Lizenz: ${esc(q.lizenz)}.${q.attribution ? ` ${esc(q.attribution)}.` : ''} <a href="${safeUrl(q.url)}" target="_blank" rel="noopener">Datensatz ansehen</a></div></div>`
     : `<div class="notice" style="margin:12px 0 20px">${icon('info')}
       <div><strong>Nicht verifizierte Beispieldaten.</strong> ${esc(tour.datenstatus.hinweis)}</div></div>`;
   container.innerHTML = `

@@ -29,7 +29,10 @@ export function addRoute(pattern, view, navKey) {
 /** Vergleicht die aktuelle Adresse mit allen Routen und liefert Treffer + Parameter. */
 export function matchRoute(hash) {
   const path = hash.replace(/^#/, '').split('?')[0];
-  const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
+  const decode = (part) => {
+    try { return decodeURIComponent(part); } catch { return part; } // z. B. "%" allein: Text unverändert lassen
+  };
+  const parts = path.split('/').filter(Boolean).map(decode);
 
   for (const route of routes) {
     // Platzhalter mit "?" am Ende (z. B. ":schritt?") sind optional.
@@ -54,6 +57,7 @@ export function startRouter(container, onNavigate, notFound) {
   async function render() {
     const match = matchRoute(location.hash || '#/');
     container.innerHTML = '';
+    delete container.dataset.loadToken; // laufende Ladevorgänge der alten Seite ungültig machen
     container.classList.remove('view-enter');
     void container.offsetWidth; // erzwingt Neustart der Einblend-Animation
     container.classList.add('view-enter');

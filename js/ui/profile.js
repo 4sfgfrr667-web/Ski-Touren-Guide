@@ -14,6 +14,7 @@
 import { icon } from './components.js';
 import { STEPS, fieldHtml, parseValue } from './finder.js';
 import { getProfile, saveProfile, hasProfile, saveSearch, getFavorites } from '../store/preferences.js';
+import { getTourById } from '../data/tourRepository.js';
 import { navigate } from '../router.js';
 
 // Profilfelder: alles außer den gruppenbezogenen Fragen (die ändern sich von Tour zu Tour)
@@ -29,7 +30,7 @@ export function renderProfile(container) {
     <p class="muted">Deine Standardangaben für den Tourenfinder und die Tour des Tages. Gespeichert wird nur in diesem Browser.</p>
 
     <div class="quick-grid" style="grid-template-columns:repeat(2,1fr)">
-      <a class="card quick" href="#/merkliste">${icon('heart')}<strong>${getFavorites().length} gemerkt</strong><span>Zur Merkliste</span></a>
+      <a class="card quick" href="#/merkliste">${icon('heart')}<strong>${getFavorites().filter(getTourById).length} gemerkt</strong><span>Zur Merkliste</span></a>
       <div class="card quick">${icon(hasProfile() ? 'check' : 'info')}<strong>${hasProfile() ? 'Profil gespeichert' : 'Noch kein Profil'}</strong><span>${hasProfile() ? 'wird im Finder genutzt' : 'Standardwerte aktiv'}</span></div>
     </div>
 

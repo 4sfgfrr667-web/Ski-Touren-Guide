@@ -60,6 +60,24 @@ ${STARTORT_LIST}
 Tourendatenbank (nur zum Verstehen von Orts- und Gebietsnamen):
 ${TOUR_KNOWLEDGE}`;
 
+/** Schneidet das erste vollständige JSON-Objekt aus einem Text aus (beachtet Klammern in Zeichenketten). */
+export function firstJsonObject(text) {
+  const start = text.indexOf('{');
+  if (start < 0) throw new Error('kein JSON');
+  let depth = 0;
+  let inString = false;
+  for (let i = start; i < text.length; i++) {
+    const c = text[i];
+    if (inString) {
+      if (c === '\\') i++;
+      else if (c === '"') inString = false;
+    } else if (c === '"') inString = true;
+    else if (c === '{') depth++;
+    else if (c === '}' && --depth === 0) return text.slice(start, i + 1);
+  }
+  throw new Error('unvollständiges JSON');
+}
+
 function cors(env) {
   return {
     'Access-Control-Allow-Origin': env.ALLOWED_ORIGIN || '*',
@@ -124,7 +142,7 @@ export default {
     const data = await apiResponse.json();
     const raw = (data.content || []).map((b) => b.text || '').join('');
     try {
-      const parsed = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
+      const parsed = JSON.parse(firstJsonObject(raw));
       return json({ eingaben: parsed.eingaben || {}, hinweis: parsed.hinweis || '' }, 200, env);
     } catch {
       return json({ error: 'bad_model_output' }, 502, env);

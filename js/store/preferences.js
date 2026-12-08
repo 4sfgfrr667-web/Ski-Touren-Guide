@@ -34,10 +34,47 @@ export const DEFAULT_PREFERENCES = {
 
 function readAll() {
   try {
-    return JSON.parse(localStorage.getItem(KEY)) || {};
+    const data = JSON.parse(localStorage.getItem(KEY));
+    // Nur ein echtes Objekt ist gültig (nicht null, Zahl, Text oder Liste)
+    return data && typeof data === 'object' && !Array.isArray(data) ? data : {};
   } catch {
     return {}; // beschädigte Daten → neu beginnen
   }
+}
+
+/* ---------- Prüfung gespeicherter Werte ----------
+ * Der Speicher des Browsers kann veraltet, beschädigt oder von Hand verändert
+ * sein. Jeder Wert wird deshalb beim Lesen geprüft; ungültige Werte werden
+ * durch den Standardwert ersetzt, statt die App abstürzen zu lassen. */
+const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
+const inList = (list) => (v) => list.includes(v);
+const numIn = (min, max) => (v) => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max;
+const RULES = {
+  startort: (v) => typeof v === 'string' && v.length > 0 && v.length < 40,
+  maxAnfahrtMin: numIn(30, 300),
+  laender: (v) => Array.isArray(v) && v.every(inList(['AT', 'DE', 'CH', 'IT'])),
+  koennen: inList([1, 2, 3, 4]),
+  maxHoehenmeter: numIn(400, 2500),
+  maxHangneigung: inList([25, 30, 35, 40]),
+  gletschererfahrung: (v) => typeof v === 'boolean',
+  zeitStunden: inList([3, 5, 7, 9]),
+  mehrtaegig: (v) => typeof v === 'boolean',
+  gruppengroesse: inList([1, 2, 4, 6]),
+  gruppeKoennen: inList([1, 2, 3, 4]),
+  abfahrt: inList(['offen', 'wald', 'gletscher', 'steil', 'egal']),
+  frequentierung: inList(['ruhig', 'egal', 'belebt']),
+};
+
+/** Übernimmt aus `raw` nur gültige Werte; alles andere kommt aus `base`. */
+export function cleanPreferences(raw, base = DEFAULT_PREFERENCES) {
+  const out = { ...base };
+  if (!isObj(raw)) return out;
+  for (const [key, valid] of Object.entries(RULES)) {
+    if (key in raw && valid(raw[key])) out[key] = raw[key];
+  }
+  const k = raw.startKoordinaten;
+  if (isObj(k) && numIn(-90, 90)(k.lat) && numIn(-180, 180)(k.lon)) out.startKoordinaten = { lat: k.lat, lon: k.lon };
+  return out;
 }
 
 function writeAll(data) {
@@ -50,7 +87,7 @@ function writeAll(data) {
 
 /* ---------- Profil ---------- */
 export function getProfile() {
-  return { ...DEFAULT_PREFERENCES, ...(readAll().profil || {}) };
+  return cleanPreferences(readAll().profil);
 }
 export function saveProfile(profile) {
   const all = readAll();
@@ -58,14 +95,13 @@ export function saveProfile(profile) {
   writeAll(all);
 }
 export function hasProfile() {
-  return Boolean(readAll().profil);
+  return isObj(readAll().profil);
 }
 
 /* ---------- Suche (Tourenfinder) ---------- */
 /** Letzte Suche – oder, falls keine existiert, die Profilwerte als Vorbelegung. */
 export function getSearch() {
-  const all = readAll();
-  return { ...getProfile(), ...(all.suche || {}) };
+  return cleanPreferences(readAll().suche, getProfile());
 }
 export function saveSearch(search) {
   const all = readAll();
@@ -73,7 +109,7 @@ export function saveSearch(search) {
   writeAll(all);
 }
 export function hasSearch() {
-  return Boolean(readAll().suche);
+  return isObj(readAll().suche);
 }
 export function clearSearch() {
   const all = readAll();
@@ -83,7 +119,8 @@ export function clearSearch() {
 
 /* ---------- Merkliste ---------- */
 export function getFavorites() {
-  return readAll().merkliste || [];
+  const list = readAll().merkliste;
+  return Array.isArray(list) ? list.filter((id) => typeof id === 'string') : [];
 }
 export function isFavorite(id) {
   return getFavorites().includes(id);
@@ -91,7 +128,7 @@ export function isFavorite(id) {
 /** Fügt hinzu bzw. entfernt – liefert den neuen Zustand (true = gemerkt). */
 export function toggleFavorite(id) {
   const all = readAll();
-  const list = all.merkliste || [];
+  const list = getFavorites();
   const index = list.indexOf(id);
   if (index >= 0) list.splice(index, 1);
   else list.push(id);
@@ -102,11 +139,13 @@ export function toggleFavorite(id) {
 
 /* ---------- Packliste ---------- */
 export function getPackChecks(tourId) {
-  return (readAll().packliste || {})[tourId] || [];
+  const packliste = readAll().packliste;
+  const list = isObj(packliste) && Object.hasOwn(packliste, tourId) ? packliste[tourId] : [];
+  return Array.isArray(list) ? list.filter((id) => typeof id === 'string') : [];
 }
 export function setPackChecks(tourId, checkedIds) {
   const all = readAll();
-  all.packliste = all.packliste || {};
+  if (!isObj(all.packliste)) all.packliste = {};
   all.packliste[tourId] = checkedIds;
   writeAll(all);
 }

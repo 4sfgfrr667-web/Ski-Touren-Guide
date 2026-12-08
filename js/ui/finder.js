@@ -218,7 +218,8 @@ function bindAssistant(container, params) {
  * Seite zeichnen
  * ------------------------------------------------------------------ */
 export function renderFinder(container, params) {
-  const stepIndex = Math.min(Math.max(Number(params.schritt || 1), 1), STEPS.length) - 1;
+  const requested = Number.parseInt(params.schritt, 10); // "abc" oder "1.5" → gültiger Schritt
+  const stepIndex = Math.min(Math.max(Number.isFinite(requested) ? requested : 1, 1), STEPS.length) - 1;
   const step = STEPS[stepIndex];
   const state = getSearch();
   const isLast = stepIndex === STEPS.length - 1;
@@ -274,6 +275,8 @@ export function renderFinder(container, params) {
   if (submit) {
     submit.addEventListener('click', (event) => {
       const s = getSearch();
+      // Auch wer nichts geändert hat, hat damit eine Suche (mit den angezeigten Werten)
+      saveSearch(s);
       if (!s.laender || s.laender.length === 0) {
         event.preventDefault();
         alert('Bitte im ersten Schritt mindestens ein Land auswählen.');

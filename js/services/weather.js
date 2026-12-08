@@ -52,13 +52,32 @@ export function weatherCodeText(code) {
 
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 
+/** Lädt JSON. Wirft eine verständliche Meldung bei Verbindungs- oder Formatfehlern. */
+async function fetchJson(url) {
+  let response;
+  try {
+    response = await fetch(url);
+  } catch {
+    throw new Error('keine Verbindung');
+  }
+  if (!response.ok) throw new Error(`Serverfehler ${response.status}`);
+  try {
+    return await response.json();
+  } catch {
+    throw new Error('Antwort nicht lesbar');
+  }
+}
+
 /** GeoSphere: aktueller Stundenwert + Neuschnee-Summe der nächsten 24 h. */
 export async function getGeoSphere(lat, lon) {
   const url = `${GEOSPHERE}?parameters=2t,10u,10v,10fg,tcc,sf&lat_lon=${lat},${lon}&output_format=geojson`;
+  let data;
   try {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
+    data = await fetchJson(url);
+  } catch (error) {
+    return { verfuegbar: false, grund: `GeoSphere nicht erreichbar (${error.message}).`, url };
+  }
+  try {
     const p = data.features?.[0]?.properties?.parameters;
     const times = data.timestamps || [];
     if (!p || times.length === 0) {
@@ -86,8 +105,8 @@ export async function getGeoSphere(lat, lon) {
       neuschneePrognose24hMm: sf24 && sf24.length ? sf24.reduce((a, b) => a + b, 0) : null,
       url,
     };
-  } catch (error) {
-    return { verfuegbar: false, grund: `GeoSphere nicht erreichbar (${error.message}).`, url };
+  } catch {
+    return { verfuegbar: false, grund: 'GeoSphere hat unvollständige Daten geliefert.', url };
   }
 }
 
@@ -105,10 +124,13 @@ export async function getOpenMeteo(lat, lon, elevation) {
     timezone: 'Europe/Berlin',
   });
   const url = `${OPEN_METEO}?${params}`;
+  let d;
   try {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const d = await response.json();
+    d = await fetchJson(url);
+  } catch (error) {
+    return { verfuegbar: false, grund: `Open-Meteo nicht erreichbar (${error.message}).`, url };
+  }
+  try {
     const c = d.current || {};
 
     // Neuschnee der letzten 24 Stunden = Summe der stündlichen Werte bis jetzt
@@ -146,7 +168,7 @@ export async function getOpenMeteo(lat, lon, elevation) {
       vorschau: days,
       url,
     };
-  } catch (error) {
-    return { verfuegbar: false, grund: `Open-Meteo nicht erreichbar (${error.message}).`, url };
+  } catch {
+    return { verfuegbar: false, grund: 'Open-Meteo hat unvollständige Daten geliefert.', url };
   }
 }

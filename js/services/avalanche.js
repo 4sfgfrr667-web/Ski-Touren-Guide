@@ -89,11 +89,16 @@ async function loadValidBulletinFile(warndienst, now = new Date()) {
       throw new Error('Keine Verbindung zum Server von Lawinen.report.');
     }
     if (!response.ok) continue; // Bericht für dieses Datum (noch) nicht vorhanden
-    const data = await response.json();
-    const first = data.bulletins && data.bulletins[0];
-    if (!first) continue;
-    const start = new Date(first.validTime.startTime);
-    const end = new Date(first.validTime.endTime);
+    let data;
+    try {
+      data = await response.json();
+    } catch {
+      continue; // keine gültige JSON-Datei
+    }
+    const first = Array.isArray(data?.bulletins) ? data.bulletins[0] : null;
+    const start = new Date(first?.validTime?.startTime);
+    const end = new Date(first?.validTime?.endTime);
+    if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) continue; // unvollständiger Bericht
     if (now >= start && now < end) return { data, url };
   }
   return null;
@@ -117,7 +122,7 @@ export async function getAvalancheReport(tour, now = new Date()) {
     return { verfuegbar: false, grund: `Für den Warndienst ${region.warndienst} ist derzeit kein gültiger Lagebericht veröffentlicht (z. B. außerhalb der Saison).` };
   }
 
-  const bulletin = file.data.bulletins.find((b) => b.regions.some((r) => r.regionID === region.id));
+  const bulletin = file.data.bulletins.find((b) => Array.isArray(b?.regions) && b.regions.some((r) => r?.regionID === region.id));
   if (!bulletin) {
     return { verfuegbar: false, grund: `Der aktuelle Bericht enthält die Region ${region.id} nicht.` };
   }
@@ -125,18 +130,21 @@ export async function getAvalancheReport(tour, now = new Date()) {
   const von = tour.ausgangspunkt.hoehe;
   const bis = tour.gipfelhoehe;
 
-  const ratings = (bulletin.dangerRatings || []).map((r) => ({
-    ...DANGER[r.mainValue] || { level: 0, text: r.mainValue },
+  const ratings = (Array.isArray(bulletin.dangerRatings) ? bulletin.dangerRatings : []).map((r) => ({
+    ...DANGER[r?.mainValue] || { level: 0, text: 'keine Einstufung' },
     hoehe: elevationText(r.elevation),
     tageszeit: r.validTimePeriod,
     betrifftTour: elevationApplies(r.elevation, von, bis),
   }));
   // Höchste Gefahrenstufe im Höhenbereich der Tour
   const relevant = ratings.filter((r) => r.betrifftTour);
-  const maxStufe = Math.max(0, ...(relevant.length ? relevant : ratings).map((r) => r.level));
+  const pool = relevant.length ? relevant : ratings;
+  const maxStufe = Math.max(0, ...pool.map((r) => r.level));
+  // Text der höchsten Einstufung selbst (Stufe 0 kann "kein Schnee" ODER "keine Einstufung" heißen)
+  const maxRating = pool.find((r) => r.level === maxStufe);
 
-  const problems = (bulletin.avalancheProblems || []).map((p) => {
-    const aspects = toGermanAspects(p.aspects);
+  const problems = (Array.isArray(bulletin.avalancheProblems) ? bulletin.avalancheProblems : []).map((p) => {
+    const aspects = toGermanAspects(Array.isArray(p?.aspects) ? p.aspects : []);
     const betrifftHoehe = elevationApplies(p.elevation, von, bis);
     return {
       typ: PROBLEMS[p.problemType] || p.problemType,
@@ -152,7 +160,7 @@ export async function getAvalancheReport(tour, now = new Date()) {
     regionId: region.id,
     regionName: (bulletin.regions.find((r) => r.regionID === region.id) || {}).name || null,
     maxStufe,
-    maxStufeText: Object.values(DANGER).find((d) => d.level === maxStufe)?.text || '–',
+    maxStufeText: maxRating ? maxRating.text : 'keine Einstufung',
     ratings,
     problems,
     highlights: bulletin.avalancheActivity?.highlights || null,

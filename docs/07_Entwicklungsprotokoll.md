@@ -361,6 +361,18 @@ Das Skript braucht Zugriff auf api3.geo.admin.ch. Die Entwicklungsumgebung der K
 
 ---
 
+## Phase 13 – Ausführliche Fehlersuche
+
+**Auftrag:** „kontrollier mal die App ausführlich auf bugs und mach schwierige tests um alle bugs rauszufiltern und behebe die dann“.
+
+**Vorgehen:** Code der Logik und Dienste gelesen, dann eigene Prüfprogramme: ca. 900 Seitenaufrufe (alle Touren, Desktop und Handy), kaputte Adressen, beschädigter und gesperrter Speicher, Ausfälle und manipulierte Antworten aller Datendienste, schneller Tourwechsel mit verzögerten Antworten, 5.000 Zufallssuchen gegen die Sicherheitsregeln, Klickabläufe, Einschleusen von Schadcode, Grenzfälle des KI-Proxys.
+
+**Ergebnis:** 12 Fehler gefunden und behoben (Liste in Kapitel 6). Der wichtigste: Bei schnellem Tourwechsel konnte unter „Bedingungen“ der Lawinenbericht einer anderen Region erscheinen. Die Sicherheitsfilter selbst hielten in allen 5.000 Zufallssuchen. 8 neue Regressionstests, 83 von 83 bestanden.
+
+**Lehre:** Ein eigener Test kann selbst fehlerhaft sein: Die erste Breitenmessung im Handymodus übersah überstehende Inhalte, weil der Browser herauszoomt. Erst ein Gegentest mit einem absichtlich zu breiten Element zeigte die Lücke.
+
+---
+
 ## Offene Punkte
 
 | Punkt | Status |
