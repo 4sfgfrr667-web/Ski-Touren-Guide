@@ -564,3 +564,27 @@ h1, h2, h3, h1 *, h2 *, h3 *, .brand-name { font-weight: 700 !important; }
 
 /* Lange Wörter (z. B. in Wetterkacheln) umbrechen statt die Seite zu verbreitern */
 .wx, .forecast > div, .card { overflow-wrap: anywhere; }
+
+
+/* =====================================================================
+   Startseite: eigenes Foto als halbtransparenter Hintergrund
+   ---------------------------------------------------------------------
+   Das Foto liegt hinter dem Kopfbereich, ist teilweise durchsichtig und
+   läuft nach unten in das Dunkelgrau der Seite aus.
+   ===================================================================== */
+.hero { background: transparent; border-radius: 0; }
+.hero-photo {
+  position: absolute; inset: 0;
+  background: url("../assets/startseite.jpg") center 62% / cover no-repeat;
+  opacity: .55;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+}
+/* leichte Abdunklung links, damit die Schrift gut lesbar bleibt */
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(90deg, rgba(43, 46, 49, .55) 0%, rgba(43, 46, 49, 0) 70%);
+  pointer-events: none;
+}
+.hero-inner { z-index: 1; }
+.hero h1, .hero p, .hero .eyebrow { text-shadow: 0 1px 10px rgba(14, 22, 30, .75); }

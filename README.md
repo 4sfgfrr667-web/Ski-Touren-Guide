@@ -29,3 +29,8 @@ Dann im Browser öffnen: <http://localhost:8000>. Die Tests laufen unter <http:/
 ## KI-Assistent (optional)
 
 Im Tourenfinder kann ein Sprachmodell (Claude Haiku 5.5) einen Freitext-Wunsch in die Fragen übersetzen. Die Auswahl der Touren bleibt regelbasiert. Der Assistent braucht einen kleinen Proxy (Ordner `worker/`, Anleitung dort). Ohne Proxy ist er ausgeschaltet.
+
+
+## Bildnachweis
+
+Das Hintergrundfoto der Startseite (`assets/startseite.jpg`) und die Zeichnung des Skifahrers (App-Symbol) stammen von Ferdinand Bachmair (eigene Werke, alle Rechte beim Autor).

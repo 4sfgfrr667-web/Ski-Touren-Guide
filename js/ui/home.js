@@ -23,7 +23,7 @@ export function renderHome(container) {
 
   container.innerHTML = `
   <section class="hero">
-    <div class="hero-art">${mountainArt('hero-startseite', { height: 520, palette: 0 })}</div>
+    <div class="hero-photo" role="img" aria-label="Verschneiter Berggrat unter blauem Himmel"></div>
     <div class="hero-inner stagger">
       <div class="eyebrow">Skitouren im Alpenraum</div>
       <h1>Finde die Tour, die zu dir passt.</h1>
