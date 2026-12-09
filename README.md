@@ -1,4 +1,4 @@
-# Skitouren-Finder
+# Skitouren-Finder von Cosi
 
 Intelligente Web-App zur Suche und Empfehlung von Skitouren im Alpenraum (AT, DE, CH, IT). Entstanden als Projekt im Masterstudium („App mit Generative AI“).
 
