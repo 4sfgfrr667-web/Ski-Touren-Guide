@@ -482,6 +482,16 @@ group('Regression: Fehler aus der Fehlersuche', () => {
       eq([r.maxStufe, r.maxStufeText], [0, 'keine Einstufung']);
     } finally { window.fetch = realFetch; }
   });
+  test('Lagebericht mit leeren Einträgen in Einstufungen und Problemen → kein Programmfehler', async () => {
+    const bulletin = { bulletins: [{ validTime: { startTime: '2026-12-06T16:00:00Z', endTime: '2026-12-07T16:00:00Z' },
+      regions: [{ regionID: 'AT-07-14-03' }], dangerRatings: [null, 5, { mainValue: 'moderate' }], avalancheProblems: [null, 'x', { problemType: 'wind_slab', aspects: ['N'] }] }] };
+    const realFetch = window.fetch;
+    window.fetch = async () => ({ ok: true, json: async () => bulletin });
+    try {
+      const r = await getAvalancheReport(fakeTour({ exposition: ['N'] }), new Date('2026-12-07T10:00:00Z'));
+      eq([r.verfuegbar, r.maxStufe, r.problems.length], [true, 2, 1]);
+    } finally { window.fetch = realFetch; }
+  });
   test('unvollständiger oder unlesbarer Lagebericht → "kein Bericht", ohne Programmfehlermeldung', async () => {
     const realFetch = window.fetch;
     try {

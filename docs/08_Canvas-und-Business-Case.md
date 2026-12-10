@@ -43,7 +43,7 @@ Betrachtet wird ein **Durchlauf = eine Tourenanfrage**, die bei einem Anbieter (
 | Aufwand pro Anfrage von Hand (Recherche, Abgleich, Antwort) | 20 Minuten |
 | Personalkosten inkl. Nebenkosten | 35 € pro Stunde |
 | Aufwand mit App (Stichprobenkontrolle bei Sonderfällen) | 3 Minuten |
-| API-Kosten pro Anfrage (Haiku 5.5, ca. 2.000 Token ein, 150 Token aus) | ca. 0,0003 € (1 US-$ ≈ 1 € angenommen) |
+| API-Kosten pro Anfrage (Haiku 5.5, 0,10 $ je Million Token ein, 0,50 $ aus): Assistent ca. 5.800 Token ein und 150 aus, Empfehlung ca. 1.100 ein und 250 aus | ca. 0,001 € für beides (1 US-$ ≈ 1 € angenommen) |
 | Einmalige Entwicklung (Annahme als Dienstleistung: 40 h × 50 €) | 2.000 € |
 | Laufende Kosten: Pflege der Tourendaten (2 h/Monat × 50 €), Hosting kostenlos | 100 € pro Monat |
 
@@ -52,7 +52,7 @@ Betrachtet wird ein **Durchlauf = eine Tourenanfrage**, die bei einem Anbieter (
 | | Rechnung | Ergebnis |
 |---|---|---|
 | **Ist-Kosten** (manuell) | 20 min × 35 €/h ÷ 60 | **11,67 €** |
-| **Soll-Kosten** (App) | 3 min × 35 €/h ÷ 60 + 0,0003 € API | **1,75 €** |
+| **Soll-Kosten** (App) | 3 min × 35 €/h ÷ 60 + 0,001 € API | **1,75 €** |
 | **Ersparnis / Impact** | 11,67 € − 1,75 € | **9,92 €** |
 
 ### Hochrechnung pro Monat

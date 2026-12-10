@@ -6,7 +6,7 @@
  *
  * Schutzmaßnahmen (Kosten und Missbrauch):
  *   - nur Anfragen von der erlaubten Webseite (ALLOWED_ORIGIN)
- *   - Text maximal 500 Zeichen, Antwort maximal 400 Token
+ *   - Text maximal 500 Zeichen, Antwort maximal 600/700 Token
  *   - Rate-Limit pro IP und ein Tageslimit für alle zusammen
  *   - Fachwissen (Tourenliste) kommt aus data/tours.json, nicht aus dem Modell
  */
@@ -169,6 +169,9 @@ function rateLimited(ip) {
   if (recent.length >= PER_IP_PER_MIN) return true;
   recent.push(now);
   buckets.set(ip, recent);
+  if (buckets.size > 5000) { // Speicher begrenzen: abgelaufene Einträge entfernen
+    for (const [key, times] of buckets) if (now - times[times.length - 1] >= 60000) buckets.delete(key);
+  }
   const today = new Date().toISOString().slice(0, 10);
   if (day.date !== today) day = { date: today, count: 0 };
   day.count += 1;
@@ -177,7 +180,9 @@ function rateLimited(ip) {
 
 /** Ruft Claude mit erzwungenem Werkzeug auf. Gibt {input} oder {error: Response-Daten} zurück. */
 async function callClaude(env, { system, userText, tool, maxTokens }) {
-  const apiResponse = await fetch('https://api.anthropic.com/v1/messages', {
+  let apiResponse;
+  try {
+    apiResponse = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
     body: JSON.stringify({
@@ -189,6 +194,10 @@ async function callClaude(env, { system, userText, tool, maxTokens }) {
       messages: [{ role: 'user', content: userText }],
     }),
   });
+  } catch (error) {
+    console.error(`Claude-API nicht erreichbar: ${String(error && error.message).slice(0, 200)}`);
+    return { error: { error: 'upstream_unreachable' } };
+  }
   if (!apiResponse.ok) {
     // Ursache für die Fehlersuche: Status und Fehlertyp der Claude-API (kein Schlüssel, kein Text des Nutzers)
     let type = '';
@@ -201,16 +210,21 @@ async function callClaude(env, { system, userText, tool, maxTokens }) {
     console.error(`Claude-API Fehler ${apiResponse.status} ${type}: ${message}`);
     return { error: { error: 'upstream', status: apiResponse.status, type } };
   }
-  const data = await apiResponse.json();
-  const blocks = data.content || [];
+  let data;
+  try {
+    data = await apiResponse.json();
+  } catch {
+    return { error: { error: 'bad_model_output', stop: 'kein_json' } };
+  }
+  const blocks = Array.isArray(data && data.content) ? data.content : [];
   const call = blocks.find((b) => b.type === 'tool_use' && b.input && typeof b.input === 'object');
   if (call) return { input: call.input };
   // Rückfall: Antwort als Text mit JSON
   try {
     return { input: JSON.parse(firstJsonObject(blocks.map((b) => b.text || '').join(''))) };
   } catch {
-    console.error(`Unlesbare Modellantwort (stop_reason ${data.stop_reason}): ${JSON.stringify(blocks).slice(0, 600)}`);
-    return { error: { error: 'bad_model_output', stop: data.stop_reason || '' } };
+    console.error(`Unlesbare Modellantwort (stop_reason ${data && data.stop_reason}): ${JSON.stringify(blocks).slice(0, 600)}`);
+    return { error: { error: 'bad_model_output', stop: (data && data.stop_reason) || '' } };
   }
 }
 
@@ -233,13 +247,16 @@ async function handleRecommend(body, env) {
   if (cands.length === 0) return json({ error: 'bad_request' }, 400, env);
   const wunsch = typeof body.wunsch === 'string' ? body.wunsch.trim().slice(0, MAX_TEXT) : '';
   const profil = typeof body.profil === 'string' ? body.profil.trim().slice(0, 600) : '';
-  const ids = cands.map(([t]) => t.id);
+  const seenIds = new Set();
+  const unique = cands.filter(([t]) => !seenIds.has(t.id) && seenIds.add(t.id)); // die API verlangt eindeutige enum-Werte
+  const ids = unique.map(([t]) => t.id);
   const userText = `Wunsch der Person: ${wunsch || '(keiner genannt)'}\nProfil: ${profil || '(unbekannt)'}\n\nKANDIDATEN:\n`
-    + cands.map(([t, p]) => candidateLine(t, Number.isFinite(p) ? Math.round(p) : '?')).join('\n');
+    + unique.map(([t, p]) => candidateLine(t, Number.isFinite(p) ? Math.round(p) : '?')).join('\n');
   const r = await callClaude(env, { system: REC_SYSTEM, userText, tool: recTool(ids), maxTokens: 700 });
   if (r.error) return json(r.error, 502, env);
+  const picked = new Set();
   const auswahl = (Array.isArray(r.input.auswahl) ? r.input.auswahl : [])
-    .filter((a) => a && ids.includes(a.id) && typeof a.begruendung === 'string')
+    .filter((a) => a && ids.includes(a.id) && typeof a.begruendung === 'string' && !picked.has(a.id) && picked.add(a.id))
     .slice(0, 3)
     .map((a) => ({ id: a.id, begruendung: a.begruendung.slice(0, 400) }));
   return json({ auswahl, fazit: typeof r.input.fazit === 'string' ? r.input.fazit.slice(0, 400) : '' }, 200, env);
@@ -266,6 +283,11 @@ export default {
     }
     if (!body || typeof body !== 'object') return json({ error: 'bad_request' }, 400, env);
     if (!env.ANTHROPIC_API_KEY) return json({ error: 'no_api_key' }, 500, env);
-    return route(body, env);
+    try {
+      return await route(body, env);
+    } catch (error) {
+      console.error(`Interner Fehler: ${String(error && error.message).slice(0, 200)}`);
+      return json({ error: 'internal' }, 500, env);
+    }
   },
 };

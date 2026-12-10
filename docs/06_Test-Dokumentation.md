@@ -141,3 +141,28 @@ Zusätzlich zu den automatischen Tests wurde die App mit eigens geschriebenen Pr
 | 12 | KI-Proxy verwarf gültige Antworten, wenn das Modell danach Text mit Klammern schrieb | Assistent meldete Fehler | genaue Auswertung des ersten JSON-Objekts (`firstJsonObject`) |
 
 Für die Fehler 1, 3, 5, 7–10 gibt es neue automatische Tests (Gruppe „Regression“): **83 von 83 bestanden.**
+
+
+## Phase 15: zweite Fehlersuche (Dezember 2026)
+
+Geprüft wurden die Änderungen seit Phase 13: Entfernen der Beispieltouren, KI-Empfehlung, neuer Proxy, Startseiten-Foto.
+
+| Prüfung | Umfang | Ergebnis |
+|---|---|---|
+| Tourendaten | 137 Touren: Pflichtfelder, Wertebereiche, Koordinaten, Spuren, Dubletten, Texte | keine Fehler |
+| Zufallssuchen | 36.000 Suchen (6.000 Profile × 6 Sortierungen, auch mit ungültigen Werten) | keine Fehler: keine Gletschertour ohne Erfahrung, nie zu schwer, Punkte immer 0–100 |
+| Alle Seiten | 15 Adressen auf 320, 390 und 1280 px, alle 137 Tourenseiten, Bedingungen und Packliste | 1 Fehler (siehe unten) |
+| KI-Empfehlung im Browser | Erfolg, Fehler 502, 429, leere Auswahl, Nicht-JSON, Netz weg, Sortieren während des Ladens, Zurücknavigieren, Schadcode in Wunsch und Begründung | keine Fehler |
+| Proxy | `node worker/worker.test.mjs`: Routen, Herkunft, kaputte Bodys, falsche Typen, Upstream-Ausfälle, Modellantworten, Limits | 5 Fehler (siehe unten) |
+
+| Nr. | Fehler | Auswirkung | Behebung |
+|---|---|---|---|
+| 1 | Proxy: Netzwerkfehler oder kaputte Antwort von Claude lösten eine unbehandelte Ausnahme aus | Antwort ohne CORS-Kopf, die App meldete „nicht erreichbar“ statt eines Fehlercodes | Fehler werden abgefangen, Antwort `upstream_unreachable` bzw. `bad_model_output` |
+| 2 | Proxy: doppelte Kandidaten-IDs ergaben doppelte Werte im Schema | die Claude-API hätte die Anfrage abgelehnt | Kandidaten werden entdoppelt |
+| 3 | Proxy: dieselbe Tour konnte in der Auswahl doppelt vorkommen | Dublette in der Anzeige (die App filterte sie bereits) | Dubletten im Proxy entfernt |
+| 4 | Proxy: Speicher für das IP-Limit wuchs ohne Grenze | langfristig unnötiger Speicherverbrauch | abgelaufene Einträge werden ab 5.000 Adressen entfernt |
+| 5 | Lagebericht: leere Einträge in Einstufungen oder Problemen | Programmfehler bei unvollständigem Bericht | leere Einträge werden übersprungen (neuer Test) |
+| 6 | Sehr schmale Handys (320 px): Überschrift „Tourenpräferenzen“ breiter als der Bildschirm | Seite 6 px zu breit | Überschriften dürfen umbrechen und trennen |
+| 7 | KI-Empfehlung: ein alter Wunsch aus einer früheren Suche blieb dauerhaft aktiv | KI bekam einen nicht mehr passenden Wunsch | Knopf „Wunsch entfernen“ |
+
+Nicht getestet: echte Antworten der Claude-API, Safari/iPhone, echte Kartenkacheln.

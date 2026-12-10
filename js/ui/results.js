@@ -12,7 +12,7 @@ import { getAllTours, getStartorte } from '../data/tourRepository.js';
 import { runSearch } from '../logic/search.js';
 import { SORTERS } from '../logic/matching.js';
 import { effectiveSkill } from '../logic/filter.js';
-import { askRecommendation, getWish, isAiAvailable } from '../services/ai.js';
+import { askRecommendation, getWish, rememberWish, isAiAvailable } from '../services/ai.js';
 
 let currentSort = 'match';
 let rec = { key: '', status: 'idle', data: null, message: '' }; // Zustand der KI-Empfehlung
@@ -128,10 +128,16 @@ function drawRecommendation(container, prefs, start, results) {
       <p class="hint">Von der KI formuliert. Sie wählt nur aus den ${cands.length} bestbewerteten, regelbasiert zulässigen Touren. Lawinenlage und Verhältnisse prüfst du selbst.</p>`;
   } else {
     body = `${rec.status === 'error' ? `<div class="ai-result ai-error" role="status">${esc(rec.message)}</div>` : ''}
-      <p class="muted">${wish ? `Aus deinem Wunsch („${esc(wish.slice(0, 120))}“) und den Regeln wählt die KI die besten Touren aus.` : 'Die KI wählt aus deinen besten Touren die passendsten aus und begründet das.'}</p>
+      <p class="muted">${wish ? `Aus deinem Wunsch („${esc(wish.slice(0, 120))}“) und den Regeln wählt die KI die besten Touren aus. <button type="button" class="linklike" id="rec-clear-wish">Wunsch entfernen</button>` : 'Die KI wählt aus deinen besten Touren die passendsten aus und begründet das.'}</p>
       <button type="button" class="btn btn-dark" id="rec-go">${rec.status === 'error' ? 'Noch einmal versuchen' : 'KI-Empfehlung anzeigen'}</button>`;
   }
   box.innerHTML = `<h2 id="rec-title" class="ai-title">KI-Empfehlung <span class="badge">Beta</span></h2>${body}`;
+
+  const clear = box.querySelector('#rec-clear-wish');
+  if (clear) clear.addEventListener('click', () => {
+    rememberWish('');
+    drawRecommendation(container, prefs, start, results);
+  });
 
   const go = box.querySelector('#rec-go');
   if (go) go.addEventListener('click', async () => {

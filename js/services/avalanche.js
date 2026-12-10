@@ -130,7 +130,7 @@ export async function getAvalancheReport(tour, now = new Date()) {
   const von = tour.ausgangspunkt.hoehe;
   const bis = tour.gipfelhoehe;
 
-  const ratings = (Array.isArray(bulletin.dangerRatings) ? bulletin.dangerRatings : []).map((r) => ({
+  const ratings = (Array.isArray(bulletin.dangerRatings) ? bulletin.dangerRatings : []).filter((r) => r && typeof r === 'object').map((r) => ({
     ...DANGER[r?.mainValue] || { level: 0, text: 'keine Einstufung' },
     hoehe: elevationText(r.elevation),
     tageszeit: r.validTimePeriod,
@@ -143,7 +143,7 @@ export async function getAvalancheReport(tour, now = new Date()) {
   // Text der höchsten Einstufung selbst (Stufe 0 kann "kein Schnee" ODER "keine Einstufung" heißen)
   const maxRating = pool.find((r) => r.level === maxStufe);
 
-  const problems = (Array.isArray(bulletin.avalancheProblems) ? bulletin.avalancheProblems : []).map((p) => {
+  const problems = (Array.isArray(bulletin.avalancheProblems) ? bulletin.avalancheProblems : []).filter((p) => p && typeof p === 'object').map((p) => {
     const aspects = toGermanAspects(Array.isArray(p?.aspects) ? p.aspects : []);
     const betrifftHoehe = elevationApplies(p.elevation, von, bis);
     return {
