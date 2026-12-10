@@ -391,3 +391,4 @@ Das Skript braucht Zugriff auf api3.geo.admin.ch. Die Entwicklungsumgebung der K
 - Das Rechenbeispiel der Matching-Doku (Kapitel 3.6) nutzt jetzt die belegte Tour Poncione Cavagnolo: Gesamtwert 94,1 %. Der zugehörige Test wurde angepasst.
 - Gespeicherte Merklisten mit entfernten Touren werden von der App bereits beim Lesen bereinigt (Phase 13).
 - Startseite: eigenes Foto als halbtransparenter Hintergrund (`assets/startseite.jpg`).
+- KI-Assistent: Der Proxy meldet bei einem Fehler der Claude-API jetzt Status und Fehlertyp (ohne Schlüssel, ohne Nutzertext) und schreibt Details ins Log (`wrangler tail`). Die App hängt den Fehlercode an die Meldung an. Neuer Test, jetzt 84 Tests.

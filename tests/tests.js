@@ -27,6 +27,7 @@ import { normalize, groupByCountry, searchTours } from '../js/logic/tourLookup.j
 import { addRoute, matchRoute } from '../js/router.js';
 import { DEFAULT_PREFERENCES, cleanPreferences } from '../js/store/preferences.js';
 import { safeUrl } from '../js/ui/components.js';
+import { askAssistant } from '../js/services/ai.js';
 
 /* ---------------- Mini-Testumgebung ---------------- */
 const groups = [];
@@ -490,6 +491,19 @@ group('Regression: Fehler aus der Fehlersuche', () => {
         eq(r.verfuegbar, false);
         ok(!/Cannot read|undefined|Unexpected/.test(r.grund), r.grund);
       }
+    } finally { window.fetch = realFetch; }
+  });
+  test('KI-Assistent: Fehler des Proxys erscheinen mit Fehlercode in der Meldung', async () => {
+    const realFetch = window.fetch;
+    try {
+      window.fetch = async () => ({ ok: false, status: 502, json: async () => ({ error: 'upstream', status: 401, type: 'authentication_error' }) });
+      let msg = '';
+      try { await askAssistant('Ich bin Anfänger und möchte eine Tagestour'); } catch (e) { msg = e.message; }
+      ok(msg.includes('upstream 401 authentication_error'), msg);
+      window.fetch = async () => ({ ok: false, status: 500, json: async () => { throw new SyntaxError('x'); } });
+      msg = '';
+      try { await askAssistant('Ich bin Anfänger und möchte eine Tagestour'); } catch (e) { msg = e.message; }
+      ok(msg.includes('Fehlercode: 500'), msg);
     } finally { window.fetch = realFetch; }
   });
   test('unvollständige Wetterdaten → verständliche Meldung statt Programmfehler', async () => {

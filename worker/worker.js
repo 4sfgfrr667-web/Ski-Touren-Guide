@@ -123,6 +123,8 @@ export default {
     if (typeof text !== 'string' || text.trim().length < 5) return json({ error: 'bad_request' }, 400, env);
     text = text.trim().slice(0, MAX_TEXT);
 
+    if (!env.ANTHROPIC_API_KEY) return json({ error: 'no_api_key' }, 500, env);
+
     const apiResponse = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
@@ -137,7 +139,18 @@ export default {
         messages: [{ role: 'user', content: text }],
       }),
     });
-    if (!apiResponse.ok) return json({ error: 'upstream' }, 502, env);
+    if (!apiResponse.ok) {
+      // Ursache für die Fehlersuche: Status und Fehlertyp der Claude-API (kein Schlüssel, kein Text des Nutzers)
+      let type = '';
+      let message = '';
+      try {
+        const err = (await apiResponse.json()).error || {};
+        type = String(err.type || '').slice(0, 60);
+        message = String(err.message || '').slice(0, 300);
+      } catch { /* Antwort war kein JSON */ }
+      console.error(`Claude-API Fehler ${apiResponse.status} ${type}: ${message}`);
+      return json({ error: 'upstream', status: apiResponse.status, type }, 502, env);
+    }
 
     const data = await apiResponse.json();
     const raw = (data.content || []).map((b) => b.text || '').join('');

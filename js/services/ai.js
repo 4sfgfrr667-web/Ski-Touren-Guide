@@ -40,7 +40,15 @@ export async function askAssistant(text) {
     throw new Error('Der KI-Assistent ist gerade nicht erreichbar. Du kannst die Fragen unten selbst beantworten.');
   }
   if (response.status === 429) throw new Error('Zu viele Anfragen. Bitte warte einen Moment oder nutze die Fragen unten.');
-  if (!response.ok) throw new Error('Der KI-Assistent hat nicht geantwortet. Bitte nutze die Fragen unten.');
+  if (!response.ok) {
+    // Fehlercode des Proxys anhängen, damit die Ursache erkennbar ist (z. B. "upstream 401")
+    let code = String(response.status);
+    try {
+      const err = await response.json();
+      code = [err.error, err.status, err.type].filter(Boolean).join(' ').slice(0, 80) || code;
+    } catch { /* kein JSON */ }
+    throw new Error(`Der KI-Assistent hat nicht geantwortet (Fehlercode: ${code}). Bitte nutze die Fragen unten.`);
+  }
 
   let data;
   try {
