@@ -232,7 +232,9 @@ export function renderFinder(container, params) {
   <div class="page finder">
     <div class="eyebrow">Tourenfinder · Schritt ${stepIndex + 1} von ${STEPS.length}</div>
     <div class="progress" aria-hidden="true">${progress}</div>
-    <div class="step-title">${icon(step.icon)}<h1 style="margin:0">${esc(step.title)}</h1></div>
+    ${stepIndex === 0
+      ? `<div class="page-head"><div class="step-title">${icon(step.icon)}<h1 style="margin:0">${esc(step.title)}</h1></div>${'<img class="page-art" src="assets/art-anreise.png" alt="" aria-hidden="true" width="384" height="520">'}</div>`
+      : `<div class="step-title">${icon(step.icon)}<h1 style="margin:0">${esc(step.title)}</h1></div>`}
     <p class="muted">${esc(step.intro)}</p>
     ${stepIndex === 0 && isAiAvailable() ? assistantHtml() : ''}
     <form id="finder-form" novalidate>

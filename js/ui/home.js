@@ -24,6 +24,7 @@ export function renderHome(container) {
   container.innerHTML = `
   <section class="hero">
     <div class="hero-photo" role="img" aria-label="Verschneiter Berggrat unter blauem Himmel"></div>
+    <img class="hero-art-img" src="assets/art-spuren.png" alt="" aria-hidden="true" width="130" height="640">
     <div class="hero-inner stagger">
       <div class="eyebrow">Skitouren im Alpenraum</div>
       <h1>Finde die Tour, die zu dir passt.</h1>

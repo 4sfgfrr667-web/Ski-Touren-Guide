@@ -17,8 +17,8 @@ export function renderFavorites(container) {
 
   container.innerHTML = `
   <div class="page">
-    <div class="eyebrow">Gespeichert</div>
-    <h1>Merkliste</h1>
+    <div class="page-head"><div><div class="eyebrow">Gespeichert</div>
+    <h1>Merkliste</h1></div><img class="page-art" src="assets/art-merkliste.png" alt="" aria-hidden="true" width="470" height="520"></div>
     ${tours.length ? `
       <p class="muted">${tours.length} gemerkte Tour${tours.length === 1 ? '' : 'en'}. Tippe auf das Herz, um eine Tour zu entfernen.</p>
       <div class="grid cols-2 cols-3 stagger" id="fav-grid">

@@ -402,3 +402,4 @@ Das Skript braucht Zugriff auf api3.geo.admin.ch. Die Entwicklungsumgebung der K
 - Kopfzeile: neben „Skitouren-Finder“ steht jetzt das Skifahrer-Bild des App-Symbols.
 - Profil: Ski-Zeichnung rechts neben der Überschrift, weiß und ohne Hintergrund. Zuerst war sie so hoch wie ein „l“ (ca. 35 px), das war zu klein zum Erkennen. Jetzt ist sie 104–150 px hoch (je nach Bildschirm) und steht im Kopfbereich der Seite.
 - Fotos zu den Touren (Wikimedia Commons) wurden ausprobiert und auf Wunsch wieder entfernt. Es gibt keine Fotos auf den Tourenseiten.
+- Weitere eigene Zeichnungen (weiß, ohne Hintergrund) im Seitenkopf rechts neben der Überschrift, wie beim Profil: Startseite (Spuren, oben rechts im Kopfbereich), Finder Schritt 1 „Standort & Anreise“, Aktuelle Bedingungen (Übersicht und Tourenansicht) und Merkliste. Auf der Startseite liegt ein dunkler Schatten unter der Zeichnung, damit sie auf dem hellen Fels sichtbar bleibt.

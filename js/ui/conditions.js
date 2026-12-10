@@ -113,8 +113,8 @@ export function renderConditions(container, params) {
     const favs = getFavorites().map(getTourById).filter(Boolean);
     container.innerHTML = `
     <div class="page" style="max-width:760px">
-      <div class="eyebrow">Live-Daten</div>
-      <h1>Aktuelle Bedingungen</h1>
+      <div class="page-head"><div><div class="eyebrow">Live-Daten</div>
+      <h1>Aktuelle Bedingungen</h1></div><img class="page-art" src="assets/art-bedingungen.png" alt="" aria-hidden="true" width="446" height="520"></div>
       <p class="muted">Lawinenlage, Wetter und Schnee für den Gipfelbereich einer Tour. Ausschließlich aus offiziellen bzw. dokumentierten Quellen.</p>
       ${tourSelect(null)}
       ${mapHtml()}
@@ -137,8 +137,8 @@ export function renderConditions(container, params) {
   container.innerHTML = `
   <div class="page">
     <a class="back-link" href="#/tour/${tour.id}">${icon('back')} Zur Tour</a>
-    <div class="eyebrow">Aktuelle Bedingungen</div>
-    <h1 style="margin-bottom:4px">${esc(tour.name)}</h1>
+    <div class="page-head"><div><div class="eyebrow">Aktuelle Bedingungen</div>
+    <h1 style="margin-bottom:4px">${esc(tour.name)}</h1></div><img class="page-art" src="assets/art-bedingungen.png" alt="" aria-hidden="true" width="446" height="520"></div>
     <p class="muted" style="margin-bottom:12px">${esc(tour.region)} · Gipfel ${tour.gipfelhoehe} m · Ausgangspunkt ${tour.ausgangspunkt.hoehe} m</p>
     <div style="margin-bottom:18px">${tourSelect(tour.id)}</div>
     <div class="cond-grid">

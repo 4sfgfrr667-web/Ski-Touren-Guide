@@ -25,9 +25,9 @@ export function renderProfile(container) {
 
   container.innerHTML = `
   <div class="page finder">
-    <div class="profile-head">
+    <div class="page-head">
       <div><div class="eyebrow">Persönliches Profil</div><h1>Dein Profil</h1></div>
-      <img class="profile-ski" src="assets/ski-weiss.png" alt="" aria-hidden="true" width="574" height="520">
+      <img class="page-art" src="assets/ski-weiss.png" alt="" aria-hidden="true" width="574" height="520">
     </div>
     <p class="muted">Deine Standardangaben für den Tourenfinder und die Tour des Tages. Gespeichert wird nur in diesem Browser.</p>
 

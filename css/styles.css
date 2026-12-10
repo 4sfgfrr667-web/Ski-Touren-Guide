@@ -595,7 +595,12 @@ h1, h2, h3 { overflow-wrap: anywhere; hyphens: auto; }
 .tag-art { display: flex; align-items: center; justify-content: center; background: var(--green-100); }
 .tag-art > img { height: 100%; width: auto; max-width: 100%; object-fit: contain; padding: 16px; box-sizing: border-box; display: block; }
 
-/* Profil: Kopfbereich mit Ski-Zeichnung rechts neben der Überschrift (weiß wie die Schrift, ohne Hintergrund) */
-.profile-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
-.profile-head h1 { margin: 0; }
-.profile-ski { height: clamp(104px, 30vw, 150px); width: auto; flex: none; display: block; margin-bottom: -2px; opacity: .95; }
+/* Seitenkopf mit Zeichnung rechts neben der Überschrift (weiß wie die Schrift, ohne Hintergrund) */
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.page-head h1 { margin: 0; }
+.page-head > :first-child { min-width: 0; }
+.page-art { height: clamp(104px, 30vw, 150px); width: auto; flex: none; display: block; margin-bottom: -2px; opacity: .95; }
+
+/* Startseite: Spuren-Zeichnung oben rechts im Kopfbereich */
+.hero-art-img { position: absolute; z-index: 1; top: 14px; right: max(var(--page-pad), calc((100vw - 1080px) / 2 + var(--page-pad))); height: clamp(190px, 52vw, 230px); width: auto; opacity: .95; pointer-events: none; filter: drop-shadow(0 0 3px rgba(10, 22, 40, .8)); }
+@media (max-width: 759px) { .hero-inner > p { padding-right: 46px; } }
