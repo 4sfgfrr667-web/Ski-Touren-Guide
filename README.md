@@ -34,5 +34,3 @@ Im Tourenfinder kann ein Sprachmodell (Claude Haiku 5.5) einen Freitext-Wunsch i
 ## Bildnachweis
 
 Das Hintergrundfoto der Startseite (`assets/startseite.jpg`), die Zeichnung des Skifahrers (App-Symbol und Logo in der Kopfzeile), die Zeichnung der Tourengeher (`assets/tourengeher.png`, Tour des Tages) und die Ski-Zeichnung (`assets/ski-weiss.png`, Überschrift im Profil) stammen von Ferdinand Bachmair (eigene Werke, alle Rechte beim Autor).
-
-Die Fotos auf den Tourenseiten stammen aus Wikimedia Commons (freie Lizenzen). Urheber, Lizenz und Link stehen unter jedem Foto, siehe `docs/04_Datenmodell.md`, Kapitel 4.10.

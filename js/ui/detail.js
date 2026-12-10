@@ -11,7 +11,6 @@ import {
   formatDuration, formatMinutes, COUNTRY, LEVEL_TEXT, DESCENT_TEXT, CROWD_TEXT, NO_DATA, isSourced, dataBadge, safeUrl,
 } from './components.js';
 import { getTourById, getStartorte, getTrack } from '../data/tourRepository.js';
-import { getTourPhoto } from '../services/photo.js';
 import { getSearch, hasSearch } from '../store/preferences.js';
 import { resolveStart } from '../logic/search.js';
 import { estimateTravelMinutes } from '../logic/travel.js';
@@ -65,7 +64,7 @@ export function renderDetail(container, params) {
   container.innerHTML = `
   <div class="page">
     <a class="back-link" href="${hasSearch() ? '#/ergebnisse' : '#/'}">${icon('back')} ${hasSearch() ? 'Zu den Ergebnissen' : 'Zur Startseite'}</a>
-    <div class="detail-hero" id="detail-hero">${mountainArt(tour.id, { height: 450 })}${favButton(tour.id)}</div>
+    <div class="detail-hero">${mountainArt(tour.id, { height: 450 })}${favButton(tour.id)}</div>
 
     <div class="detail-head">
       <div>
@@ -125,7 +124,6 @@ export function renderDetail(container, params) {
   </div>`;
 
   bindFavButtons(container);
-  showPhoto(container, tour);
   drawMap(tour);
 }
 
@@ -159,25 +157,5 @@ function drawMap(tour) {
     map.fitBounds(line.getBounds(), { padding: [30, 30] });
     const note = document.getElementById('map-note');
     if (note) note.textContent = 'Orange: Spurverlauf laut Quelle (vereinfacht auf ca. 10 m). Die Spur im Gelände richtet sich nach den aktuellen Verhältnissen.';
-  });
-}
-
-/** Foto aus Wikimedia Commons über die gezeichnete Landschaft legen, sobald eines gefunden und geladen ist. */
-function showPhoto(container, tour) {
-  const hero = container.querySelector('#detail-hero');
-  if (!hero) return;
-  getTourPhoto(tour).then((photo) => {
-    if (!photo || !hero.isConnected) return;
-    const img = new Image();
-    img.onload = () => {
-      if (!hero.isConnected || hero.querySelector('.hero-photo')) return;
-      img.className = 'hero-photo';
-      img.alt = `Foto: ${tour.name}`;
-      hero.insertAdjacentElement('afterbegin', img);
-      hero.insertAdjacentHTML('beforeend', `<div class="photo-credit">Foto${photo.nameHit ? '' : ' aus der Umgebung des Gipfels'}: ${esc(photo.artist)} · ${esc(photo.license)} · <a href="${safeUrl(photo.page)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></div>`);
-    };
-    img.referrerPolicy = 'no-referrer';
-    img.decoding = 'async';
-    img.src = photo.url;
   });
 }

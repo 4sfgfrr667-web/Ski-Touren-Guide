@@ -400,5 +400,5 @@ Das Skript braucht Zugriff auf api3.geo.admin.ch. Die Entwicklungsumgebung der K
 
 - Tour des Tages: statt der gezeichneten Landschaft jetzt die Zeichnung der Tourengeher (transparent, dunkelblaue Tinte auf hellblauem Grund).
 - Kopfzeile: neben „Skitouren-Finder“ steht jetzt das Skifahrer-Bild des App-Symbols.
-- Profil: Ski-Zeichnung neben der Überschrift, weiß und ohne Hintergrund. Ihre Höhe wird aus der verwendeten Schrift gemessen und entspricht der Höhe eines „l“ (`fitSkiToLetter`). Die Striche wurden vor dem Verkleinern verdickt, damit sie bei der kleinen Größe sichtbar bleiben.
-- Tourenseiten: Foto aus Wikimedia Commons mit Quellenangabe (Kapitel 4.10 der Datendokumentation). Der Abruf wurde nur mit nachgebildeten Antworten getestet, weil die Entwicklungsumgebung Commons nicht erreicht. 90 Tests.
+- Profil: Ski-Zeichnung rechts neben der Überschrift, weiß und ohne Hintergrund. Zuerst war sie so hoch wie ein „l“ (ca. 35 px), das war zu klein zum Erkennen. Jetzt ist sie 104–150 px hoch (je nach Bildschirm) und steht im Kopfbereich der Seite.
+- Fotos zu den Touren (Wikimedia Commons) wurden ausprobiert und auf Wunsch wieder entfernt. Es gibt keine Fotos auf den Tourenseiten.

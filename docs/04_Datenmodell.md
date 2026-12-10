@@ -211,18 +211,3 @@ Import mit `tools/import_oeav.py`, gleiche Regeln wie für die Schweiz (Kapitel 
 ## 4.9 Spurverläufe (`data/tracks.json`)
 
 Für jede belegte Tour enthält `data/tracks.json` den Spurverlauf aus der Quelle als Liste von `[Breite, Länge]`, beginnend am Ausgangspunkt. Erzeugt mit `tools/build_tracks.py`: Teilstücke verketten, mit dem Douglas-Peucker-Verfahren auf 10 m Abweichung vereinfachen, in GPS-Koordinaten umrechnen. Für 119 Touren sind das rund 4.800 Punkte (93 KB). Die App lädt die Datei erst, wenn eine Karte geöffnet wird, und zeichnet die Spur orange auf der Tourdetailseite und bei der gewählten Tour unter „Bedingungen“ ein. Nach jedem Import wird das Skript erneut ausgeführt. Beispieltouren haben keine Spur.
-
-
-## 4.10 Fotos zu den Touren (Wikimedia Commons)
-
-Auf der Tourenseite zeigt die App ein Foto aus der Umgebung des Gipfels, wenn eines gefunden wird. Das Foto wird erst beim Öffnen der Seite aus Wikimedia Commons geladen und im Browser zwischengespeichert (`js/services/photo.js`). Es liegt kein Foto im Repository.
-
-| Punkt | Regel |
-|---|---|
-| Suche | Geosuche in 2,5 km Umkreis um den Gipfel (Commons-API, ohne Schlüssel) |
-| Auswahl | nur JPEG ab 1000 px Breite, nur Lizenzen CC BY, CC BY-SA, CC0 und gemeinfrei (keine NC/ND-Lizenzen, keine Einschränkungen), keine Karten, Pläne oder Logos; Fotos mit dem Gipfelnamen im Dateinamen zuerst, sonst das nächstgelegene |
-| Quellenangabe | Urheber, Lizenz und Link zur Commons-Seite unter jedem Foto |
-| Ehrlichkeit | Ohne Gipfelnamen im Dateinamen steht „Foto aus der Umgebung des Gipfels“, denn es zeigt nicht zwingend diesen Berg |
-| Kein Treffer | Es bleibt die gezeichnete Berglandschaft, es wird nichts erfunden |
-| Datenschutz | Beim Laden der Fotos erhält Wikimedia die IP-Adresse des Nutzers (kein Referrer, keine Cookies von uns) |
-| Schutz | Texte aus Commons werden als reiner Text gelesen, Adressen nur von `upload.wikimedia.org` und `commons.wikimedia.org` angenommen |
