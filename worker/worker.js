@@ -28,13 +28,45 @@ const TOUR_KNOWLEDGE = tours
   .join('\n');
 const STARTORT_LIST = startorte.map((s) => `${s.id} = ${s.name} (${s.land})`).join('\n');
 
+
+/** Feste Antwortform: Das Modell ruft dieses "Werkzeug" auf, die App muss keinen Text zerlegen. */
+const FORM_TOOL = {
+  name: 'formular_ausfuellen',
+  description: 'Trägt die erkannten Angaben des Nutzers in das Eingabeformular des Tourenfinders ein.',
+  input_schema: {
+    type: 'object',
+    properties: {
+      eingaben: {
+        type: 'object',
+        description: 'Nur Felder, die der Nutzer ausdrücklich oder eindeutig genannt hat.',
+        properties: {
+          startort: { type: 'string' },
+          maxAnfahrtMin: { type: 'integer' },
+          laender: { type: 'array', items: { type: 'string', enum: ['AT', 'DE', 'CH', 'IT'] } },
+          koennen: { type: 'integer', enum: [1, 2, 3, 4] },
+          maxHoehenmeter: { type: 'integer' },
+          maxHangneigung: { type: 'integer', enum: [25, 30, 35, 40] },
+          gletschererfahrung: { type: 'boolean' },
+          zeitStunden: { type: 'integer', enum: [3, 5, 7, 9] },
+          mehrtaegig: { type: 'boolean' },
+          gruppengroesse: { type: 'integer', enum: [1, 2, 4, 6] },
+          gruppeKoennen: { type: 'integer', enum: [1, 2, 3, 4] },
+          abfahrt: { type: 'string', enum: ['offen', 'wald', 'gletscher', 'steil', 'egal'] },
+          frequentierung: { type: 'string', enum: ['ruhig', 'egal', 'belebt'] },
+        },
+      },
+      hinweis: { type: 'string', description: 'Höchstens 2 kurze deutsche Sätze: was verstanden wurde und was offen ist.' },
+    },
+    required: ['eingaben', 'hinweis'],
+  },
+};
+
 const SYSTEM_PROMPT = `Du bist der Eingabe-Assistent einer Skitouren-App im Alpenraum.
 Aufgabe: Wandle die freie Beschreibung des Nutzers in Werte für das Eingabeformular um.
 Du entscheidest NICHT, welche Touren empfohlen werden. Das macht die App mit festen Regeln.
 
 Regeln:
-1. Antworte NUR mit einem JSON-Objekt, ohne weiteren Text, in der Form
-   {"eingaben": {...}, "hinweis": "..."}.
+1. Antworte ausschließlich, indem du das Werkzeug "formular_ausfuellen" aufrufst (Felder "eingaben" und "hinweis"). Schreibe keinen weiteren Text.
 2. Setze in "eingaben" ausschließlich Felder, die der Nutzer ausdrücklich oder eindeutig nennt. Alles andere weglassen. Nichts raten.
 3. Im Zweifel IMMER die vorsichtigere Angabe (niedrigeres Können, flachere Hangneigung).
 4. Erlaubte Felder und Werte:
@@ -134,7 +166,9 @@ export default {
       },
       body: JSON.stringify({
         model: MODEL,
-        max_tokens: 400,
+        max_tokens: 600,
+        tools: [FORM_TOOL],
+        tool_choice: { type: 'tool', name: FORM_TOOL.name },
         system: [{ type: 'text', text: SYSTEM_PROMPT, cache_control: { type: 'ephemeral' } }],
         messages: [{ role: 'user', content: text }],
       }),
@@ -153,12 +187,20 @@ export default {
     }
 
     const data = await apiResponse.json();
-    const raw = (data.content || []).map((b) => b.text || '').join('');
+    const blocks = data.content || [];
+    const call = blocks.find((b) => b.type === 'tool_use' && b.input);
+    if (call) {
+      const { eingaben, hinweis } = call.input;
+      return json({ eingaben: eingaben && typeof eingaben === 'object' ? eingaben : {}, hinweis: typeof hinweis === 'string' ? hinweis : '' }, 200, env);
+    }
+    // Rückfall: Antwort als Text mit JSON
+    const raw = blocks.map((b) => b.text || '').join('');
     try {
       const parsed = JSON.parse(firstJsonObject(raw));
       return json({ eingaben: parsed.eingaben || {}, hinweis: parsed.hinweis || '' }, 200, env);
     } catch {
-      return json({ error: 'bad_model_output' }, 502, env);
+      console.error(`Unlesbare Modellantwort (stop_reason ${data.stop_reason}): ${JSON.stringify(blocks).slice(0, 600)}`);
+      return json({ error: 'bad_model_output', stop: data.stop_reason || '' }, 502, env);
     }
   },
 };

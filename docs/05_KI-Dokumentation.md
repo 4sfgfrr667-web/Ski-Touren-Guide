@@ -136,3 +136,8 @@ Nur der eingegebene Freitext (max. 500 Zeichen) wird an den Proxy und an Anthrop
 ### Weitere mögliche Erweiterung
 
 Ein Sprachmodell könnte den Lawinenlagebericht in einfacher Sprache zusammenfassen. Auch dann gilt: Es darf nur formulieren, nicht entscheiden, und der Originalbericht bleibt sichtbar.
+
+
+## Nachtrag: feste Antwortform (Dezember 2026)
+
+Der Proxy erzwingt, dass das Modell das Werkzeug `formular_ausfuellen` aufruft. Das Schema (`FORM_TOOL` in `worker/worker.js`) legt die erlaubten Felder und Werte fest. Dadurch entfällt das Zerlegen von Freitext-Antworten, die Prüfung in `aiSanitize.js` bleibt als zweite Sicherung bestehen.

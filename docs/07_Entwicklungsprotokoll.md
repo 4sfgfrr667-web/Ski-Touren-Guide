@@ -392,3 +392,4 @@ Das Skript braucht Zugriff auf api3.geo.admin.ch. Die Entwicklungsumgebung der K
 - Gespeicherte Merklisten mit entfernten Touren werden von der App bereits beim Lesen bereinigt (Phase 13).
 - Startseite: eigenes Foto als halbtransparenter Hintergrund (`assets/startseite.jpg`).
 - KI-Assistent: Der Proxy meldet bei einem Fehler der Claude-API jetzt Status und Fehlertyp (ohne Schlüssel, ohne Nutzertext) und schreibt Details ins Log (`wrangler tail`). Die App hängt den Fehlercode an die Meldung an. Neuer Test, jetzt 84 Tests.
+- KI-Assistent: Der Proxy lieferte `bad_model_output`, weil die Antwort des Modells als Text nicht lesbar war. Der Proxy erzwingt jetzt einen Werkzeugaufruf (`tool_choice`, Schema mit erlaubten Werten); die Antwort kommt dadurch als fertige Struktur und muss nicht mehr als Text zerlegt werden. Der alte Textweg bleibt als Rückfall, bei Fehlschlag steht die Modellantwort im Log (`wrangler tail`).
