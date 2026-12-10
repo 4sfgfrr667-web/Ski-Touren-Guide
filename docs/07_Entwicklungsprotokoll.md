@@ -395,3 +395,10 @@ Das Skript braucht Zugriff auf api3.geo.admin.ch. Die Entwicklungsumgebung der K
 - KI-Assistent: Der Proxy lieferte `bad_model_output`, weil die Antwort des Modells als Text nicht lesbar war. Der Proxy erzwingt jetzt einen Werkzeugaufruf (`tool_choice`, Schema mit erlaubten Werten); die Antwort kommt dadurch als fertige Struktur und muss nicht mehr als Text zerlegt werden. Der alte Textweg bleibt als Rückfall, bei Fehlschlag steht die Modellantwort im Log (`wrangler tail`).
 - KI-Empfehlung: neuer Proxy-Weg `/recommend`. Die KI wählt aus den 5 bestbewerteten, regelbasiert zulässigen Touren 1–3 aus und begründet sie. Erfundene Touren werden im Proxy und in der App verworfen (`sanitizeRecommendation`). Der Assistent übersetzt Stimmungswörter („chillig“) jetzt vorsichtig in Werte und nennt die Annahme. 86 Tests.
 - Phase 15 (zweite Fehlersuche): 7 Fehler behoben, siehe Test-Dokumentation. Proxy-Tests liegen jetzt im Repo (`node worker/worker.test.mjs`). Kostenangaben im Business Case an die tatsächliche Promptgröße angepasst (Assistent ca. 5.800 Token ein).
+
+## Phase 16 – Design: eigene Zeichnungen und Berg-Fotos
+
+- Tour des Tages: statt der gezeichneten Landschaft jetzt die Zeichnung der Tourengeher (transparent, dunkelblaue Tinte auf hellblauem Grund).
+- Kopfzeile: neben „Skitouren-Finder“ steht jetzt das Skifahrer-Bild des App-Symbols.
+- Profil: Ski-Zeichnung neben der Überschrift, weiß und ohne Hintergrund. Ihre Höhe wird aus der verwendeten Schrift gemessen und entspricht der Höhe eines „l“ (`fitSkiToLetter`). Die Striche wurden vor dem Verkleinern verdickt, damit sie bei der kleinen Größe sichtbar bleiben.
+- Tourenseiten: Foto aus Wikimedia Commons mit Quellenangabe (Kapitel 4.10 der Datendokumentation). Der Abruf wurde nur mit nachgebildeten Antworten getestet, weil die Entwicklungsumgebung Commons nicht erreicht. 90 Tests.

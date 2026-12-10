@@ -26,7 +26,7 @@ export function renderProfile(container) {
   container.innerHTML = `
   <div class="page finder">
     <div class="eyebrow">Persönliches Profil</div>
-    <h1>Dein Profil</h1>
+    <h1>Dein Profil<img class="h-ski" src="assets/ski-weiss.png" alt="" aria-hidden="true" width="164" height="176"></h1>
     <p class="muted">Deine Standardangaben für den Tourenfinder und die Tour des Tages. Gespeichert wird nur in diesem Browser.</p>
 
     <div class="quick-grid" style="grid-template-columns:repeat(2,1fr)">
@@ -49,6 +49,7 @@ export function renderProfile(container) {
       <button class="btn btn-ghost" id="profile-clear">Alle lokalen Daten löschen</button>
     </section>
   </div>`;
+  fitSkiToLetter(container.querySelector('h1 .h-ski'));
 
   // Im Profil keine GPS-Option: ein fester Heimatort ist hier sinnvoller
   container.querySelector('option[value="gps"]')?.remove();
@@ -96,4 +97,21 @@ export function renderProfile(container) {
       renderProfile(container);
     }
   });
+}
+
+/**
+ * Die Ski-Zeichnung in der Überschrift soll so hoch sein wie ein "l" der Schrift
+ * (Skispitze oben = Oberkante des l, Skienden unten = Grundlinie). Die Höhe wird aus der
+ * tatsächlich verwendeten Schrift gemessen, damit es mit Century Gothic und mit
+ * Ersatzschriften stimmt. Ohne Messung gilt der CSS-Wert (0,74 em).
+ */
+export function fitSkiToLetter(img) {
+  if (!img || !img.parentElement) return;
+  try {
+    const cs = getComputedStyle(img.parentElement);
+    const ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const ascent = ctx.measureText('l').actualBoundingBoxAscent;
+    if (Number.isFinite(ascent) && ascent > 4) img.style.height = `${ascent.toFixed(2)}px`;
+  } catch { /* Messung nicht möglich: CSS-Höhe bleibt */ }
 }

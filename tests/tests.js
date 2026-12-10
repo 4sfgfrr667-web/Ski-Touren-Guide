@@ -28,6 +28,7 @@ import { addRoute, matchRoute } from '../js/router.js';
 import { DEFAULT_PREFERENCES, cleanPreferences } from '../js/store/preferences.js';
 import { safeUrl } from '../js/ui/components.js';
 import { askAssistant, askRecommendation } from '../js/services/ai.js';
+import { plainText, summitName, licenseAllowed, pickPhoto, getTourPhoto } from '../js/services/photo.js';
 
 /* ---------------- Mini-Testumgebung ---------------- */
 const groups = [];
@@ -502,6 +503,61 @@ group('Regression: Fehler aus der Fehlersuche', () => {
         ok(!/Cannot read|undefined|Unexpected/.test(r.grund), r.grund);
       }
     } finally { window.fetch = realFetch; }
+  });
+  const commonsPage = (title, over = {}, index = 1) => ({ title, index, imageinfo: [{
+    mime: 'image/jpeg', width: 3000, height: 2000, thumburl: 'https://upload.wikimedia.org/x/' + encodeURIComponent(title), descriptionurl: 'https://commons.wikimedia.org/wiki/' + encodeURIComponent(title),
+    extmetadata: { Artist: { value: '<a href="https://x">Max <b>Muster</b></a>' }, LicenseShortName: { value: 'CC BY-SA 4.0' } }, ...over }] });
+  test('Fotos: Lizenzen, Gipfelname und Text aus HTML', () => {
+    ['CC BY 4.0', 'CC BY-SA 3.0', 'CC BY-SA 2.5 CH', 'CC0', 'Public domain', 'PD-old'].forEach((l) => ok(licenseAllowed(l), l));
+    ['CC BY-NC 2.0', 'CC BY-ND 4.0', 'GFDL', 'All rights reserved', '', null].forEach((l) => ok(!licenseAllowed(l), String(l)));
+    eq(summitName('Heimgarten (von Ohlstadt)'), 'heimgarten');
+    eq(summitName('Flüela Schwarzhorn'), 'flueela schwarzhorn');
+    eq(plainText('<a href="x">Max <b>Muster</b></a><img src=x onerror=window.__fotoXss=1>'), 'Max Muster');
+    ok(!window.__fotoXss);
+  });
+  test('Fotos: Auswahl nach Gipfelname, Entfernung und Regeln', () => {
+    const tour = { id: 't', name: 'Schwarzhorn' };
+    const resp = (...pages) => ({ query: { pages: Object.fromEntries(pages.map((p, i) => [i, p])) } });
+    eq(pickPhoto(resp(commonsPage('File:Hütte.jpg', {}, 1), commonsPage('File:Schwarzhorn Nordseite.jpg', {}, 5)), tour).title, 'Schwarzhorn Nordseite.jpg');
+    eq(pickPhoto(resp(commonsPage('File:A.jpg', {}, 3), commonsPage('File:B.jpg', {}, 1)), tour).title, 'B.jpg');
+    eq(pickPhoto(resp(commonsPage('File:A.jpg', {}, 1)), tour).nameHit, false);
+    const nope = [
+      commonsPage('File:Karte Schwarzhorn.jpg'), commonsPage('File:x.png', { mime: 'image/png' }), commonsPage('File:klein.jpg', { width: 640 }),
+      commonsPage('File:nc.jpg', { extmetadata: { LicenseShortName: { value: 'CC BY-NC 4.0' } } }),
+      commonsPage('File:ns.jpg', { extmetadata: { LicenseShortName: { value: 'CC BY 4.0' }, Restrictions: { value: 'personality' } } }),
+      commonsPage('File:fremd.jpg', { thumburl: 'https://evil.example/a.jpg' }), commonsPage('File:fremd2.jpg', { descriptionurl: 'javascript:alert(1)' }),
+    ];
+    eq(pickPhoto(resp(...nope), tour), null);
+    [null, {}, { query: {} }, { query: { pages: 'x' } }, { query: { pages: { 1: null, 2: { title: 5 } } } }].forEach((r) => eq(pickPhoto(r, tour), null));
+    eq(pickPhoto(resp(commonsPage('File:Z.jpg', { extmetadata: { LicenseShortName: { value: 'CC BY 4.0' }, Artist: { value: '<script>alert(1)</script>' } } })), tour).artist, 'unbekannt');
+  });
+  test('Fotos: Abruf mit Zwischenspeicher, Fehler werfen nicht', async () => {
+    const realFetch = window.fetch;
+    const saved = localStorage.getItem('skitouren-guide/fotos-v1');
+    localStorage.removeItem('skitouren-guide/fotos-v1');
+    const tour = { id: 'foto-test', name: 'Schwarzhorn', koordinaten: { lat: 46.7, lon: 9.9 } };
+    try {
+      let calls = 0; let url = '';
+      window.fetch = async (u) => { calls++; url = String(u); return { ok: true, json: async () => ({ query: { pages: { 1: commonsPage('File:Schwarzhorn.jpg') } } }) }; };
+      eq((await getTourPhoto(tour)).license, 'CC BY-SA 4.0');
+      await getTourPhoto(tour);
+      eq(calls, 1);
+      ok(url.includes('ggscoord=46.7%7C9.9') && url.includes('origin=*') && url.includes('ggsradius=2500'), url);
+      window.fetch = async () => { throw new TypeError('offline'); };
+      eq(await getTourPhoto({ ...tour, id: 'foto-test-2' }), null);
+      window.fetch = async () => ({ ok: false, status: 500 });
+      eq(await getTourPhoto({ ...tour, id: 'foto-test-3' }), null);
+      calls = 0; window.fetch = async () => { calls++; return { ok: true, json: async () => ({}) }; };
+      eq(await getTourPhoto({ ...tour, id: 'foto-test-4' }), null); await getTourPhoto({ ...tour, id: 'foto-test-4' });
+      eq(calls, 1); // "nichts gefunden" wird gemerkt, Fehler nicht
+      eq(await getTourPhoto({ id: 'x', name: 'y' }), null);
+      localStorage.setItem('skitouren-guide/fotos-v1', JSON.stringify({ 'foto-test': { url: 'https://evil.example/a.jpg', page: 'x', artist: 'a', license: 'l', ts: Date.now() } }));
+      calls = 0; window.fetch = async () => { calls++; return { ok: true, json: async () => ({}) }; };
+      await getTourPhoto(tour); eq(calls, 1); // manipulierter Zwischenspeicher wird verworfen
+    } finally {
+      window.fetch = realFetch;
+      if (saved === null) localStorage.removeItem('skitouren-guide/fotos-v1'); else localStorage.setItem('skitouren-guide/fotos-v1', saved);
+    }
   });
   test('KI-Empfehlung: nur Touren aus der Kandidatenliste, höchstens 3, keine Dubletten, Texte begrenzt', () => {
     const raw = { auswahl: [{ id: 'a', begruendung: 'x'.repeat(900) }, { id: 'erfunden', begruendung: 'y' }, { id: 'a', begruendung: 'doppelt' },

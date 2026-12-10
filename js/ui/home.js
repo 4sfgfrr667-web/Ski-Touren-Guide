@@ -70,7 +70,7 @@ function tourOfDayHtml(start) {
         <h2>Tour des Tages</h2></div>
         ${hasProfile() ? '<span class="chip">passend zu deinem Profil</span>' : ''}</div>
       <a class="card feature-day tour-card" href="#/tour/${tour.id}">
-        <div class="tour-card-art">${mountainArt(tour.id + '-tag', { height: 450 })}${favButton(tour.id)}</div>
+        <div class="tour-card-art tag-art"><img src="assets/tourengeher.png" alt="Zeichnung: drei Tourengeher steigen zu einem Gipfel auf" width="1020" height="1063" loading="lazy">${favButton(tour.id)}</div>
         <div class="tour-card-body" style="padding:22px">
           <div class="chips"><span class="chip chip-orange">${icon('sun')} Tour des Tages</span><span class="chip">${esc(COUNTRY[tour.land])}</span></div>
           <h3 style="font-size:1.6rem;margin:4px 0 0">${esc(tour.name)}</h3>
