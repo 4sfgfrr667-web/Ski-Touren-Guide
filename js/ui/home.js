@@ -28,7 +28,7 @@ export function renderHome(container) {
     <div class="hero-inner stagger">
       <div class="eyebrow">Skitouren im Alpenraum</div>
       <h1>Finde die Tour, die zu dir passt.</h1>
-      <p>Fünf kurze Fragen zu Können, Zeit und Gruppe. Danach bekommst du passende Touren, nachvollziehbar bewertet und mit aktueller Lawinenlage.</p>
+      <p>Ein paar kurze Fragen zu Können, Zeit und Gruppe. Anschließend bekommst du passende Touren, nachvollziehbar bewertet und mit aktueller Lawinenlage.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#/finder/1">${icon('compass')} Tourenfinder starten</a>
         ${hasSearch() ? `<a class="btn btn-ghost" href="#/ergebnisse">Letzte Ergebnisse</a>` : ''}
