@@ -4,7 +4,7 @@ Die Qualität der App wird auf drei Ebenen geprüft:
 
 | Ebene | Was wird geprüft? | Wie? |
 |---|---|---|
-| 1. Automatische Tests | Logik, Datenbank, Datendienste, Router | Testseite `tests/index.html` (67 Tests) |
+| 1. Automatische Tests | Logik, Datenbank, Datendienste, Router | Testseite `tests/index.html` (87 Tests) |
 | 2. Manuelle Funktionstests | Bedienabläufe aller Seiten | im Browser, nach jeder Phase |
 | 3. Darstellungstests | Mobile-First, Tablet, Desktop | Browser mit 375 / 768 / 1280 px Breite |
 
@@ -31,7 +31,7 @@ function eq(actual, expected, msg = '') {
 
 | Gruppe | Anzahl | Beispiele für geprüfte Aussagen |
 |---|---:|---|
-| Tourendatenbank | 10 | genau 20 Touren, eindeutige IDs, alle Pflichtfelder, **jede Tour als nicht verifiziert gekennzeichnet**, gültige Wertebereiche, Koordinaten im Alpenraum, Höhenmeter plausibel (± 10 % zur Höhendifferenz), Lawinenregion vorhanden |
+| Tourendatenbank | 10 | mindestens 20 Touren (aktuell 137), eindeutige IDs, alle Pflichtfelder, **jede Tour mit Quelle und Datenstatus**, gültige Wertebereiche, Koordinaten im Alpenraum, Höhenmeter plausibel (± 10 % zur Höhendifferenz), Lawinenregion vorhanden |
 | Anfahrtsschätzung | 4 | Abstand eines Punktes zu sich selbst = 0, Innsbruck–München ≈ 97 km, Formel korrekt, ohne Startort keine erfundene Anfahrt |
 | Ausschlussfilter | 12 | Gletscher nur mit Erfahrung, Toleranzgrenzen genau an der Kante (z. B. 1300 Hm erlaubt, 1301 nicht), Gruppe richtet sich nach dem Schwächsten |
 | Matching | 13 | Gewichte = 100, perfekte Tour = 100 %, **Rechenbeispiel der Doku = 94,1 %**, Teilwerte immer zwischen 0 und 1, Sortierungen, ein Anfänger ohne Gletschererfahrung bekommt nie eine Gletschertour |
@@ -59,7 +59,8 @@ So lässt sich die Anforderung „niemals Daten erfinden“ automatisch und wied
 
 | Datum | Ergebnis |
 |---|---|
-| 07.12.2026 | **61 von 61 Tests bestanden** |
+| 07.12.2026 | 61 von 61 Tests bestanden (Stand Phase 5) |
+| 10.12.2026 | **87 von 87 Tests bestanden** (Stand nach Phase 16) |
 
 ## 6.2 Manuelle Funktionstests (07.12.2026)
 

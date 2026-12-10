@@ -35,8 +35,8 @@ Jede Tour ist ein JSON-Objekt. Beispiel (gekürzt):
   "gletscher": false,
   "koordinaten": { "lat": 47.2203, "lon": 11.5478 },
   "lawinenregion": { "id": "AT-07-15", "warndienst": "AT-07" },
-  "beschreibung": "Beispielbeschreibung: …",
-  "datenstatus": { "verifiziert": false, "art": "Beispieldaten", "hinweis": "…", "erstellt": "2026-12-07" }
+  "beschreibung": "Aus den Feldern abgeleitete Beschreibung …",
+  "datenstatus": { "verifiziert": true, "art": "Offene Daten", "hinweis": "…", "erstellt": "2026-12-07", "quelle": { "name": "…", "lizenz": "…", "link": "…" } }
 }
 ```
 
@@ -64,18 +64,18 @@ Jede Tour ist ein JSON-Objekt. Beispiel (gekürzt):
 | `koordinaten` | Objekt | ungefährer Gipfelpunkt (WGS84) | |
 | `lawinenregion` | Objekt | offizielle EAWS-Mikroregion des Gipfels (siehe 4.2) | |
 | `beschreibung` | Text | allgemeine, aus den Feldern abgeleitete Beschreibung | |
-| `datenstatus` | Objekt | **Kennzeichnung als nicht verifizierte Beispieldaten** | |
+| `datenstatus` | Objekt | Herkunft der Werte: `verifiziert`, `art` („Offene Daten“), `quelle` (Name, Lizenz, Link) und `felder` (Herkunft je Feld) | |
 
-**Anfahrtszeit:** Sie ist **kein** gespeichertes Feld, weil sie vom Startort des Nutzers abhängt. Die App berechnet sie bei jeder Suche neu (`js/logic/travel.js`) und kennzeichnet sie als **simuliert**.
+**Anfahrtszeit:** Sie ist **kein** gespeichertes Feld, weil sie vom Startort des Nutzers abhängt. Die App berechnet sie bei jeder Suche neu (`js/logic/travel.js`) und kennzeichnet sie als **geschätzt/simuliert**.
 
-### Umgang mit nicht verifizierten Daten
+### Umgang mit der Datenherkunft
 
-1. Jede Tour trägt `"datenstatus": { "verifiziert": false, "art": "Beispieldaten" }`.
-2. Die App zeigt auf der Detailseite einen Hinweis und markiert jeden Wert mit dem Etikett **BEISPIELWERT**.
+1. Jede Tour trägt `"datenstatus": { "verifiziert": true, "art": "Offene Daten", "quelle": {…}, "felder": {…} }`. Seit Phase 14 gibt es keine Beispieltouren mehr.
+2. Die Detailseite nennt die Quelle samt Lizenz und markiert abgeleitete Werte als **berechnet** oder **geschätzt**. Fehlt ein Wert in der Quelle (z. B. Andrang), steht dort „keine Angabe in der Quelle“. Der Code enthält weiterhin ein Etikett „Beispielwert“ für Touren ohne Quelle; es wird mit den aktuellen Daten nicht mehr angezeigt.
 3. Die Beschreibungen enthalten **keine erfundenen Routendetails** (Wegpunkte, Hütten, Schlüsselstellen). Sie werden ausschließlich aus den strukturierten Feldern zusammengesetzt und verweisen auf aktuelle Fachliteratur.
-4. Die Gipfelnamen sind real (damit die Zuordnung zu echten Lawinenregionen möglich ist), die Zahlenwerte sind aber gerundete Schätzungen und **ausdrücklich nicht als Tatsachen ausgegeben**.
+4. Höhenwerte, Steilheit und Exposition sind aus Höhenmodellen berechnet, die Dauer ist eine Faustformel. Sie sind Näherungen und **kein Ersatz für Tourenführer und Lawinenlagebericht**.
 
-**Verteilung der 20 Beispieltouren:** 9 × Österreich, 4 × Deutschland, 4 × Schweiz, 3 × Italien. Technische Stufe 1: 6, Stufe 2: 10, Stufe 3: 4. Gletschertouren: 4. Mehrtägig: 3.
+**Verteilung der 137 Touren:** 49 × Schweiz, 40 × Österreich, 30 × Italien (Südtirol), 18 × Deutschland (Bayern). Technische Stufe 1: 39, Stufe 2: 53, Stufe 3: 29, Stufe 4: 16. Gletschertouren: 19. Mehrtägig: 0.
 
 ## 4.2 Zuordnung zur Lawinenregion
 
@@ -85,7 +85,7 @@ Lawinenlageberichte gelten für kleine **Mikroregionen** (z. B. `AT-07-14-03` = 
 2. prüft für jeden Gipfelpunkt, in welchem Umriss er liegt (**Punkt-in-Polygon-Test**: Man zieht gedanklich eine Linie vom Punkt nach rechts und zählt, wie oft sie die Grenze schneidet; bei einer ungeraden Zahl liegt der Punkt innen),
 3. schreibt das Ergebnis ins Feld `lawinenregion`.
 
-Ergebnis vom 07.12.2026: Alle 20 Touren wurden einer Region zugeordnet, und alle 20 Regionen kommen im Lagebericht des Tages vor.
+Ergebnis vom 07.12.2026 (damals 20 Touren): Alle Touren wurden einer Region zugeordnet, und alle Regionen kamen im Lagebericht des Tages vor. Für die 137 Touren der App wird die Zuordnung beim Import mit demselben Verfahren berechnet.
 
 ## 4.3 Startort (`data/startorte.json`)
 
@@ -114,7 +114,7 @@ Siehe Kapitel 2 und Phase 4 im Entwicklungsprotokoll. Lawinen- und Wetterdaten w
 
 ## 4.6 Echte Routen (`data/routen_ch.json`)
 
-Neben den 20 Beispieltouren gibt es eine Datenbank mit **echten Routen**. Sie wird aus den Rohdaten von [skitourenguru/Routes](https://github.com/skitourenguru/Routes) erzeugt (`tools/import_routes.py`).
+Neben den 137 Touren der App gibt es eine Datenbank mit **echten Routen**. Sie wird aus den Rohdaten von [skitourenguru/Routes](https://github.com/skitourenguru/Routes) erzeugt (`tools/import_routes.py`).
 
 | Datei | Inhalt |
 |---|---|

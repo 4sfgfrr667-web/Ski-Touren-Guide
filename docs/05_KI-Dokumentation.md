@@ -14,7 +14,7 @@ Dieses Kapitel beschreibt, **welche Rolle Künstliche Intelligenz (KI)** im Proj
 | Merkmal | Wert |
 |---|---|
 | Werkzeug | Claude Code (Desktop-App, „Code“-Bereich) |
-| Sprachmodell | Claude Opus 5.5 (Anthropic) |
+| Sprachmodell | Claude Opus 5.5, in der Schlussphase Claude Sonnet 5.5 (Anthropic) |
 | Arbeitsweise | Das Modell liest und schreibt Dateien im Projektordner, führt Befehle aus (z. B. Testserver starten, `git commit`) und prüft die App in einem eingebauten Browser. |
 | Zeitraum | ab 07.12.2026 |
 
@@ -26,12 +26,12 @@ Dieses Kapitel beschreibt, **welche Rolle Künstliche Intelligenz (KI)** im Proj
 | Anforderungen an Datenehrlichkeit („keine erfundenen Daten“) | ✔ legt fest | setzt um, prüft |
 | Auswahl der Datenquellen | gibt Quellen vor (Lawinen.report, SLF, GeoSphere) | prüft die Erreichbarkeit der Schnittstellen, schlägt Ergänzung (Open-Meteo) vor |
 | Architektur, Code, Tests | prüft, fragt nach, entscheidet | schlägt vor und schreibt |
-| Beispieltouren | fordert „realistisch, aber gekennzeichnet“ | erstellt 20 Touren mit gerundeten Schätzwerten |
+| Tourendaten | fordert „realistisch, aber gekennzeichnet“, später „nur echte Touren mit echten Daten“ | erstellte zuerst 20 gekennzeichnete Beispieltouren, ersetzt sie später durch 137 Touren aus offenen Datensätzen |
 | Dokumentation | gibt Gliederung vor | schreibt und aktualisiert nach jeder Phase |
 
 ### Grenzen und Risiken der KI-Unterstützung
 
-- **Halluzinationen:** Sprachmodelle können plausibel klingende, aber falsche Fakten erzeugen. Deshalb sind **alle Tourendaten als nicht verifizierte Beispieldaten gekennzeichnet** (Feld `datenstatus` in jeder Tour, Hinweis-Banner in der App). Die Werte (Höhenmeter, Dauer, Hangneigung …) sind gerundete Schätzungen des Modells und wurden **nicht** mit einem Tourenführer abgeglichen.
+- **Halluzinationen:** Sprachmodelle können plausibel klingende, aber falsche Fakten erzeugen. Deshalb stammen die Tourendaten **nicht vom Sprachmodell**, sondern aus offenen Datensätzen (swisstopo/SAC, ÖAV/AVS/DAV). Jede Tour trägt Quelle und Lizenz im Feld `datenstatus`. Die ersten 20 Beispieltouren (Phase 1) waren vom Modell erzeugt und gekennzeichnet; sie wurden in Phase 14 vollständig entfernt. Höhen, Steilheit und Exposition sind berechnet, die Dauer ist eine Faustformel, und nichts davon wurde mit einem Tourenführer abgeglichen.
 - **Live-Daten werden nicht von der KI erzeugt.** Lawinen- und Wetterdaten lädt die App zur Laufzeit direkt von den offiziellen Servern. Die KI hat nur den Code geschrieben, der diese Daten abholt und anzeigt.
 - **Nachprüfbarkeit:** Jeder Entwicklungsschritt ist als eigener Git-Commit gespeichert und im [Entwicklungsprotokoll](07_Entwicklungsprotokoll.md) beschrieben.
 
@@ -103,7 +103,7 @@ Die App enthält seit Phase 6 einen **KI-Assistenten** (Claude Haiku 5.5, Anthro
 | Merkmal | Wert |
 |---|---|
 | Aufgabe | Freitext („zu zweit, Anfänger, ruhig, bei Innsbruck, max. 4 Stunden“) in die Felder des Tourenfinders umwandeln |
-| Modell | `claude-haiku-5-5` (günstigstes Modell, ca. 0,0003 US-$ je Anfrage) |
+| Modell | `claude-haiku-5-5` (günstigstes Modell, ca. 0,0007 US-$ je Assistenten-Anfrage, ca. 0,001 US-$ für Assistent plus Empfehlung) |
 | Eigene Daten | `data/tours.json` (Tourenliste) und `data/startorte.json` werden im Systemprompt mitgegeben, damit Ortsnamen verstanden werden und nur gültige Startorte vorkommen |
 | Aufbau | App (`js/services/ai.js`) → Proxy (`worker/worker.js`, hält den API-Schlüssel) → Claude-API |
 | Absicherung | Antwort läuft durch `js/logic/aiSanitize.js`: unbekannte Felder und ungültige Werte werden verworfen, Zahlen auf erlaubte Stufen gerundet |
@@ -111,7 +111,7 @@ Die App enthält seit Phase 6 einen **KI-Assistenten** (Claude Haiku 5.5, Anthro
 
 ### Systemprompt (Kurzfassung der Regeln)
 
-1. Antworte nur mit JSON `{"eingaben": {...}, "hinweis": "..."}`.
+1. Antworte nur über den Aufruf des Werkzeugs `formular_ausfuellen` (Felder `eingaben` und `hinweis`), ohne weiteren Text.
 2. Setze nur Felder, die der Nutzer ausdrücklich oder eindeutig nennt, sonst weglassen. Nichts raten.
 3. Im Zweifel die vorsichtigere Angabe (niedrigeres Können, flachere Hangneigung).
 4. Nur die erlaubten Felder und Werte des Formulars verwenden.

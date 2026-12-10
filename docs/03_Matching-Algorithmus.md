@@ -7,7 +7,7 @@ Der Matching-Algorithmus beantwortet die Frage: **Wie gut passt Tour X zu Nutzer
 Er arbeitet **regelbasiert** und **zweistufig**:
 
 ```
-Alle 20 Touren
+Alle 137 Touren
      │
      ▼
 ┌──────────────────────────────┐
@@ -138,4 +138,4 @@ Die Ergebnisseite bietet vier Sortierungen (`SORTERS` in `matching.js`): **Beste
 
 - Die Gewichte sind **Expertenschätzungen**, nicht empirisch ermittelt. Eine Nutzerstudie könnte sie überprüfen.
 - Die aktuelle **Lawinenlage fließt bewusst nicht** in den Score ein. Ein Score von 90 % bei Gefahrenstufe 4 wäre irreführend. Stattdessen zeigt die App die Lage getrennt und deutlich an, und die Entscheidung bleibt beim Menschen.
-- Die Ergebnisse sind nur so gut wie die Tourendaten, und diese sind hier **Beispieldaten**.
+- Die Ergebnisse sind nur so gut wie die Tourendaten, und diese stammen aus offenen Routendaten mit **berechneten und geschätzten Werten** (Höhenmodell, Faustformel für die Dauer), nicht aus eigenen Messungen.

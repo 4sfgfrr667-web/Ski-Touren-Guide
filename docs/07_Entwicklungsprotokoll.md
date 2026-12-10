@@ -263,7 +263,7 @@ Nutzt **dieselben Feldbeschreibungen** (`STEPS`) wie der Tourenfinder. Es gibt a
 
 > okay dann machen wir das
 
-(Vorher: Rückfrage zu Kosten, 30 $ API-Guthaben. Mit Haiku 5.5 reichen sie rechnerisch für über 60.000 Anfragen.)
+(Vorher: Rückfrage zu Kosten, 30 $ API-Guthaben. Die damalige Schätzung „über 60.000 Anfragen“ war zu hoch: Der Assistent schickt die ganze Tourenliste mit (ca. 5.800 Token). Korrigiert in Phase 15, jetzt rund 30.000 Nutzungen.)
 
 ### Geänderte Dateien
 
@@ -403,3 +403,12 @@ Das Skript braucht Zugriff auf api3.geo.admin.ch. Die Entwicklungsumgebung der K
 - Profil: Ski-Zeichnung rechts neben der Überschrift, weiß und ohne Hintergrund. Zuerst war sie so hoch wie ein „l“ (ca. 35 px), das war zu klein zum Erkennen. Jetzt ist sie 104–150 px hoch (je nach Bildschirm) und steht im Kopfbereich der Seite.
 - Fotos zu den Touren (Wikimedia Commons) wurden ausprobiert und auf Wunsch wieder entfernt. Es gibt keine Fotos auf den Tourenseiten.
 - Weitere eigene Zeichnungen (weiß, ohne Hintergrund) im Seitenkopf rechts neben der Überschrift, wie beim Profil: Startseite (Spuren, oben rechts im Kopfbereich), Finder Schritt 1 „Standort & Anreise“, Aktuelle Bedingungen (Übersicht und Tourenansicht) und Merkliste. Auf der Startseite liegt ein dunkler Schatten unter der Zeichnung, damit sie auf dem hellen Fels sichtbar bleibt.
+
+## Phase 17 – Abschlussprüfung gegen die Aufgabenstellung (10.12.2026)
+
+- Alle Punkte der Aufgabenstellung (Canvas, Business Case, Live-Demo, Systemarchitektur mit Prompts/Tools/Datenstrukturen/Regeln, Lessons Learned, Skalierung, Quellenangaben) gegen App, Doku und Präsentation geprüft.
+- Veraltete Stellen korrigiert: Datenmodell und KI-Dokumentation sprachen noch von Beispieldaten, KI-Kosten waren an mehreren Stellen mit 0,0003 € statt rund 0,001 € je Nutzung angegeben, Testanzahl und Tourenzahl waren überholt.
+- Lessons Learned um drei Zeilen ergänzt (falsche Formatierung der Modellantwort, vage Wünsche, Kostenschätzung).
+- Neu: [PDF „Prompts, Tools, Datenstrukturen und Regeln“](10_Prompts-Tools-Datenstrukturen-Regeln.pdf) (Antwort auf die Frage der Aufgabenstellung zur Systemarchitektur).
+- Persönliche Namensangaben aus README, Doku und Präsentation entfernt.
+- Tests: 87 von 87 Browser-Tests bestanden.

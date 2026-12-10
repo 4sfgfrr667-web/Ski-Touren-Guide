@@ -17,4 +17,4 @@ Leitet Anfragen der App an die Claude-API weiter. Der API-Schlüssel liegt nur h
 
 ## Kosten
 
-Modell: Claude Haiku 5.5. Eine Anfrage hat ca. 2.000 Token Eingabe (Regeln + Tourenliste) und ca. 150 Token Ausgabe, das sind rund 0,0003 US-$. Die Schutzgrenzen stehen in `worker.js` (6 Anfragen/Minute je IP, 3000/Tag insgesamt).
+Modell: Claude Haiku 5.5. Eine Assistenten-Anfrage hat ca. 5.800 Token Eingabe (Regeln + Tourenliste) und ca. 150 Token Ausgabe, das sind rund 0,0007 US-$. Eine KI-Empfehlung kostet rund 0,00025 US-$. Eine Nutzung mit beidem liegt bei ca. 0,001 US-$. Die Schutzgrenzen stehen in `worker.js` (6 Anfragen/Minute je IP, 3000/Tag insgesamt).

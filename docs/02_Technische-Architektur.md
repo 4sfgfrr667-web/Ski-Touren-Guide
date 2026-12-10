@@ -7,7 +7,7 @@
 | Art der App | **Web-App** (läuft im Browser, auf Handy, Tablet und PC) | Eine Codebasis für alle Geräte, keine App-Store-Hürden. |
 | Sprachen | **HTML, CSS, JavaScript** (ohne Framework) | Die drei Grundsprachen des Webs. HTML = Inhalt/Struktur, CSS = Aussehen, JavaScript = Verhalten/Logik. Ohne Framework (wie React) gibt es keine „Magie“, die man erst erklären müsste. |
 | Module | **ES-Module** (`import` / `export`) | Jede Datei hat genau eine Aufgabe und gibt nur das nach außen, was andere brauchen. So bleibt die Trennung UI / Logik / Daten sichtbar. |
-| Daten | **JSON-Datei** (`data/tours.json`) | JSON ist ein einfaches Textformat für strukturierte Daten, lesbar für Mensch und Maschine. Für 20 Touren braucht es keine Datenbank-Software. |
+| Daten | **JSON-Datei** (`data/tours.json`) | JSON ist ein einfaches Textformat für strukturierte Daten, lesbar für Mensch und Maschine. Für 137 Touren braucht es keine Datenbank-Software. |
 | Speicherung Nutzerdaten | **localStorage** des Browsers | Profil, Merkliste und Packlisten-Haken werden nur auf dem eigenen Gerät gespeichert. Kein Server und kein Login, also auch kein Datenschutzproblem. |
 | Karte | **Leaflet** + OpenStreetMap / OpenTopoMap | Freie, weit verbreitete Kartenbibliothek, wird per CDN geladen. |
 | Live-Daten | direkte Abfragen per `fetch` an offizielle Schnittstellen | Die Quellen erlauben Browser-Zugriffe (CORS), daher braucht es keinen eigenen Server. |

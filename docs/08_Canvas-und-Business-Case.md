@@ -20,7 +20,7 @@ Wer eine Skitour plant, sucht in mehreren Portalen, vergleicht Höhenmeter, Stei
 | **Schlüsselressourcen** | Geprüfte Tourendatenbank; Matching-Regelwerk; Anbindung an Lawinen.report, GeoSphere Austria und Open-Meteo; Sprachmodell (Claude Haiku) über API. |
 | **Schlüsselaktivitäten** | Tourendaten pflegen und verifizieren; Regeln und Gewichte weiterentwickeln; Betrieb und Kostenkontrolle der KI-Schnittstelle. |
 | **Schlüsselpartner** | Warndienste (Lawinen.report/EAWS, SLF, GeoSphere); Alpenvereine und Tourenportale als Datenlieferanten (Lizenz nötig); Anthropic (Sprachmodell); Cloudflare (Hosting des Proxys). |
-| **Kostenstruktur** | Entwicklung (einmalig); Datenpflege und Lizenzen; Sprachmodell-API (ca. 0,0003 US-$ je Anfrage); Hosting (Free-Tier); Support. |
+| **Kostenstruktur** | Entwicklung (einmalig); Datenpflege und Lizenzen; Sprachmodell-API (ca. 0,001 US-$ je Nutzung); Hosting (Free-Tier); Support. |
 
 ## 8.3 Generative-AI-Komponenten (Ergänzung zum Canvas)
 
@@ -63,7 +63,7 @@ Betrachtet wird ein **Durchlauf = eine Tourenanfrage**, die bei einem Anbieter (
 | 200 | 1.983,27 € | 100 € | 1.883,27 € | ca. 1,1 Monate |
 | 500 | 4.958,18 € | 100 € | 4.858,18 € | ca. 0,4 Monate |
 
-**Aussage:** Die KI-Kosten sind vernachlässigbar (0,0003 € je Anfrage). Der wirtschaftliche Effekt hängt fast vollständig von der **eingesparten Beratungszeit** ab, also von der Annahme, wie viele Anfragen ein Anbieter hat. Mit den 30 $ API-Guthaben ließen sich rechnerisch über 60.000 solcher Anfragen bezahlen (siehe Kapitel 5).
+**Aussage:** Die KI-Kosten sind vernachlässigbar (rund 0,001 € je Nutzung). Der wirtschaftliche Effekt hängt fast vollständig von der **eingesparten Beratungszeit** ab, also von der Annahme, wie viele Anfragen ein Anbieter hat. Mit den 30 $ API-Guthaben ließen sich rechnerisch rund 30.000 solcher Nutzungen bezahlen (siehe Kapitel 5).
 
 ### Grenzen der Rechnung
 
