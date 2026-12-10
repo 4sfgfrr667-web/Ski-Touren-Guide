@@ -22,7 +22,7 @@
 
 ## 9.2 Fazit
 
-Der Ski-Touren-Guide verbindet ein erklärbares Expertensystem mit einem schmalen KI-Baustein. Der Nutzen ist ein schnellerer Einstieg in die Tourensuche, bei unverändert strengen Sicherheitsfiltern. Der Business Case (Kapitel 8) zeigt, dass die KI-Kosten vernachlässigbar sind und der Nutzen in der eingesparten Beratungszeit liegt. Für den echten Betrieb fehlen vor allem verifizierte Tourendaten und eine rechtliche Prüfung.
+Der Ski-Touren-Guide verbindet ein erklärbares Expertensystem mit einem schmalen KI-Baustein. Der Nutzen ist ein schnellerer Einstieg in die Tourensuche, bei unverändert strengen Sicherheitsfiltern. Der Business Case (Kapitel 8) zeigt, dass die KI-Kosten vernachlässigbar sind, der Nutzen für Nutzer in der gesparten Planungszeit liegt und das Geld über Premium-Abos und vor allem über Partner (z. B. Hotels) verdient wird. Für den echten Betrieb fehlen vor allem verifizierte Tourendaten und eine rechtliche Prüfung.
 
 ## 9.3 Skalierung für hunderte gleichzeitige Anwender
 

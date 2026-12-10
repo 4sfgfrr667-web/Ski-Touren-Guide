@@ -412,3 +412,10 @@ Das Skript braucht Zugriff auf api3.geo.admin.ch. Die Entwicklungsumgebung der K
 - Neu: [PDF „Prompts, Tools, Datenstrukturen und Regeln“](10_Prompts-Tools-Datenstrukturen-Regeln.pdf) (Antwort auf die Frage der Aufgabenstellung zur Systemarchitektur).
 - Persönliche Namensangaben aus README, Doku und Präsentation entfernt.
 - Tests: 87 von 87 Browser-Tests bestanden.
+
+## Phase 18 – Business Case neu: Premium, Werbung, Partner (10.12.2026)
+
+- Auf Wunsch des Projektautors wurde das Erlösmodell geändert: statt Beratungszeit von Anbietern jetzt **Premium-Abo** (0,99 € im Monat oder 7,99 € im Jahr: keine Werbung, Offline-Karten, Merkliste auf mehreren Geräten, Benachrichtigung bei Änderung der Lawinenstufe), **Anzeigen** in der kostenlosen Version und **Hotel-Listings** (49 € im Monat). Provisionen für Bergführer und Verleih sind als Ausbaustufe genannt.
+- Kapitel 8 enthält jetzt die Tabelle „Was in der App Geld bringt“, einen neuen Canvas, den Nutzen pro Planung (Ist 13,33 €, Soll 2,67 €, Ersparnis 10,66 €) und eine Erlösrechnung für 2.000, 10.000 und 50.000 aktive Nutzer. Alle Zahlen sind Annahmen.
+- Offene Annahmen, die ich gewählt habe: Hotels zahlen eine Pauschale statt Provision; Premium-Funktionen sind geplant und nicht Teil des Prototyps.
+- Folien: neue Folien „Was in der App Geld bringt“, „Premium“ und „Erlösrechnung“; der Sprechtext steht in `docs/11_Sprechtext.md` und in den Sprechernotizen.

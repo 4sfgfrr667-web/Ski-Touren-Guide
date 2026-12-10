@@ -26,6 +26,7 @@ Dann im Browser öffnen: <http://localhost:8000>. Die Tests laufen unter <http:/
 | 8 | [Business Model Canvas und Business Case](docs/08_Canvas-und-Business-Case.md) |
 | 9 | [Lessons Learned, Fazit, Skalierung](docs/09_Lessons-Learned-und-Skalierung.md) |
 | 10 | [PDF: Prompts, Tools, Datenstrukturen und Regeln](docs/10_Prompts-Tools-Datenstrukturen-Regeln.pdf) |
+| 11 | [Sprechtext für die Präsentation](docs/11_Sprechtext.md) |
 
 ## KI-Assistent (optional)
 
