@@ -34,7 +34,7 @@ function eq(actual, expected, msg = '') {
 | Tourendatenbank | 10 | genau 20 Touren, eindeutige IDs, alle Pflichtfelder, **jede Tour als nicht verifiziert gekennzeichnet**, gültige Wertebereiche, Koordinaten im Alpenraum, Höhenmeter plausibel (± 10 % zur Höhendifferenz), Lawinenregion vorhanden |
 | Anfahrtsschätzung | 4 | Abstand eines Punktes zu sich selbst = 0, Innsbruck–München ≈ 97 km, Formel korrekt, ohne Startort keine erfundene Anfahrt |
 | Ausschlussfilter | 12 | Gletscher nur mit Erfahrung, Toleranzgrenzen genau an der Kante (z. B. 1300 Hm erlaubt, 1301 nicht), Gruppe richtet sich nach dem Schwächsten |
-| Matching | 13 | Gewichte = 100, perfekte Tour = 100 %, **Rechenbeispiel der Doku = 93,1 %**, Teilwerte immer zwischen 0 und 1, Sortierungen, ein Anfänger ohne Gletschererfahrung bekommt nie eine Gletschertour |
+| Matching | 13 | Gewichte = 100, perfekte Tour = 100 %, **Rechenbeispiel der Doku = 94,1 %**, Teilwerte immer zwischen 0 und 1, Sortierungen, ein Anfänger ohne Gletschererfahrung bekommt nie eine Gletschertour |
 | Tour des Tages | 4 | gleiches Datum ergibt gleiche Tour, Folgetage ergeben verschiedene Touren, 30 Tage lang nur profil-passende Touren |
 | Packliste | 7 | Grundausrüstung immer dabei, Gletscher bringt Seil/Gurt/Steigeisen, keine Duplikate, Trinkmenge |
 | Datendienste | 7 | Höhen- und Expositionslogik, Windrichtung aus u/v, Auswertung eines simulierten Lageberichts, **Server liefert nichts bzw. ist offline → „nicht verfügbar“ statt erfundener Werte** |
@@ -91,7 +91,7 @@ So lässt sich die Anforderung „niemals Daten erfinden“ automatisch und wied
 
 | Punkt | Auswirkung | Mögliche Verbesserung |
 |---|---|---|
-| Tourendaten sind Beispieldaten | Empfehlungen sind nur so gut wie die Daten | Daten aus lizenzierter Quelle (z. B. Alpenverein) |
+| Tourendaten sind berechnet, Bayern mit geschätzter Schwierigkeit | Empfehlungen sind nur so gut wie die Daten | redaktionell gepflegte Quelle, genauere Geländemodelle |
 | Anfahrt aus Luftlinie geschätzt | kann bei Umwegen (Pässe, Täler) deutlich abweichen | Routing-Dienst anbinden |
 | Wetter = Modellwerte | keine Stationsmessungen | Messstationen der Lawinenwarndienste einbinden |
 | Lawinenregion über ungefähren Gipfelpunkt bestimmt | an Regionsgrenzen ist eine falsche Zuordnung möglich | exakte Koordinaten verwenden |

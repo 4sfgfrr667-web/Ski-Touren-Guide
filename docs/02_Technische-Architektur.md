@@ -57,7 +57,7 @@ Ski-Touren-Guide/
 ├── index.html               Einstiegsseite (lädt CSS und js/app.js)
 ├── css/styles.css           komplettes Design-System
 ├── data/
-│   ├── tours.json           20 Beispieltouren (Tourendatenbank)
+│   ├── tours.json           137 belegte Touren (Tourendatenbank)
 │   └── startorte.json       Startorte für die Anfahrtsschätzung
 ├── js/
 │   ├── app.js               Startpunkt: lädt Daten, startet Router

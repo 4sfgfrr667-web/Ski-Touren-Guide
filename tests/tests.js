@@ -209,9 +209,9 @@ group('Matching-Algorithmus (matching.js)', () => {
     const p = prefs({ koennen: 2, maxHoehenmeter: 1000, zeitStunden: 5, maxAnfahrtMin: 120, abfahrt: 'offen', frequentierung: 'egal' });
     near(scoreTour(fakeTour(), p, 0).total, 100, 0.001);
   });
-  test('Rechenbeispiel aus der Dokumentation (Gilfert) = 93,1 %', () => {
+  test('Rechenbeispiel aus der Dokumentation (Poncione Cavagnolo) = 94,1 %', () => {
     const p = prefs({ koennen: 3, maxHoehenmeter: 1200, maxHangneigung: 35, zeitStunden: 7, gruppengroesse: 4, gruppeKoennen: 4 });
-    eq(scoreTour(byId('gilfert'), p, 40).total, 93.1);
+    eq(scoreTour(byId('ch-poncione-cavagnolo'), p, 40).total, 94.1);
   });
   test('alle Teilwerte liegen zwischen 0 und 1', () => {
     tours.forEach((t) => scoreTour(t, prefs(), 90).details.forEach((d) => ok(d.score >= 0 && d.score <= 1, `${t.id} ${d.key}`)));
@@ -437,7 +437,7 @@ group('Tourensuche und Sortierung (tourLookup.js)', () => {
     eq(searchTours(t, 'piz').length, 0);
   });
   test('Suche findet auch über Ausgangspunkt und Land; leere Suche ergibt nichts', () => {
-    const t = [{ name: 'Gilfert', land: 'AT', ausgangspunkt: { name: 'Innerst' }, region: 'Tuxer Alpen' }];
+    const t = [{ name: 'Gilfert', land: 'AT', ausgangspunkt: { name: 'Innerst' }, region: 'Tuxer Alpen' }]; // frei erfundenes Testobjekt für die Suchfunktion
     eq(searchTours(t, 'innerst').length, 1);
     eq(searchTours(t, 'österreich').length, 1);
     eq(searchTours(t, '   ').length, 0);

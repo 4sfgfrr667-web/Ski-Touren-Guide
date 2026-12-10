@@ -47,7 +47,7 @@ export function getStartortById(id) {
 
 /* ---------- Spurverläufe (data/tracks.json) ----------
  * Erst geladen, wenn eine Karte eine Spur zeigen will, damit der Start der
- * App schnell bleibt. Beispieltouren haben keine Spur. */
+ * App schnell bleibt. Alle Touren haben eine Spur. */
 let tracksPromise = null;
 
 /** @returns {Promise<Array<[number, number]>|null>} Liste von [lat, lon] oder null */

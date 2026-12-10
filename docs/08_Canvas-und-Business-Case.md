@@ -68,5 +68,5 @@ Betrachtet wird ein **Durchlauf = eine Tourenanfrage**, die bei einem Anbieter (
 ### Grenzen der Rechnung
 
 - Die Minutenwerte und Stundensätze sind Schätzungen und sollten bei einem echten Anbieter erhoben werden.
-- Die 20 Touren sind Beispieldaten. Für den Betrieb wäre eine **verifizierte, lizenzierte Tourendatenbank** nötig; ihre Kosten fehlen in der Rechnung.
+- Die 137 Touren stammen aus offenen Datensätzen. Für den Betrieb wäre eine **laufend gepflegte, lizenzierte Tourendatenbank** nötig; ihre Kosten fehlen in der Rechnung.
 - Haftung: Die App gibt Empfehlungen, keine Sicherheitsgarantie. Für einen kommerziellen Einsatz müsste die rechtliche Seite (Haftung, Datenschutz, Lizenzen) geklärt werden.

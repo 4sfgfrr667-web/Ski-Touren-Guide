@@ -4,7 +4,7 @@ Die App arbeitet mit vier Arten von Daten:
 
 | Datenart | Ort | Herkunft | verifiziert? |
 |---|---|---|---|
-| Touren | `data/tours.json` | Beispieldaten, von der KI erstellt | **nein** |
+| Touren | `data/tours.json` | Offene Routendaten (swisstopo/SAC, ÖAV/AVS/DAV), Werte berechnet. Seit Phase 14 keine Beispieldaten mehr. | ja, mit Quellenangabe |
 | Startorte | `data/startorte.json` | Stadtkoordinaten (gerundet) | Näherung |
 | Nutzerpräferenzen | `localStorage` des Browsers | Eingaben des Nutzers | – |
 | Live-Bedingungen | wird zur Laufzeit geladen, nicht gespeichert | offizielle Quellen | ja (Quelle angegeben) |
@@ -131,7 +131,7 @@ Neben den 20 Beispieltouren gibt es eine Datenbank mit **echten Routen**. Sie wi
 
 Kapitel 4.6 beschreibt die große Routenliste ohne Höhen. Dieses Kapitel beschreibt die 49 Schweizer Touren, die vollständig ausgewertet in der App erscheinen.
 
-Die Schweizer Touren stammen nicht mehr aus Beispieldaten, sondern aus einer offenen, zitierbaren Quelle. Die Touren der anderen Länder bleiben vorerst Beispieldaten und sind weiter so gekennzeichnet.
+Die Schweizer Touren stammen nicht mehr aus Beispieldaten, sondern aus einer offenen, zitierbaren Quelle. Auch die Touren der anderen Länder stammen inzwischen aus belegten Quellen (4.8, 4.9). Die früheren Beispieltouren wurden in Phase 14 entfernt, die App enthält nur noch belegte Touren.
 
 ### Quelle
 
@@ -198,7 +198,7 @@ Import mit `tools/import_oeav.py`, gleiche Regeln wie für die Schweiz (Kapitel 
 - Das EU-DEM (25 m) glättet Gipfel. Stichprobe gegen die Karte: Glungezer −30 m, Hochkönig −78 m, Großglockner −77 m, Birnhorn −96 m, Salzburger Hochthron −15 m. Gipfelhöhe und Höhenmeter sind also meist etwas zu niedrig. Genauer wäre das Geländemodell Österreich (10 m, data.gv.at).
 - Drei Routen im Wilden Kaiser (Goinger Törl, Kleines Törl, Regalpscharte) führen durch enge Rinnen zwischen Felswänden. Dort ergibt die Berechnung 59°, weil die Wände mitgemessen werden. Der Wert bleibt stehen (sicherere Seite) und ist bei der Tour erklärt.
 
-**Lücke im Datensatz:** Bei rund 4.000 der 5.094 Routen fehlt die Schwierigkeit, darunter bekannte Touren wie Zischgeles, Lampsenspitze oder Pirchkogel. Diese bleiben vorerst Beispieldaten.
+**Lücke im Datensatz:** Bei rund 4.000 der 5.094 Routen fehlt die Schwierigkeit, darunter bekannte Touren wie Zischgeles, Lampsenspitze oder Pirchkogel. Sie wurden deshalb nicht übernommen (die früheren Beispieltouren dazu sind entfernt).
 
 **Bayern und Südtirol:** Derselbe Datensatz enthält Routen des DAV (Bayern) und des AVS (Südtirol). Aufruf je Land: `python3 tools/import_oeav.py DE` bzw. `IT`. Ziel: Südtirol 30 Touren (8/12/7/3 je Stufe), Bayern 20 Touren (6/8/4/2). **Ergebnis:** Südtirol 30 Touren. Bayern 0 Touren: Von 154 eindeutig bayerischen Routen hat nur eine eine Schwierigkeitsangabe, und bei keiner ist eingetragen, ob der Start mit Auto oder Bahn erreichbar ist. Ohne diese Angaben lässt sich die technische Stufe nicht belegen.
 

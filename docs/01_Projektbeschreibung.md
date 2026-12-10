@@ -19,7 +19,7 @@ Wer eine Skitour plant, muss viele Fragen gleichzeitig beantworten: Wie weit wil
 1. **Funktional:** Tourensuche, Matching, Ergebnisliste, Detailseite, aktuelle Bedingungen, Merkliste, Profil, Packliste, Tour des Tages.
 2. **Nachvollziehbar:** Jeder Match-Score lässt sich in seine Teilpunkte zerlegen. Die App zeigt diese Aufschlüsselung selbst an.
 3. **Ehrlich mit Daten:**
-   - Die 20 Touren sind **Beispieldaten**. Sie sind realitätsnah, aber **nicht verifiziert** und in der App überall so gekennzeichnet.
+   - Die 137 Touren stammen aus **offenen Routendaten** (swisstopo/SAC, ÖAV, AVS, DAV). Höhenmeter, Steilheit und Dauer sind daraus berechnet und in der App als „aus Quelle berechnet“ gekennzeichnet.
    - Live-Daten (Lawinen, Wetter) kommen **ausschließlich aus offiziellen bzw. öffentlich dokumentierten Quellen**. Fehlt eine Angabe, steht in der App „nicht verfügbar“. Es wird **nie** ein Wert erfunden.
 4. **Gestaltung:** modern, minimalistisch, Mobile-First. Dunkelgrün als Leitfarbe, Cremeweiß als Hintergrund, Orange als Akzent.
 5. **Technik:** modular, ohne unnötige Komplexität, für Laien erklärbar.
@@ -27,7 +27,7 @@ Wer eine Skitour plant, muss viele Fragen gleichzeitig beantworten: Wie weit wil
 ## 1.4 Abgrenzung (was die App bewusst *nicht* ist)
 
 - **Kein Ersatz für eigene Tourenplanung, Lawinenlagebericht oder Ausbildung.** Die App gibt Empfehlungen, keine Sicherheitsgarantie. Darauf weist sie sichtbar hin.
-- **Keine echte Tourendatenbank.** Die Touren sind Beispiele für den Prototyp. In einem echten Produkt würden sie aus einer geprüften Quelle (z. B. Alpenverein, Tourenportal mit Lizenz) kommen.
+- **Keine redaktionell gepflegte Tourendatenbank.** Die Touren stammen aus offenen Datensätzen und sind nicht von Ortskundigen geprüft. In einem echten Produkt käme eine laufend gepflegte, lizenzierte Quelle hinzu.
 - **Keine Routenführung (GPS-Track).** Die Karte zeigt nur den ungefähren Gipfelpunkt.
 - **Kein Server und keine Benutzerkonten.** Profil und Merkliste werden lokal im Browser gespeichert.
 

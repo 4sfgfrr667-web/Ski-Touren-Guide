@@ -2,7 +2,7 @@
 
 Intelligente Web-App zur Suche und Empfehlung von Skitouren im Alpenraum (AT, DE, CH, IT). Entstanden als Projekt im Masterstudium („App mit Generative AI“).
 
-> ⚠️ **Datenherkunft:** Die Schweizer Touren stammen aus den Skirouten von swisstopo und SAC (Open Geo Data, Import mit `tools/import_swisstopo.py`, siehe Kapitel 4.6). Die Touren der anderen Länder sind realitätsnahe, aber **nicht verifizierte** Beispiele. Lawinen- und Wetterdaten werden live aus offiziellen Quellen geladen. Die App ersetzt keine eigene Tourenplanung.
+> ⚠️ **Datenherkunft:** Alle 137 Touren stammen aus offenen Routendaten: Schweiz von swisstopo und SAC (Import mit `tools/import_swisstopo.py`, Kapitel 4.6), Österreich, Südtirol und Bayern von ÖAV, AVS und DAV (`tools/import_oeav.py`, Kapitel 4.8). Beispieldaten gibt es nicht mehr. Lawinen- und Wetterdaten werden live aus offiziellen Quellen geladen. Die App ersetzt keine eigene Tourenplanung.
 
 ## Starten
 

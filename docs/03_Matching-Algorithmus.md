@@ -113,20 +113,20 @@ Ein **Teilwert** von 1 bedeutet „passt perfekt“, 0 bedeutet „passt gar nic
 
 ## 3.6 Rechenbeispiel
 
-**Nutzer:** Startort Innsbruck, max. 120 min Anfahrt, Können „erfahren“ (3), max. 1200 Hm, Wohlfühlgrenze 35°, keine Gletschererfahrung, 7 h Zeit, Gruppe 3–4 Personen ohne Einschränkung, Abfahrt und Andrang egal.
+**Nutzer:** Beliebiger Startort, Anfahrt geschätzt 40 min, max. 120 min Anfahrt, Können „erfahren“ (3), max. 1200 Hm, Wohlfühlgrenze 35°, keine Gletschererfahrung, 7 h Zeit, Gruppe 3–4 Personen ohne Einschränkung, Abfahrt und Andrang egal.
 
-**Tour:** Gilfert (Beispieldaten): Technik 2, 1226 Hm, 5,5 h, 35°, Anfahrt geschätzt 40 min.
+**Tour:** Poncione Cavagnolo (Schweiz, belegt durch swisstopo/SAC): Technik 2, 1208 Hm, 5,0 h, 34°, Anfahrt geschätzt 40 min.
 
 | Kriterium | Gewicht | Rechnung | Teilwert | Punkte |
 |---|---:|---|---:|---:|
 | Technik | 20 | d = 2 − 3 = −1 → 1 − 0,15 | 0,85 | 17,0 |
-| Kondition | 20 | r = 1226/1200 = 1,022 → 1 − 0,022/0,3 | 0,928 | 18,6 |
-| Zeit | 15 | 5,5 h ≤ 7 h | 1,0 | 15,0 |
+| Kondition | 20 | r = 1208/1200 = 1,007 → 1 − 0,007/0,3 | 0,978 | 19,6 |
+| Zeit | 15 | 5,0 h ≤ 7 h | 1,0 | 15,0 |
 | Anfahrt | 15 | r = 40/120 = 0,333 → 1 − 0,5·0,333 | 0,833 | 12,5 |
-| Hangneigung | 10 | 35° ≤ 35° | 1,0 | 10,0 |
+| Hangneigung | 10 | 34° ≤ 35° | 1,0 | 10,0 |
 | Abfahrt | 10 | egal | 1,0 | 10,0 |
 | Andrang | 10 | egal | 1,0 | 10,0 |
-| **Gesamt** | **100** | | | **93,1 %** |
+| **Gesamt** | **100** | | | **94,1 %** |
 
 Genau diese Tabelle zeigt die App auf der Detailseite unter „Warum diese Tour?“. Das Beispiel ist zusätzlich als automatischer Test hinterlegt (siehe [Test-Dokumentation](06_Test-Dokumentation.md)).
 
