@@ -12,8 +12,10 @@ import { getAllTours, getStartorte } from '../data/tourRepository.js';
 import { runSearch } from '../logic/search.js';
 import { SORTERS } from '../logic/matching.js';
 import { effectiveSkill } from '../logic/filter.js';
+import { askRecommendation, getWish, isAiAvailable } from '../services/ai.js';
 
 let currentSort = 'match';
+let rec = { key: '', status: 'idle', data: null, message: '' }; // Zustand der KI-Empfehlung
 const SKILL_TEXT = { 1: 'Einsteiger', 2: 'Fortgeschritten', 3: 'Erfahren', 4: 'Experte' };
 
 export function renderResults(container) {
@@ -70,6 +72,7 @@ function draw(container) {
       <div><strong>Datenherkunft.</strong> Alle Touren stammen aus offenen Routendaten (swisstopo/SAC, ÖAV, AVS, DAV), Höhenwerte, Steilheit und Dauer sind berechnet. Anfahrtszeiten sind aus der Luftlinie geschätzt (simuliert).
       Prüfe vor jeder Tour den aktuellen <a href="#/bedingungen">Lawinenlagebericht</a>.</div>
     </div>
+    ${results.length && isAiAvailable() ? '<section class="ai-box" id="rec-box" aria-labelledby="rec-title"></section>' : ''}
     ${cards}
     ${excludedHtml}
   </div>`;
@@ -81,4 +84,73 @@ function draw(container) {
     });
   });
   bindFavButtons(container);
+  if (results.length && isAiAvailable()) drawRecommendation(container, prefs, start, results);
+}
+
+/** Beste fünf Touren nach Bewertung: nur aus diesen darf die KI auswählen. */
+function topCandidates(results) {
+  return [...results].sort((a, b) => b.match.total - a.match.total).slice(0, 5);
+}
+
+function profileText(prefs, start) {
+  const parts = [
+    `Können (schwächstes Mitglied): ${SKILL_TEXT[effectiveSkill(prefs)]}`,
+    `bis ${prefs.maxHoehenmeter} Hm`,
+    prefs.mehrtaegig ? 'mehrtägig gewünscht' : `ca. ${prefs.zeitStunden} h Zeit`,
+    `bis ${prefs.maxHangneigung}° Neigung`,
+    `Gruppe: ${prefs.gruppengroesse} Person(en)`,
+    start ? `Anfahrt max. ${prefs.maxAnfahrtMin} min ab ${start.name}` : '',
+    `Länder: ${prefs.laender.join(', ')}`,
+  ];
+  return parts.filter(Boolean).join('; ');
+}
+
+/** KI-Empfehlung: Auswahl und Begründung aus den regelbasiert passenden Touren. */
+function drawRecommendation(container, prefs, start, results) {
+  const box = container.querySelector('#rec-box');
+  if (!box) return;
+  const cands = topCandidates(results);
+  const wish = getWish();
+  const key = JSON.stringify([cands.map((c) => c.tour.id), wish]);
+  if (rec.key !== key) rec = { key, status: 'idle', data: null, message: '' };
+
+  const byId = new Map(cands.map((c) => [c.tour.id, c]));
+  let body;
+  if (rec.status === 'loading') {
+    body = '<p class="muted" role="status">Die KI vergleicht deine besten Touren …</p>';
+  } else if (rec.status === 'done') {
+    const items = rec.data.auswahl.map((a, i) => {
+      const c = byId.get(a.id);
+      return `<li class="ai-pick"><a href="#/tour/${encodeURIComponent(a.id)}"><strong>${i + 1}. ${esc(c.tour.name)}</strong></a>
+        <span class="chip">${Math.round(c.match.total)} %</span><div>${esc(a.begruendung)}</div></li>`;
+    }).join('');
+    body = `<ol class="ai-picks">${items}</ol>${rec.data.fazit ? `<p>${esc(rec.data.fazit)}</p>` : ''}
+      <p class="hint">Von der KI formuliert. Sie wählt nur aus den ${cands.length} bestbewerteten, regelbasiert zulässigen Touren. Lawinenlage und Verhältnisse prüfst du selbst.</p>`;
+  } else {
+    body = `${rec.status === 'error' ? `<div class="ai-result ai-error" role="status">${esc(rec.message)}</div>` : ''}
+      <p class="muted">${wish ? `Aus deinem Wunsch („${esc(wish.slice(0, 120))}“) und den Regeln wählt die KI die besten Touren aus.` : 'Die KI wählt aus deinen besten Touren die passendsten aus und begründet das.'}</p>
+      <button type="button" class="btn btn-dark" id="rec-go">${rec.status === 'error' ? 'Noch einmal versuchen' : 'KI-Empfehlung anzeigen'}</button>`;
+  }
+  box.innerHTML = `<h2 id="rec-title" class="ai-title">KI-Empfehlung <span class="badge">Beta</span></h2>${body}`;
+
+  const go = box.querySelector('#rec-go');
+  if (go) go.addEventListener('click', async () => {
+    const myKey = key;
+    rec = { key, status: 'loading', data: null, message: '' };
+    drawRecommendation(container, prefs, start, results);
+    try {
+      const data = await askRecommendation({
+        wunsch: wish, profil: profileText(prefs, start),
+        kandidaten: cands.map((c) => ({ id: c.tour.id, punkte: c.match.total })),
+      });
+      if (rec.key !== myKey) return; // Nutzer hat inzwischen etwas anderes gewählt
+      rec = data.auswahl.length
+        ? { key, status: 'done', data, message: '' }
+        : { key, status: 'error', data: null, message: data.fazit || 'Die KI konnte keine passende Tour auswählen.' };
+    } catch (err) {
+      if (rec.key !== myKey) return;
+      rec = { key, status: 'error', data: null, message: err.message };
+    }
+    if (container.querySelector('#rec-box')) drawRecommendation(container, prefs, start, results);
+  });
 }

@@ -14,7 +14,7 @@ import { icon, esc } from './components.js';
 import { getSearch, saveSearch } from '../store/preferences.js';
 import { getStartorte } from '../data/tourRepository.js';
 import { navigate } from '../router.js';
-import { askAssistant, isAiAvailable, MAX_TEXT_LENGTH } from '../services/ai.js';
+import { askAssistant, rememberWish, isAiAvailable, MAX_TEXT_LENGTH } from '../services/ai.js';
 
 const LEVELS = [
   { value: 1, label: 'Einsteiger', hint: 'erste Touren, sicher auf Pisten' },
@@ -204,6 +204,7 @@ function bindAssistant(container, params) {
     container.querySelector('#ai-status').textContent = 'Die KI liest deine Beschreibung …';
     try {
       const { eingaben, hinweis } = await askAssistant(text);
+      rememberWish(text);
       const set = Object.keys(eingaben);
       saveSearch({ ...getSearch(), ...eingaben });
       aiMessage = { text: hinweis || (set.length ? 'Fertig.' : 'Ich konnte keine konkreten Angaben erkennen.'), set };

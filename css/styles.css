@@ -588,3 +588,8 @@ h1, h2, h3, h1 *, h2 *, h3 *, .brand-name { font-weight: 700 !important; }
 }
 .hero-inner { z-index: 1; }
 .hero h1, .hero p, .hero .eyebrow { text-shadow: 0 1px 10px rgba(14, 22, 30, .75); }
+
+/* KI-Empfehlung auf der Ergebnisseite */
+.ai-picks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ai-pick { display: grid; gap: 4px; padding: 10px 12px; border-radius: 12px; background: var(--green-100); }
+.ai-pick .chip { justify-self: start; }

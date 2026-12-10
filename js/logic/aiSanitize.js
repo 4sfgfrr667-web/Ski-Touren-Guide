@@ -53,3 +53,22 @@ export function sanitizePreferences(raw, startortIds = []) {
 export function sanitizeHint(hint) {
   return typeof hint === 'string' ? hint.trim().slice(0, 400) : '';
 }
+
+/**
+ * Empfehlung des Modells prüfen: nur Touren aus der Kandidatenliste, höchstens 3, Texte begrenzt.
+ * @param {object} raw          Antwort des Proxys ({auswahl, fazit})
+ * @param {string[]} allowedIds IDs der Touren, die der App als passend vorlagen
+ */
+export function sanitizeRecommendation(raw, allowedIds = []) {
+  const out = { auswahl: [], fazit: '' };
+  if (!raw || typeof raw !== 'object') return out;
+  const seen = new Set();
+  for (const a of Array.isArray(raw.auswahl) ? raw.auswahl : []) {
+    if (!a || typeof a.id !== 'string' || !allowedIds.includes(a.id) || seen.has(a.id)) continue;
+    seen.add(a.id);
+    out.auswahl.push({ id: a.id, begruendung: typeof a.begruendung === 'string' ? a.begruendung.trim().slice(0, 400) : '' });
+    if (out.auswahl.length === 3) break;
+  }
+  out.fazit = typeof raw.fazit === 'string' ? raw.fazit.trim().slice(0, 400) : '';
+  return out;
+}

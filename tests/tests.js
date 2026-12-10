@@ -22,12 +22,12 @@ import { pickTourOfDay, dayNumber } from '../js/logic/tourOfDay.js';
 import { generatePacklist, drinkLiters } from '../js/logic/packlist.js';
 import { elevationApplies, elevationText, toGermanAspects, getAvalancheReport } from '../js/services/avalanche.js';
 import { windFromComponents, degToCompass, getGeoSphere, getOpenMeteo } from '../js/services/weather.js';
-import { sanitizePreferences, sanitizeHint } from '../js/logic/aiSanitize.js';
+import { sanitizePreferences, sanitizeHint, sanitizeRecommendation } from '../js/logic/aiSanitize.js';
 import { normalize, groupByCountry, searchTours } from '../js/logic/tourLookup.js';
 import { addRoute, matchRoute } from '../js/router.js';
 import { DEFAULT_PREFERENCES, cleanPreferences } from '../js/store/preferences.js';
 import { safeUrl } from '../js/ui/components.js';
-import { askAssistant } from '../js/services/ai.js';
+import { askAssistant, askRecommendation } from '../js/services/ai.js';
 
 /* ---------------- Mini-Testumgebung ---------------- */
 const groups = [];
@@ -491,6 +491,29 @@ group('Regression: Fehler aus der Fehlersuche', () => {
         eq(r.verfuegbar, false);
         ok(!/Cannot read|undefined|Unexpected/.test(r.grund), r.grund);
       }
+    } finally { window.fetch = realFetch; }
+  });
+  test('KI-Empfehlung: nur Touren aus der Kandidatenliste, höchstens 3, keine Dubletten, Texte begrenzt', () => {
+    const raw = { auswahl: [{ id: 'a', begruendung: 'x'.repeat(900) }, { id: 'erfunden', begruendung: 'y' }, { id: 'a', begruendung: 'doppelt' },
+      { id: 'b', begruendung: 'ok' }, { id: 'c', begruendung: 'ok' }, { id: 'd', begruendung: 'zu viele' }, 42, null], fazit: 'z'.repeat(900) };
+    const r = sanitizeRecommendation(raw, ['a', 'b', 'c', 'd']);
+    eq(r.auswahl.map((x) => x.id), ['a', 'b', 'c']);
+    eq(r.auswahl[0].begruendung.length, 400);
+    eq(r.fazit.length, 400);
+    eq(sanitizeRecommendation(null, ['a']), { auswahl: [], fazit: '' });
+    eq(sanitizeRecommendation({ auswahl: 'kaputt', fazit: 5 }, ['a']), { auswahl: [], fazit: '' });
+  });
+  test('KI-Empfehlung: erfundene Touren aus der Proxy-Antwort werden verworfen', async () => {
+    const realFetch = window.fetch;
+    try {
+      let sent;
+      window.fetch = async (url, init) => { sent = JSON.parse(init.body); return { ok: true, status: 200, json: async () => ({ auswahl: [{ id: 'gibt-es-nicht', begruendung: 'x' }, { id: 'a', begruendung: 'passt' }], fazit: 'f' }) }; };
+      const r = await askRecommendation({ wunsch: 'chillig', profil: 'p', kandidaten: [{ id: 'a', punkte: 90 }, { id: 'b', punkte: 80 }] });
+      eq(r.auswahl.map((x) => x.id), ['a']);
+      eq(sent.kandidaten.length, 2);
+      let msg = '';
+      try { await askRecommendation({ kandidaten: [] }); } catch (e) { msg = e.message; }
+      ok(msg.length > 0);
     } finally { window.fetch = realFetch; }
   });
   test('KI-Assistent: Fehler des Proxys erscheinen mit Fehlercode in der Meldung', async () => {

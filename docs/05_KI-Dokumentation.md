@@ -141,3 +141,19 @@ Ein Sprachmodell könnte den Lawinenlagebericht in einfacher Sprache zusammenfas
 ## Nachtrag: feste Antwortform (Dezember 2026)
 
 Der Proxy erzwingt, dass das Modell das Werkzeug `formular_ausfuellen` aufruft. Das Schema (`FORM_TOOL` in `worker/worker.js`) legt die erlaubten Felder und Werte fest. Dadurch entfällt das Zerlegen von Freitext-Antworten, die Prüfung in `aiSanitize.js` bleibt als zweite Sicherung bestehen.
+
+## Nachtrag: KI-Empfehlung auf der Ergebnisseite (Dezember 2026)
+
+Bisher füllte die KI nur das Formular aus. Jetzt gibt es einen zweiten Einsatz: Auf der Ergebnisseite wählt die KI aus den passenden Touren die besten aus und begründet das.
+
+| Schritt | Wer | Was |
+|---|---|---|
+| 1 | Regeln (`filter.js`, `matching.js`) | schließen unzulässige Touren aus und bewerten den Rest |
+| 2 | App | schickt die 5 bestbewerteten Touren (nur ID und Punkte), den Wunschtext und ein Kurzprofil an den Proxy (`/recommend`) |
+| 3 | Proxy | holt die Fakten zu den Touren aus der eigenen Datenbank (nicht vom Browser) und fragt das Modell |
+| 4 | Modell | wählt 1–3 Touren aus den Kandidaten, begründet mit den gelieferten Zahlen (Werkzeug `empfehlung_abgeben`, IDs auf die Kandidaten beschränkt) |
+| 5 | App (`sanitizeRecommendation`) | verwirft jede Tour, die nicht in der Kandidatenliste war, begrenzt Anzahl und Textlänge |
+
+**Sicherheitsgedanke:** Die KI kann keine Tour empfehlen, die die Regeln ausgeschlossen haben, und keine erfinden. Sie hat keinen Einfluss auf die Punktzahl. Die Lawinenlage beurteilt sie nicht.
+
+**Vage Beschreibungen:** Stimmungswörter wie „chillig“ oder „gemütlich“ übersetzt der Assistent beim Ausfüllen vorsichtig in leichte Werte (Können höchstens 2, höchstens 30°, höchstens 900 Hm, höchstens 5 h) und nennt das im Hinweis als „Angenommen“.
